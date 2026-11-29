@@ -43,12 +43,13 @@
 .guide-track-picks>p,.guide-selection>p,.guide-prebans>p{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
 .guide-track-picks>p strong{font:700 26px/1 var(--display);color:var(--gold);padding-right:6px}
 .guide-track-picks>p span{border-left:1px solid var(--line);margin-left:15px;padding-left:15px;color:var(--gold-soft)}
-.guide-prebans{display:grid;grid-template-columns:1fr 1fr;gap:18px 38px;width:min(100%,330px);text-align:center}
+.guide-prebans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(12px,3vw,32px);width:min(100%,460px);text-align:center}
+.guide-ban-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .guide-prebans>p{grid-column:1/-1;margin:0}
 .guide-ban-card{height:150px;border:1px solid #c4414a66;background:linear-gradient(130deg,#6a101c55,#260409);margin-top:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
 .guide-ban-card svg{width:48px;color:#b88b77}
-.guide-ban-card>span{font:700 28px/1 var(--display);color:#c69e91}
-.guide-ban-card>b{position:absolute;top:63px;left:-10%;width:120%;transform:rotate(-18deg);background:#a71e2d;border-block:1px solid #f2958955;padding:5px 0;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+.guide-ban-card>span{font:700 clamp(16px,3vw,28px)/1 var(--display);color:#c69e91}
+.guide-ban-card>b{position:absolute;top:63px;left:-10%;width:120%;transform:rotate(-18deg);background:#a71e2d;border-block:1px solid #f2958955;padding:5px 0;font-size:clamp(8px,1.5vw,11px);letter-spacing:1px;text-transform:uppercase}
 .guide-selection{width:min(100%,480px)}
 .guide-selection-formula{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 24px}
 .guide-selection-formula>span{text-align:center;font-size:9px;color:var(--muted);display:grid;gap:6px}
