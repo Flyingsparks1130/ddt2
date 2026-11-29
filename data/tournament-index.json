@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-23T18:02:35Z",
+  "generated_at": "2026-11-29T01:04:24Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -117,7 +117,7 @@
       "name": "Domimoon",
       "members": [
         {
-          "display_name": "Moon"
+          "display_name": "Reynauld"
         },
         {
           "display_name": "Kamie"
@@ -509,7 +509,7 @@
           "name": "Domimoon",
           "members": [
             {
-              "display_name": "Moon"
+              "display_name": "Reynauld"
             },
             {
               "display_name": "Kamie"
@@ -1151,7 +1151,7 @@
       "source": "registration",
       "members": [
         {
-          "display_name": "Moon"
+          "display_name": "Reynauld"
         },
         {
           "display_name": "Kamie"
@@ -1393,7 +1393,7 @@
       "source": "registration",
       "members": [
         {
-          "display_name": "Moon"
+          "display_name": "Reynauld"
         },
         {
           "display_name": "Kamie"
