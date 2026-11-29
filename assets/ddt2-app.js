@@ -128,7 +128,41 @@
   const files=(m.races||[]).map(r=>`<a class="season-text-link" href="race.html?${esc(new URLSearchParams({round:m.round,match:m.id,race:r.race_folder,file:r.id}))}">${esc(r.race_folder)} · Race analysis →</a>`).join('');
   return `<section class="season-section match-race-results"><h2>Race Results</h2>${m.companion_conflict?'<p>Results are under review.</p>':''}${m.companion_series?.manualOverride?'<p>Scores adjusted by the tournament organizer.</p>':''}${cards?`<div class="race-list-labels"><span>Race</span><span>Course</span><span>Winner</span></div>${cards}`:''}${files}${!cards&&!files?'<p class="season-no-data">No confirmed race results.</p>':''}</section>`;
  }
- function archive(d){const m=d.index.matches.find(m=>m.id===d.params.get('match'));if(!m)return bracket(d);const draft=d.params.get('view')==='draft',view=draft?'draft':'results';return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+`${matchTabs(view,matchURL(m),matchURL(m,'draft'))}${Matchday.entrance(d,m)}${draft?'':results(m)}<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>${draft?`<section class="season-stat-panel"><h2>Race Tracks</h2>${m.draft?.final_tracks?.length?`<ol class="draft-track-list">${m.draft.final_tracks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'<p>Draft tracks unavailable.</p>'}</section>`:''}`;}
+ const weatherAndSeasons=new Set(['sunny','cloudy','rainy','snowy','spring','summer','fall','winter']);
+ const courseSymbols=new Set(['left','right','turf','dirt','firm','good','soft','heavy']);
+ function conditionBadge(value){
+  const key=value.toLowerCase();
+  let icon='';
+  if(weatherAndSeasons.has(key))icon=`<img alt="" width="22" height="22" src="assets/track-conditions/${key}.png">`;
+  if(courseSymbols.has(key))icon=`<svg aria-hidden="true" width="20" height="20"><use href="assets/track-conditions/course.svg#${key}"/></svg>`;
+  return `<span class="course-condition" data-condition="${esc(key)}">${icon}${esc(value)}</span>`;
+ }
+ function scheduleRow(track,label){
+  const [name,...conditions]=track.split(' · ');
+  return `<li><span class="course-race-label">${label}</span><strong>${esc(name)}</strong><div class="course-conditions">${conditions.map(conditionBadge).join('')}</div></li>`;
+ }
+ function draftBoard(m){
+  const draft=m.draft||{},tracks=draft.final_tracks||[];
+  const schedule=tracks.map((track,i)=>scheduleRow(track,'Race '+(i+1)));
+  if(draft.tiebreaker_track)schedule.push(scheduleRow(draft.tiebreaker_track,'Tiebreaker'));
+  const teams=(m.participants||[]).filter(Boolean);
+  const phases=[['Map picks','track_picks','track'],['Map vetoes','track_vetoes','track'],['Uma pre-bans','uma_pre_bans','uma'],['Phase 1 picks','uma_picks','uma'],['Uma vetoes','uma_bans','uma'],['Phase 2 picks','uma_additions','uma'],['Eligible Umas','uma_selections','uma']];
+  const rows=phases.filter(([,key])=>draft[key]?.length).map(([title,key,field])=>{
+   const cells=teams.map(team=>{
+    const entries=draft[key].flatMap((entry,i)=>entry.team_id===team.id?[`<li value="${i+1}">${esc(entry[field])}</li>`]:[]);
+    return `<td>${entries.length?`<ol class="${key==='uma_selections'?'eligible-umas':'draft-pick-order'}">${entries.join('')}</ol>`:'—'}</td>`;
+   });
+   return `<tr><th scope="row">${title}</th>${cells.join('')}</tr>`;
+  });
+  return `<section class="season-section"><h2>Race Schedule</h2>${schedule.length?`<ol class="draft-course-list">${schedule.join('')}</ol>`:'<p class="season-no-data">Draft tracks unavailable.</p>'}</section>${rows.length?`<section class="season-section"><h2>Draft Picks and Vetoes</h2><table class="draft-actions"><thead><tr><th scope="col">Phase</th>${teams.map(t=>`<th scope="col">${esc(t.name)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`:''}`;
+ }
+ function archive(d){
+  const m=d.index.matches.find(m=>m.id===d.params.get('match'));
+  if(!m)return bracket(d);
+  const view=d.params.get('view')==='draft'?'draft':'results';
+  return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
+   (view==='draft'?draftBoard(m):results(m))+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`;
+ }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
  global.DDT2Views={views,record,lineup,match,esc};
  if(typeof module!=='undefined'&&module.exports){module.exports=global.DDT2Views;return;}

@@ -306,3 +306,23 @@ img.team-crest.profile-uma-icon {
 
 .season-rank-list .stat-rank-art {width:44px;height:44px;object-fit:contain;flex:none;}
 .season-rank-list .stat-card-art {display:block;width:42px;height:56px;flex:none;border-radius:3px;background-size:600% 400%;background-repeat:no-repeat;}
+.draft-course-list{padding:0;list-style:none;border-block:1px solid var(--line)}
+.draft-course-list li{display:grid;grid-template-columns:6em minmax(12em,1fr) auto;gap:12px;align-items:center;padding:14px 12px}
+.draft-course-list li+li,.draft-actions tbody tr{border-top:1px solid var(--line)}
+.draft-course-list li:nth-child(odd),.draft-actions thead{background:#241c23}
+.course-race-label,.draft-actions th{color:var(--gold-soft)}
+.course-conditions{display:flex;gap:6px;flex-wrap:wrap}
+.course-condition{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid #594753;border-radius:7px;background:#241d25;font-size:.82rem;line-height:1.4}
+.course-condition img,.course-condition svg{flex:none;object-fit:contain;fill:currentColor}
+.course-condition[data-condition=turf]{color:#a5dfae}.course-condition[data-condition=dirt]{color:#e0ba94}
+.course-condition[data-condition=left],.course-condition[data-condition=right]{color:#c3d8f4}
+.course-condition:is([data-condition=soft],[data-condition=heavy],[data-condition=good]){color:#add9f6}
+.draft-actions{width:100%;border-collapse:collapse;table-layout:fixed}
+.draft-actions :is(th,td){text-align:left;vertical-align:top;padding:12px;overflow-wrap:anywhere}
+.draft-actions th:first-child{width:21%}.draft-actions ol{margin:0;padding-left:1.7em}
+.draft-actions li+li{margin-top:.3em}.draft-actions li::marker{color:var(--gold-soft)}
+.draft-actions .eligible-umas{list-style:none;padding:0}
+@media(max-width:900px){.draft-course-list li{grid-template-columns:6em minmax(0,1fr)}.course-conditions{grid-column:1/-1}}
+@media(max-width:550px){.draft-actions :is(th,td){padding:9px 5px;font-size:.85rem}.draft-actions th:first-child{width:22%}.course-conditions{gap:4px}.course-condition{padding:2px 5px}}
+@media(min-width:901px){.course-conditions{display:grid;grid-template-columns:4.7em 5.1em 5.5em 5.6em 5em}}
+@media(max-width:550px){.course-condition{font-size:.75rem;padding:2px 4px;gap:3px}.course-condition :is(svg,img){width:16px;height:16px}}

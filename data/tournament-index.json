@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T01:04:24Z",
+  "generated_at": "2026-11-29T23:55:16Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -357,9 +357,211 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r1-m1",
+        "status": "in_progress",
+        "track_pool": [],
+        "track_picks": [
+          {
+            "team_id": "dominate",
+            "track": "Fukushima 2000 m"
+          },
+          {
+            "team_id": "dominare",
+            "track": "Kyoto (Outer) 1600 m"
+          },
+          {
+            "team_id": "dominate",
+            "track": "Sapporo 1500 m"
+          },
+          {
+            "team_id": "dominare",
+            "track": "Kyoto (Outer) 3000 m"
+          },
+          {
+            "team_id": "dominate",
+            "track": "Sapporo 2000 m"
+          },
+          {
+            "team_id": "dominare",
+            "track": "Niigata (Inner) 2200 m"
+          },
+          {
+            "team_id": "dominate",
+            "track": "Nakayama (Outer) 1600 m"
+          },
+          {
+            "team_id": "dominare",
+            "track": "Fukushima 2600 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "dominate",
+            "track": "Kyoto (Outer) 3000 m"
+          },
+          {
+            "team_id": "dominare",
+            "track": "Sapporo 2000 m"
+          }
+        ],
+        "final_tracks": [
+          "Fukushima 2000 m · Turf · Right · Winter · Snowy · Soft",
+          "Kyoto (Outer) 1600 m · Turf · Right · Winter · Sunny · Firm",
+          "Sapporo 1500 m · Turf · Right · Spring · Sunny · Good",
+          "Niigata (Inner) 2200 m · Turf · Left · Winter · Cloudy · Firm",
+          "Nakayama (Outer) 1600 m · Turf · Right · Fall · Sunny · Firm",
+          "Fukushima 2600 m · Turf · Right · Spring · Rainy · Heavy"
+        ],
+        "tiebreaker_track": "Hakodate 2000 m · Turf · Right · Fall · Cloudy · Good",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominare",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Narita Taishin"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Christmas Oguri Cap"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominate",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Dober"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Wedding Mayano Top Gun"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Blaze Narita Brian"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Gold Ship"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Ryan"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Manhattan Cafe"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominare",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "New Year Kitasan Black"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominare",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Special Week"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Haru Urara"
+          }
+        ],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominate",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Dober"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Wedding Mayano Top Gun"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Blaze Narita Brian"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Gold Ship"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Ryan"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Manhattan Cafe"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Special Week"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Haru Urara"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "",
+        "external_match_id": null,
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R1/Dominate vs Dominare/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -370,12 +572,173 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
-        "uma_picks": [],
-        "uma_bans": [],
-        "uma_additions": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominare",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Narita Taishin",
+            "variant_id": 105001,
+            "portrait": "assets/runners/105001.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Christmas Oguri Cap"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominate",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Dober",
+            "variant_id": 105901,
+            "portrait": "assets/runners/105901.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Wedding Mayano Top Gun"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Blaze Narita Brian"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Gold Ship",
+            "variant_id": 100701,
+            "portrait": "assets/runners/100701.webp"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Ryan",
+            "variant_id": 102701,
+            "portrait": "assets/runners/102701.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Manhattan Cafe",
+            "variant_id": 102501,
+            "portrait": "assets/runners/102501.webp"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominare",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "New Year Kitasan Black"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominare",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Special Week",
+            "variant_id": 100101,
+            "portrait": "assets/runners/100101.webp"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Haru Urara"
+          }
+        ],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominate",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Dober",
+            "variant_id": 105901,
+            "portrait": "assets/runners/105901.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Wedding Mayano Top Gun"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Blaze Narita Brian"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Gold Ship",
+            "variant_id": 100701,
+            "portrait": "assets/runners/100701.webp"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Mejiro Ryan",
+            "variant_id": 102701,
+            "portrait": "assets/runners/102701.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Manhattan Cafe",
+            "variant_id": 102501,
+            "portrait": "assets/runners/102501.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Special Week",
+            "variant_id": 100101,
+            "portrait": "assets/runners/100101.webp"
+          },
+          {
+            "team_id": "dominate",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "dominare",
+            "uma": "Haru Urara"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",

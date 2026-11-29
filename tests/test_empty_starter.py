@@ -39,12 +39,24 @@ class UpcomingEventTests(unittest.TestCase):
         self.assertEqual([[s.get('team') or s['winner_of'] for s in m['sources']] for m in index['matches']], [['dominate', 'dominare'], ['domimommy', 'dominion'], ['dominante', 'domimoon'], ['dominium', 'domineer'], ['dominance', 'r1-m1'], ['r1-m2', 'dominacion'], ['dominant-h', 'r1-m3'], ['r1-m4', 'dominator'], ['r2-m1', 'r2-m2'], ['r2-m3', 'r2-m4'], ['r3-m1', 'r3-m2']])
         self.assertEqual(index['prize']['count'], 6)
         for match in index['matches']:
-            for key in ('winner_id', 'scores', 'draft', 'reported_results', 'races', 'lineup', 'player_points'):
+            for key in ('winner_id', 'scores', 'reported_results', 'races', 'lineup', 'player_points'):
                 self.assertFalse(match[key], (match['id'], key))
+            if match['id'] == 'r1-m1':
+                draft = match['draft']
+                self.assertEqual(len(draft['final_tracks']), 6)
+                self.assertTrue(draft['tiebreaker_track'].startswith('Hakodate 2000 m'))
+                self.assertEqual(len(draft['track_vetoes']), 2)
+                for team in ('dominate', 'dominare'):
+                    self.assertEqual(sum(p['team_id'] == team for p in draft['uma_pre_bans']), 2)
+                    self.assertEqual(sum(p['team_id'] == team for p in draft['uma_selections']), 6)
+            else:
+                self.assertFalse(match['draft'], match['id'])
 
     def test_historical_files_cannot_leak_into_public_build(self):
         source = ROOT / ARCHIVE
-        self.assertEqual({p.name for p in source.iterdir()}, {'tournament.json', 'control.json'})
+        self.assertEqual({p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()},
+                         {'tournament.json', 'control.json', 'R1/Dominate vs Dominare/match.json',
+                          'R1/Dominate vs Dominare/draft.json'})
         self.assertEqual(list((ROOT / 'data/tournament-races').glob('*.json')), [])
         for name in ('bracket.json', 'drafts.json', 'index.json', 'match_scores.json', 'standings.json'):
             self.assertFalse((ROOT / 'data' / name).exists(), name)

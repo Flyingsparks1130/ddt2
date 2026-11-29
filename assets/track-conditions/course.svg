@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 18v-3a7 7 0 0 1 7-7h5V4l7 6-7 6v-4h-5a3 3 0 0 0-3 3v3z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><use href="#right" transform="translate(24 0) scale(-1 1)"/></symbol>
+  <symbol id="turf" viewBox="0 0 24 24"><path d="M3 20c1-5 0-9-2-13 4 2 6 5 7 8C8 10 10 5 13 2l-1 12c2-4 5-7 10-9-4 5-6 10-6 15z"/></symbol>
+  <symbol id="dirt" viewBox="0 0 24 24"><path d="m2 17 6-7 4 2 3-7 7 12-2 3H4z"/><path d="m7 14 2 1m5-2 2 1" fill="none" stroke="#674426" stroke-width="2"/></symbol>
+  <symbol id="firm" viewBox="0 0 24 24"><path d="M3 10h18v3H3zm2 5h14v3H5z"/></symbol>
+  <symbol id="good" viewBox="0 0 24 24"><path d="M12 2s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8ZM3 17h18v3H3z"/></symbol>
+  <symbol id="soft" viewBox="0 0 24 24"><path d="M8 3S4 8 4 11a4 4 0 1 0 8 0c0-3-4-8-4-8Zm10 1s-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6ZM3 18h18v2H3z"/></symbol>
+  <symbol id="heavy" viewBox="0 0 24 24"><path d="M7 1S3 6 3 9a4 4 0 0 0 8 0c0-3-4-8-4-8Zm10 0s-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6Zm0 10-4 6a4 4 0 1 0 8 0c0-2-4-6-4-6ZM2 17h8v3H2z"/></symbol>
+</svg>
