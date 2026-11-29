@@ -1,5 +1,7 @@
 # DDT2 artwork
 
+- Season and weather icons are Umamusume game artwork © Cygames, sourced from Game8’s [race list](https://game8.co/games/Umamusume-Pretty-Derby/archives/536131) and [weather guide](https://game8.co/games/Umamusume-Pretty-Derby/archives/537777). DDT2 supplies the direction, surface, and going symbols.
+
 - Hero racewear: [official Gentildonna gallery](https://umamusume.jp/character/gentildonna/), © Cygames. Original transparent PNG, 1160×1980.
 - Alternate racewear pose: the same official gallery’s concept illustration, original transparent PNG, 1125×1980. Source: https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/b71f00cf5ebb4e11b641ba15d5749ca1/gentildonna_03_3.png
 - Event visual: supplied by the tournament owner and credited to Yoi-Koi. Its original file is preserved; the interface interprets its crimson gradient, gold ornaments, crown and character-filled lettering.
