@@ -91,6 +91,9 @@ console.log('DDT2 views: twelve full team rosters, confirmed bracket and pending
  const before=animations;browser.matchMedia=()=>({matches:true});click('[data-guide-step]',steps[4]);assert.equal(animations,before);assert.match(panel.innerHTML,/remaining Uma is benched/);
  assert.match(guide.walkthrough(),/data-guide-step="4" aria-pressed="true"/,'Stage choice survives a page redraw');
  handlers.toggle({target:{classList:{contains:()=>true},open:true}});assert.match(guide.walkthrough(),/guide-transcript" open/,'Expanded written steps survive refresh');
+ click('[data-guide-step]',steps[2]);
+ assert.match(panel.innerHTML,/Each team bans two Umas/);
+ assert.deepEqual(panel.innerHTML.split('class="guide-ban-pair"').slice(1).map(team=>(team.match(/class="guide-ban-card"/g)||[]).length),[2,2]);
  click('[data-score-place]',scoreButtons[2]);assert.equal(totals.a.textContent,6);assert.equal(totals.b.textContent,1);
  click('[data-score-place]',scoreButtons[4]);assert.equal(totals.a.textContent,7);assert.equal(totals.b.textContent,0);assert.equal(fractions.a,1);assert.equal(fractions.b,0);
  assert.equal(announcement.textContent,'Team A: 7 points. Team B: 0 points.');
