@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T00:32:55Z",
+  "generated_at": "2026-11-30T00:39:17Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -1331,9 +1331,211 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r1-m3",
+        "status": "in_progress",
+        "track_pool": [],
+        "track_picks": [
+          {
+            "team_id": "dominante",
+            "track": "Tokyo 1600 m"
+          },
+          {
+            "team_id": "domimoon",
+            "track": "Sapporo 2600 m"
+          },
+          {
+            "team_id": "dominante",
+            "track": "Kyoto (Outer) 1800 m"
+          },
+          {
+            "team_id": "domimoon",
+            "track": "Nakayama (Inner) 2500 m"
+          },
+          {
+            "team_id": "dominante",
+            "track": "Kyoto (Outer) 2200 m"
+          },
+          {
+            "team_id": "domimoon",
+            "track": "Niigata (Inner) 2400 m"
+          },
+          {
+            "team_id": "dominante",
+            "track": "Tokyo 2400 m"
+          },
+          {
+            "team_id": "domimoon",
+            "track": "Hanshin (Outer) 2400 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "dominante",
+            "track": "Sapporo 2600 m"
+          },
+          {
+            "team_id": "domimoon",
+            "track": "Tokyo 1600 m"
+          }
+        ],
+        "final_tracks": [
+          "Kyoto (Outer) 1800 m · Turf · Right · Spring · Sunny · Firm",
+          "Nakayama (Inner) 2500 m · Turf · Right · Winter · Snowy · Good",
+          "Kyoto (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+          "Niigata (Inner) 2400 m · Turf · Left · Fall · Sunny · Firm",
+          "Tokyo 2400 m · Turf · Left · Winter · Snowy · Good",
+          "Hanshin (Outer) 2400 m · Turf · Right · Spring · Sunny · Firm"
+        ],
+        "tiebreaker_track": "Kyoto (Outer) 1400 m · Turf · Right · Winter · Sunny · Good",
+        "uma_pre_bans": [
+          {
+            "team_id": "domimoon",
+            "uma": "Ballroom Seiun Sky"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Gold Ship"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Valentine Mihono Bourbon"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominante",
+            "uma": "Festival Tamamo Cross"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Daiwa Scarlet"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Narita Taishin"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Nakayama Festa"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Silence Suzuka"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Festival Inari One"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Valentine Eishin Flash"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "New Year Kitasan Black"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "domimoon",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Mejiro Palmer"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Super Creek"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Maruzensky"
+          }
+        ],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominante",
+            "uma": "Festival Tamamo Cross"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Daiwa Scarlet"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Narita Taishin"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Nakayama Festa"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Silence Suzuka"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Festival Inari One"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Valentine Eishin Flash"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Mejiro Palmer"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Super Creek"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Maruzensky"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "",
+        "external_match_id": null,
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R1/Dominante vs Domimoon/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -1344,12 +1546,209 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
-        "uma_picks": [],
-        "uma_bans": [],
-        "uma_additions": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "domimoon",
+            "uma": "Ballroom Seiun Sky",
+            "variant_id": 102002,
+            "portrait": "assets/runners/102002.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Gold Ship",
+            "variant_id": 100701,
+            "portrait": "assets/runners/100701.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominante",
+            "uma": "Festival Tamamo Cross",
+            "variant_id": 102102,
+            "portrait": "assets/runners/102102.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Daiwa Scarlet",
+            "variant_id": 100902,
+            "portrait": "assets/runners/100902.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Narita Taishin",
+            "variant_id": 105001,
+            "portrait": "assets/runners/105001.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Nakayama Festa",
+            "variant_id": 104901,
+            "portrait": "assets/runners/104901.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Silence Suzuka",
+            "variant_id": 100201,
+            "portrait": "assets/runners/100201.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Festival Inari One",
+            "variant_id": 103402,
+            "portrait": "assets/runners/103402.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Valentine Eishin Flash",
+            "variant_id": 103702,
+            "portrait": "assets/runners/103702.webp"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "domimoon",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Mejiro Palmer",
+            "variant_id": 106401,
+            "portrait": "assets/runners/106401.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Super Creek",
+            "variant_id": 104501,
+            "portrait": "assets/runners/104501.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          }
+        ],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominante",
+            "uma": "Festival Tamamo Cross",
+            "variant_id": 102102,
+            "portrait": "assets/runners/102102.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Christmas Daiwa Scarlet",
+            "variant_id": 100902,
+            "portrait": "assets/runners/100902.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Narita Taishin",
+            "variant_id": 105001,
+            "portrait": "assets/runners/105001.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Nakayama Festa",
+            "variant_id": 104901,
+            "portrait": "assets/runners/104901.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Silence Suzuka",
+            "variant_id": 100201,
+            "portrait": "assets/runners/100201.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Festival Inari One",
+            "variant_id": 103402,
+            "portrait": "assets/runners/103402.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Valentine Eishin Flash",
+            "variant_id": 103702,
+            "portrait": "assets/runners/103702.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Mejiro Palmer",
+            "variant_id": 106401,
+            "portrait": "assets/runners/106401.webp"
+          },
+          {
+            "team_id": "dominante",
+            "uma": "Super Creek",
+            "variant_id": 104501,
+            "portrait": "assets/runners/104501.webp"
+          },
+          {
+            "team_id": "domimoon",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",

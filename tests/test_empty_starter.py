@@ -38,10 +38,11 @@ class UpcomingEventTests(unittest.TestCase):
         self.assertEqual([m['status'] for m in index['matches']], ['ready'] * 4 + ['awaiting_opponent'] * 7)
         self.assertEqual([[s.get('team') or s['winner_of'] for s in m['sources']] for m in index['matches']], [['dominate', 'dominare'], ['domimommy', 'dominion'], ['dominante', 'domimoon'], ['dominium', 'domineer'], ['dominance', 'r1-m1'], ['r1-m2', 'dominacion'], ['dominant-h', 'r1-m3'], ['r1-m4', 'dominator'], ['r2-m1', 'r2-m2'], ['r2-m3', 'r2-m4'], ['r3-m1', 'r3-m2']])
         self.assertEqual(index['prize']['count'], 6)
+        tiebreakers = {'r1-m1': 'Hakodate 2000 m', 'r1-m2': 'Tokyo 2100 m · Dirt',
+                       'r1-m3': 'Kyoto (Outer) 1400 m · Turf'}
         for match in index['matches']:
             for key in ('winner_id', 'scores', 'reported_results', 'races', 'lineup', 'player_points'):
                 self.assertFalse(match[key], (match['id'], key))
-            tiebreakers = {'r1-m1': 'Hakodate 2000 m', 'r1-m2': 'Tokyo 2100 m · Dirt'}
             if match['id'] in tiebreakers:
                 draft = match['draft']
                 self.assertEqual(len(draft['final_tracks']), 6)
@@ -58,7 +59,8 @@ class UpcomingEventTests(unittest.TestCase):
         self.assertEqual({p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()},
                          {'tournament.json', 'control.json', 'R1/Dominate vs Dominare/match.json',
                           'R1/Dominate vs Dominare/draft.json', 'R1/Domimommy vs Dominion/match.json',
-                          'R1/Domimommy vs Dominion/draft.json'})
+                          'R1/Domimommy vs Dominion/draft.json', 'R1/Dominante vs Domimoon/match.json',
+                          'R1/Dominante vs Domimoon/draft.json'})
         self.assertEqual(list((ROOT / 'data/tournament-races').glob('*.json')), [])
         for name in ('bracket.json', 'drafts.json', 'index.json', 'match_scores.json', 'standings.json'):
             self.assertFalse((ROOT / 'data' / name).exists(), name)
