@@ -98,6 +98,10 @@
   const figure = p => global.UmaRaceArt?.figure(p) || '<span class="uma-art-placeholder" role="img" aria-label="Exact outfit artwork unavailable">◇</span>';
   function detail(p, d) {
     const artwork = global.UmaRaceArt?.resolve(p);
+    if(p.disqualified)return `<div class="matchday-build-art is-disqualified">${figure(p)}</div><div class="matchday-build-info">
+      <p class="matchday-owner"><span>Trainer</span> ${esc(p.display_name)}</p><h3>${esc(p.uma)}</h3>
+      ${artwork ? `<p class="matchday-outfit"><span>Outfit</span> ${esc(artwork.outfit_name)}</p>` : ''}
+      <strong class="matchday-dq">Disqualified</strong></div>`;
     const statLabels = [['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']];
     return `<div class="matchday-build-art">${figure(p)}</div><div class="matchday-build-info">
       <p class="matchday-owner"><span>Trainer</span> ${esc(p.display_name || p.owner || 'Player not announced')}</p><h3>${esc(artwork?.character_name || p.uma || p.name || 'Uma not announced')}</h3>
@@ -112,7 +116,7 @@
     const chosen = players.find(p => identity(p) === selected.get(key)) || players[0];
     const panelId = `build-${encodeURIComponent(key)}`;
     return `<section class="matchday-lineup" data-lineup-group="${esc(key)}"><header><a href="team.html?id=${encodeURIComponent(team.id)}">${esc(team.name)}</a>${followButton(d, team.id)}</header>
-      ${players.length ? `<div class="matchday-picker" role="group" aria-label="${esc(team.name)} lineup">${players.map((p,i) => `<button type="button" data-runner="${i}" aria-pressed="${p===chosen}" aria-controls="${panelId}" aria-label="View ${esc(p.uma || p.name)}${p.display_name?' · '+esc(p.display_name):''}">${figure(p)}<span>${esc(p.display_name || p.owner || p.uma || p.name)}</span></button>`).join('')}</div><div class="matchday-build" id="${panelId}" aria-live="polite" aria-atomic="true">${detail(chosen,d)}</div>` : '<div class="matchday-lineup-empty"><span aria-hidden="true">◇</span><h3>Lineup Not Announced</h3><p>Published Umas and builds will appear here.</p></div>'}
+      ${players.length ? `<div class="matchday-picker" role="group" aria-label="${esc(team.name)} lineup">${players.map((p,i) => `<button type="button" ${p.disqualified?'class="is-disqualified" ':''}data-runner="${i}" aria-pressed="${p===chosen}" aria-controls="${panelId}" aria-label="View ${esc(p.uma || p.name)}${p.display_name?' · '+esc(p.display_name):''}">${figure(p)}<span>${esc(p.display_name || p.owner || p.uma || p.name)}${p.disqualified?' <b class="matchday-dq">DQ</b>':''}</span></button>`).join('')}</div><div class="matchday-build" id="${panelId}" aria-live="polite" aria-atomic="true">${detail(chosen,d)}</div>` : '<div class="matchday-lineup-empty"><span aria-hidden="true">◇</span><h3>Lineup Not Announced</h3><p>Published Umas and builds will appear here.</p></div>'}
     </section>`;
   }
   function lineups(d, m, clubId) {

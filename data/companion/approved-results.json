@@ -11667,6 +11667,16 @@
               }
             ]
           }
+        },
+        "disqualifications": {
+          "ddt2-4996cd912d3beec4f67a": {
+            "name": "Oguri Cap",
+            "card": 100601
+          },
+          "ddt2-551d69c24d92a1a56656": {
+            "name": "Super Creek",
+            "card": 104501
+          }
         }
       },
       {

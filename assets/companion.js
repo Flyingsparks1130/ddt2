@@ -126,11 +126,12 @@ function renderMatches() {
         <span class="race-context">${esc(roundLabel(r.match))} · ${esc(r.match.name)}</span>
       </summary>
         ${table(['Place','Portrait','Player','Umamusume','Team','Time','Points'], [...r.rows].sort((a,b) => a.rank-b.rank).map(row => {
-          const variant=window.UmaRaceArt?.resolve(row);
-          const image=variant&&Number.isInteger(Number(row.card))&&runnerPortraits[row.card];
+          const dq=series.find(s=>s.id===r.match.id)?.disqualifications?.[row.playerId];
+          const variant=window.UmaRaceArt?.resolve(dq||row);
+          const image=variant&&runnerPortraits[dq?.card||row.card];
           const millis=Math.round(row.finishTime*1000);
           const finish=Math.floor(millis/60000)+':'+String(Math.floor(millis/1000)%60).padStart(2,'0')+'.'+String(millis%1000).padStart(3,'0');
-          return `<tr><td>${row.rank}</td><td>${image?`<img class="cp-runner-portrait" src="${esc(image)}" alt="">`:''}</td><td>${esc(row.playerName)}</td><td class="cp-name">${esc(variant?.character_name||row.name)}<small class="cp-meta">${esc(variant?.outfit_name||'')}</small></td><td>${window.DDT2Matchday?.teamCrest(row.teamId||row.team,teamArtwork) || ''}${esc(row.team||'—')}</td><td>${finish}</td><td>${esc(row.points)}</td></tr>`;
+          return `<tr><td>${dq?'DQ':row.rank}</td><td>${image?`<img class="cp-runner-portrait" src="${esc(image)}" alt="">`:''}</td><td>${esc(row.playerName)}</td><td class="cp-name">${esc(variant?.character_name||dq?.name||row.name)}<small class="cp-meta">${esc(variant?.outfit_name||'')}</small></td><td>${window.DDT2Matchday?.teamCrest(row.teamId||row.team,teamArtwork) || ''}${esc(row.team||'—')}</td><td>${finish}</td><td>${esc(row.points)}</td></tr>`;
         }).join(''))}
         <p class="cp-meta race-approval">Approved by ${esc(r.operator)} · ${esc(new Date(r.approvedAt).toLocaleString())}</p>
       </details>`).join('') : '<section class="cp-panel"><h2>No Race Results Yet</h2><p class="cp-meta">Results will appear after the first race.</p></section>'}`;

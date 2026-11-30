@@ -15,7 +15,7 @@ if(fs.existsSync(path.join(root,'data/companion/approved-results.json'))){
     m.races.push({id});
     docs[id]={scoring_verified:true,raw_sha256:r.fingerprint,results:r.rows.map(row=>{
      const build=s.builds?.[row.playerId]||{};
-     return {eligible:true,team_id:row.teamId,owner:row.playerName,uma:row.name,variant_id:row.card,stats:Object.fromEntries(Object.entries(build.stats||{}).map(([k,v])=>[k==='Wit'?'wisdom':k.toLowerCase(),v])),skills:build.skills,support:build.support,running_style_code:row.style,
+     return {eligible:!s.disqualifications?.[row.playerId],team_id:row.teamId,owner:row.playerName,uma:row.name,variant_id:row.card,stats:Object.fromEntries(Object.entries(build.stats||{}).map(([k,v])=>[k==='Wit'?'wisdom':k.toLowerCase(),v])),skills:build.skills,support:build.support,running_style_code:row.style,
       aptitudes:Object.fromEntries(Object.entries(build.aptitudes||{}).map(([k,v])=>[k.toLowerCase(),v]))};
     })};
    }
