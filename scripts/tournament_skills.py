@@ -58,7 +58,7 @@ def metadata():
 
 
 def normalized_skill(skill_id, card_id):
-    if not isinstance(skill_id, int) or not isinstance(card_id, int):
+    if not isinstance(skill_id, int) or not isinstance(card_id, int) or not 100000 <= card_id <= 999999:
         return skill_id
     text = str(card_id)
     unique = 100000 + 10000*(int(text[-2:])-1) + int(text[1:-2])*10 + 1

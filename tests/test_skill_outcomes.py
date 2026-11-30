@@ -34,6 +34,12 @@ class SkillOutcomeTests(unittest.TestCase):
         self.assertEqual(outcomes['200002']['status'], 'failed_condition')
         self.assertEqual(outcomes['200003']['status'], 'activated')
 
+    def test_missing_card_id_preserves_recorded_skills(self):
+        self.raw['raceHorse'][0]['responseHorseData']['card_id'] = 0
+        with patch('tournament_skills.metadata', return_value=self.definitions):
+            attach_skill_outcomes(self.raw, self.replay)
+        self.assertEqual(self.replay['runners'][0]['skill_outcomes']['200003']['status'], 'activated')
+
     def test_unverified_stream_does_not_invent_failure_reasons(self):
         self.raw['randomSeed'] = 2
         with patch('tournament_skills.metadata', return_value=self.definitions):
