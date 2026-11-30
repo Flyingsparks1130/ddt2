@@ -307,6 +307,7 @@ img.team-crest.profile-uma-icon {
 .season-rank-list .stat-rank-art {width:44px;height:44px;object-fit:contain;flex:none;}
 .season-rank-list .stat-card-art {display:block;width:42px;height:56px;flex:none;border-radius:3px;background-size:600% 400%;background-repeat:no-repeat;}
 .draft-board>.season-section>h2{margin-block-end:clamp(12px,1.4vw,20px)}
+.draft-complete{color:var(--gold-soft);font-weight:700;white-space:nowrap}
 .draft-course-list,.match-result-list{list-style:none;margin:0;padding:0;max-width:74rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#201a20}
 .draft-course-list>li+li,.match-result-list>li+li{border-top:1px solid #403239}
 .draft-course-list>li:nth-child(even),.match-result-list>li:nth-child(even){background:#251e24}

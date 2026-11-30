@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "match_id": "r1-m1",
-  "status": "in_progress",
+  "status": "locked",
   "track_picks": [
     {
       "team_id": "dominate",

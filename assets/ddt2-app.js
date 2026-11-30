@@ -14,11 +14,16 @@
  const startDate=event=>event.start_date?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(event.start_date)):'';
  const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
  function status(m,roundSchedule,view){
-  if(m.status!=='ready' && m.status!=='awaiting_opponent'){
+  if(view!=='draft' && m.status!=='ready' && m.status!=='awaiting_opponent'){
    return {complete:'Final',forfeit:'Forfeit',in_progress:'In progress',needs_review:'Under review'}[m.status]||'Pending';
   }
   const date=roundSchedule?.[m.round]?.[view==='draft'?'draft':'races'];
-  return date?`<time datetime="${esc(date)}">${shortDate.format(new Date(date))}</time>`:'TBD';
+  const when=date?`<time datetime="${esc(date)}">${shortDate.format(new Date(date))}</time>`:'TBD';
+  if(view==='draft' && m.draft?.status==='locked'){
+   const indicator='<span class="draft-complete"><span aria-hidden="true">✓</span> Draft complete</span>';
+   return date?when+' · '+indicator:indicator;
+  }
+  return when;
  }
  const matchURL=(m,view='results')=>`archive.html?${new URLSearchParams({round:m.round,match:m.id,view})}`;
  const lineup=m=>(m.lineup?.length?m.lineup:m.draft_lineup?.length?m.draft_lineup:m.draft?.roster||[]).filter(p=>!p.benched);
@@ -212,6 +217,7 @@
  }
  function draftBoard(m,teamArtwork){
   const draft=m.draft||{},teams=(m.participants||[]).filter(Boolean);
+  if(teams.length===2 && teams[1].id===draft.track_picks?.[0]?.team_id)teams.reverse();
   const names=new Map(teams.map(t=>[t.id,t.name]));
   const schedule=(draft.final_tracks||[]).map((track,i)=>scheduleRow(track,'Race '+(i+1)));
   if(draft.tiebreaker_track)schedule.push(scheduleRow(draft.tiebreaker_track,'Tiebreaker'));
@@ -239,7 +245,7 @@
   if(!m)return bracket(d);
   const view=d.params.get('view')==='draft'?'draft':'results';
   return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
-   (view==='draft'?draftBoard(m,d.event.team_artwork):results(m))+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`;
+   (view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`);
  }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
  global.DDT2Views={views,record,lineup,match,esc};

@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r1-m4",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "domineer",
+      "track": "Hanshin (Outer) 1800 m"
+    },
+    {
+      "team_id": "dominium",
+      "track": "Fukushima 1800 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Kyoto 1800 m"
+    },
+    {
+      "team_id": "dominium",
+      "track": "Hanshin (Inner) 2000 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Tokyo 2100 m"
+    },
+    {
+      "team_id": "dominium",
+      "track": "Kyoto (Outer) 1600 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Morioka 2000 m"
+    },
+    {
+      "team_id": "dominium",
+      "track": "Hanshin (Inner) 2200 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "domineer",
+      "track": "Fukushima 1800 m"
+    },
+    {
+      "team_id": "dominium",
+      "track": "Tokyo 2100 m"
+    }
+  ],
+  "final_tracks": [
+    "Hanshin (Outer) 1800 m · Turf · Right · Winter · Sunny · Firm",
+    "Hanshin (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+    "Kyoto 1800 m · Dirt · Right · Winter · Sunny · Firm",
+    "Kyoto (Outer) 1600 m · Turf · Right · Summer · Sunny · Firm",
+    "Morioka 2000 m · Dirt · Left · Spring · Sunny · Firm",
+    "Hanshin (Inner) 2200 m · Turf · Right · Spring · Sunny · Firm"
+  ],
+  "tiebreaker_track": "Kyoto (Inner) 1400 m · Turf · Right · Winter · Sunny · Firm",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominium",
+      "uma": "Agnes Digital"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Copano Rickey"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Festival Inari One"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Summer Maruzensky"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "domineer",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Smart Falcon"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Taiki Shuttle"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Fantasy El Condor Pasa"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Inari One"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Gold City"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Bamboo Memory"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Valentine Mihono Bourbon"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominium",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Smart Falcon"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "dominium",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Halloween Agnes Digital"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Valentine Ines Fujin"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominium",
+      "uma": "Taiki Shuttle"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Fantasy El Condor Pasa"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Inari One"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Gold City"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Bamboo Memory"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Halloween Agnes Digital"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "dominium",
+      "uma": "Valentine Ines Fujin"
+    }
+  ]
+}
