@@ -1,6 +1,6 @@
 // Tournament aggregates: one build per trainer/match, one reported race per match/number.
 'use strict';
-const distanceType=m=>m<=1400?'Sprint':m<=1800?'Mile':m<=2400?'Medium':'Long';
+const {distanceType}=require('../assets/ddt2-matchday.js');
 const trackKey=s=>{const m=String(s||'').match(/^(.+?\b\d{3,4}m)/i);return m?m[1].replace(/\s+/g,' ').trim()+' · '+(/dirt/i.test(s)?'Dirt':'Turf'):String(s||'Unknown');};
 const add=(map,key,n=1)=>map.set(String(key),(map.get(String(key))||0)+n);
 function ranking(map,describe=k=>({name:k})) {let last=-1,rank=0;return [...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([id,count],i)=>{if(count!==last)rank=i+1;last=count;return {id,...describe(id),count,rank};});}

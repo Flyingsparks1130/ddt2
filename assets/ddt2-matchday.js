@@ -11,6 +11,13 @@
   const rows = m => (m.lineup?.length ? m.lineup : m.draft_lineup?.length ? m.draft_lineup : m.draft?.roster || []).filter(p => !p.benched);
   const belongs = (m, id) => m.participants?.some(t => t?.id === id);
   const ended = m => Boolean(m.winner_id) || ['complete','forfeit'].includes(m.status);
+  function distanceType(metres) {
+    if (!Number.isFinite(metres) || metres <= 0) return '';
+    if (metres <= 1400) return 'Sprint';
+    if (metres <= 1800) return 'Mile';
+    if (metres <= 2400) return 'Medium';
+    return 'Long';
+  }
   // Each registered team keeps the same heraldic charge across tournament views.
   const charges = new Map(Object.entries({
     dominator: 'M10 15l5 4 5-9 5 9 5-4-3 12H13Z',
@@ -266,7 +273,7 @@
       if (d && (e.key===preference.key(d.event.id) || e.key===null)) { preference.external(d.event.id); d.favorite=preference.get(d.event.id,d.index.teams); rerender(); }
     });
   }
-  const api = {outcome,winMark,lineupHistory,teamCrest,featured,createPreference,preference,followButton,hub,lineups,clubLineup,detail,bind,pathMatches,bracketTools,paintBracket,entrance,present};
+  const api = {distanceType,outcome,winMark,lineupHistory,teamCrest,featured,createPreference,preference,followButton,hub,lineups,clubLineup,detail,bind,pathMatches,bracketTools,paintBracket,entrance,present};
   global.DDT2Matchday = api;
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
 })(typeof window !== 'undefined' ? window : globalThis);
