@@ -1,52 +1,100 @@
-DDT2 OPERATIONS — COMPANION 0.6.13
+DDT2 Helper 0.6.14
+Commentator's race-day guide
 
-1. Open http://127.0.0.1:27840/. A new Race Desk starts with the four confirmed
-   Round 1 matchups. Under Teams & connection, click Check DDT2 for updates
-   to load published scores, winners and confirmed next-round matchups.
-2. Save exact in-game trainer aliases for registered players. Unknown aliases
-   can also be mapped gate by gate during race review.
-3. On Race Desk, choose a bracket match. Open Match Lineup and choose one Uma
-   and outfit per trainer. Save the lineup once for all six races and the tiebreaker.
-   To mark a player disqualified, check DQ beside their name and save the lineup. Clear DQ and save to reinstate them. This applies to the matchup broadcast only.
-4. Under On Air, select the match and race. Click Broadcast This Race to switch the overlays.
-5. Choose your own horseACT Saved races folder and enable watching. Existing
-   files are ignored at watcher startup; import an older file manually.
-   Capture next race attaches the next new valid export to the selected heat.
-   Loading another heat disarms the old selection.
-6. Let the race finish ON THE BROADCAST before approving. horseACT may save a
-   full simulated result before playback ends. Review all 10 entrants, their
-   registered players, the course and podium. Race points are 4 / 2 / 1.
-   Enter an operator name and approve the heat. This changes local totals only.
-7. Reaching 25 blocks further race approvals but does not declare a winner.
-   Confirm the series outcome separately after review. A score/race change
-   invalidates an earlier outcome confirmation. No automatic bracket advance.
-8. In Race Review, choose a finalized race and select Edit result to correct player assignments. Confirm the correction to update the existing race. Broadcast This Race changes the live race selection.
-9. After the first ten-runner capture is assigned, choose any of the ten under Uma Spotlight and click Show on broadcast. These choices stay with this matchup.
-10. When a team reaches 25, open Finalize, review the matchup score and confirm the winner. Download match ZIP includes approved-results.json and the original synced capture for each approved race under races/. Give the ZIP to the organizer, who uploads it to imports/ and runs Import approved match with its filename.
+START THE MATCHUP
 
-OBS SOURCES
-Use http://127.0.0.1:27840/overlay for the live tracker. The /matchup, /scoreboard, /race-result and /uma-highlight sources use 1920 x 1080. Download the stinger from Broadcast scenes, add an OBS Stinger transition, and choose a time of 850 ms. Select that transition for scene changes.
+1. Open Tournament Helper on the game PC.
+   In Teams & connection, click Check DDT2 for updates.
+   Wait for “matchups ready in Race Desk.”
 
-LOCAL STATE
-%LOCALAPPDATA%/DominatorTournament/tournament.json stores this PC's event.
-Raw imports are kept under raw/ by fingerprint. Duplicate exports cannot
-score twice. Stop the companion before copying or restoring its state.
-Each PC is independent; the website is the published view, not a multi-user
-editing server. Demo overlays and the native sample preview never score.
+2. Open Race desk > On Air. Choose your matchup and Race 1.
+   Click Broadcast This Race. Check the teams and race under ON THE BROADCAST.
 
-BETWEEN-RACE SCENES
-Use matchup and scoreboard as separate 1920 x 1080 OBS scenes.
-Matchup shows both teams and five player/Uma panels per side.
-Scoreboard columns R1-R6 and TB show cumulative points after each approved
-race, with the points earned in that race underneath. The total reflects any
-approved static override without rewriting the per-race progression.
-The last approved race supplies three podium cards and that race's 4/2/1.
-Pending results never appear. Add ?demo=1 to either URL to preview samples.
-Remove ?demo=1 for broadcast. Preview mode never edits tournament state.
-The Helper bundles full-body art and portraits for offline use. Exact outfit names come from the English game catalog.
+3. Open Match Lineup. Pick each player's Uma and outfit.
+   At 10 / 10, click Save lineup. This lineup lasts the whole matchup.
 
-MATCH MANAGEMENT
-DDT2 uses the published bracket. Select a match and choose Reset match to clear its results and winner. The same fixture, teams, drafted tracks, and lineups remain available. Captured races can be reviewed again. Resetting a match does not publish changes.
 
-UPDATING AN OPEN DESK
-If an earlier Helper is still running after 0.6.13 is installed, save any pending edits and open the Tournament Helper shortcut. Choose Yes to switch versions. The launcher checks the running desk again before switching. The game and saved tournament stay in place.
+RUN EACH RACE
+
+1. Get the race file using one of these options.
+   • Before the start, click Capture next race. After the finish, open the
+     new file in Race inbox. For first-time setup, see Automatic capture.
+   • Already have the file? Click Race inbox > Import horseACT JSON and
+     choose the original .json files. You can import all races together.
+
+2. In Check the result, verify the matchup, race and finishing order.
+   Choose the matchup and race and click Save race tag. You can change or
+   remove a pending file’s tag here. Assign each player once and click
+   Confirm players.
+
+3. After viewers see the finish, enter your name under Approving operator.
+   Tick the finish checkbox and click Approve race result. Check the score.
+
+4. Both teams below 25? Select the next heat and click Broadcast This Race.
+   Repeat from step 1. After Race 6, use Tiebreaker if both are below 25.
+
+
+FINISH THE MATCHUP
+
+1. Once a team reaches 25 or more, click Finalize matchup.
+   Check the winner and final score, then click Review matchup winner.
+
+2. Enter your name, tick the confirmation and click Confirm matchup winner.
+
+3. Click Download match ZIP. Send that one ZIP to the organizer.
+   For six races, it should contain approved-results.json and six original
+   race JSON files in the races folder. The organizer handles GitHub.
+
+
+SETUP ON A NEW PC
+
+Install or update
+  Extract the organizer's ZIP outside the game folder. Save any edits,
+  finish the race or cancel capture, and close Umamusume. Run Install.cmd.
+  For the game folder, use Steam > Umamusume > Manage > Browse local files.
+  The installer closes the idle Helper. If Windows Security blocks the
+  package, leave it blocked and tell the organizer.
+
+Automatic capture
+  Open Teams & connection > Race capture connection > Watch for new races.
+  Enter the folder where horseACT saves files on this PC, tick the watch
+  checkbox and click Save race folder.
+
+Set up OBS
+  Open Broadcast scenes. Copy each URL and its dimensions into an OBS
+  Browser source on this PC. Show Team matchup before the start, Live race
+  tracker during the race, and Race results or Series score after approval.
+  Live positions need the compatible Hachimi API v3 plugin on the game PC.
+
+
+IF SOMETHING IS MISSING
+
+Desk won't open
+  Start Tournament Helper, then open http://127.0.0.1:27840/ on that PC.
+
+Match dropdown empty or “download failed (403)”
+  In Teams & connection, click Use offline bracket. If Import reviewed
+  update is enabled, click it. Once the bracket is ready or says Saved
+  bracket, return to Race desk > On Air > Match. The four Round 1 matchups are listed below.
+
+    Dominate vs Dominare          Domimommy vs Dominion
+    Dominante vs Domimoon         Dominium vs Domineer
+
+  Still empty? Send the organizer your Helper version and the message
+  below the connection buttons. For later rounds, click Check DDT2 for
+  updates after the organizer publishes the results.
+
+Race file missing
+  Check where horseACT saved the race on the game PC. If the file is
+  already there, use Import horseACT JSON. Recover any missing original
+  before handing off the ZIP.
+
+Wrong player or DQ
+  Before approval, change the player's existing row to free up their name.
+  After approval, use Race Review > Edit result. Correct the rows, enter
+  your name, tick the finish checkbox and click Save race correction.
+  For an organizer-confirmed disqualification, toggle DQ in Match Lineup
+  and click Save lineup.
+
+ZIP button missing
+  Open Finalize and finish Confirm matchup winner for the correct series.

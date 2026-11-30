@@ -65,7 +65,7 @@ async function writeConfig(raw){const next=validateConfig(raw);await atomicWrite
  if(bridge){try{const result=await fetch(bridgeOrigin+'/api/config',{method:'POST',headers:{'Content-Type':'application/json',Origin:bridgeOrigin,'X-Dominator-Settings':'1'},body:JSON.stringify(next),signal:AbortSignal.timeout(1800)});if(!result.ok)throw Error(`Bridge returned ${result.status}`);config=await result.json();overlayNotice='Broadcast header synchronized.';}catch{overlayNotice='Settings saved. The game bridge will synchronize on reconnect.';}}else overlayNotice='Settings saved for the next game session.';return config;
 }
 function saveConfig(raw){const run=configTail.then(()=>writeConfig(raw));configTail=run.catch(()=>{});return run;}
-async function syncActive(){if(!store?.state.activeHeatId)return;const {match,heat}=heatFor(store.state,store.state.activeHeatId);await saveConfig({...config,tournament:store.state.tournament.name,matchup:match.name,stage:match.siteRoundId?roundName(match):match.stage,round:match.siteRoundId?'Race '+heat.number:match.round+' · HEAT '+heat.number,teams:Object.fromEntries(store.state.tournament.players.map(p=>[p.gameName,p.team]))});}
+async function syncActive(){if(!store?.state.activeHeatId)return;const {match,heat}=heatFor(store.state,store.state.activeHeatId);await saveConfig({...config,tournament:store.state.tournament.name,matchup:match.name,stage:match.siteRoundId?roundName(match):match.stage,round:match.siteRoundId?'Race '+heat.number:match.round+' · HEAT '+heat.number,teams:Object.fromEntries(store.state.tournament.players.filter(p=>match.playerIds.includes(p.id)&&p.gameName).map(p=>[p.gameName,p.team]))});}
 async function refreshBridge(){if(bridgeBusy)return;bridgeBusy=true;const wasOnline=!!bridge;try{const result=await fetch(bridgeOrigin+'/api/state',{signal:AbortSignal.timeout(700)});if(!result.ok)throw Error();bridge=await result.json();
  if(!wasOnline){if(store?.state.activeHeatId)await syncActive();else if(digest(bridge.config)!==digest(config))await saveConfig(config);}
  }catch{bridge=null;}finally{bridgeBusy=false;}}
@@ -75,7 +75,7 @@ async function importRace(raw,filename,heatId=null,fromWatch=false,source=null){
   requireThat(state.races.length<5000,'This tournament has reached the 5000-race limit.');
   const assignment=fromWatch?state.armedHeatId:heatId;if(assignment)heatFor(state,assignment);
   const entry={...race,id:id(),filename:path.basename(String(filename||'Imported race.json')).slice(0,200),heatId:assignment,status:'pending',mapping:{},importedAt:new Date().toISOString()};
-  state.races.push(entry);if(fromWatch&&assignment)state.armedHeatId=null;audit(state,'race.imported',{raceId:entry.id,heatId:assignment});return {id:entry.id,duplicate:false};});
+  state.races.push(entry);if(assignment&&assignment===state.armedHeatId)state.armedHeatId=null;audit(state,'race.imported',{raceId:entry.id,heatId:assignment});return {id:entry.id,duplicate:false};});
 }
 async function scanFiles(folder,depth=0){if(depth>5)return [];let found=[];for(const entry of await readdir(folder,{withFileTypes:true})){
  if(entry.isSymbolicLink())continue;const file=path.join(folder,entry.name);
@@ -95,7 +95,7 @@ function opsState(){
  const state=store.state,bundle=publicBundle(state);
  const {matches,races}=state;
  const trainerNames=[...new Set(races.flatMap(r=>r.runners.map(entry=>entry.trainer)).filter(Boolean))].sort();
- return {version:'0.6.13',revision:state.revision,tournament:state.tournament,trainerNames,canResetMatch:true,matchLineups:true,highlight:state.highlight||null,matches:matches.map(m=>({...m,round:roundName(m),stage:roundName(m),lineup:matchLineup(state,m),spotlight:spotlightRoster(state,m)})),site:state.site||null,series:allSeries(state),corrections:(state.corrections||[]).filter(c=>c.status!=='reset'),manualHeats:(state.manualHeats||[]).filter(h=>h.status!=='reset'),activeHeatId:state.activeHeatId,armedHeatId:state.armedHeatId,suggestedWatchFolder:path.join(os.homedir(),'Documents','Saved races'),
+ return {version:'0.6.14',revision:state.revision,tournament:state.tournament,trainerNames,canResetMatch:true,matchLineups:true,highlight:state.highlight||null,matches:matches.map(m=>({...m,round:roundName(m),stage:roundName(m),lineup:matchLineup(state,m),spotlight:spotlightRoster(state,m)})),site:state.site||null,series:allSeries(state),corrections:(state.corrections||[]).filter(c=>c.status!=='reset'),manualHeats:(state.manualHeats||[]).filter(h=>h.status!=='reset'),activeHeatId:state.activeHeatId,armedHeatId:state.armedHeatId,suggestedWatchFolder:path.join(os.homedir(),'Documents','Saved races'),
  races:races.map(({id,filename,heatId,status,importedAt,runners,voidReason})=>({id,filename,heatId,status,importedAt,count:runners.length,voidReason})),
  watch:state.watch,watchNotice,github:state.github,publication:publicationPreview(state,bundle,!!process.env.DOMINATOR_GITHUB_TOKEN),publications:state.publications.slice(-10).reverse(),
  standings:bundle.standings,audit:state.audit.slice(-30).reverse(),locked:state.races.some(r=>r.status==='approved'),bridge:{connected:!!bridge,active:!!bridge?.active,count:bridge?.runners?.length||0,version:bridge?.version||null},overlayNotice};}
@@ -106,7 +106,8 @@ async function mutate(route,body){
 const result=await store.transaction(async state=>{
   // Bracket imports confirm the reviewed source hash and merge into the latest
   // state under the store lock. Unrelated inbox arrivals cannot invalidate it.
-  if(route!=='ddt2-sync')checkRevision(state,body);
+  const compareTag=route==='assign'&&Object.hasOwn(body,'previousHeatId');
+  if(route!=='ddt2-sync'&&!compareTag)checkRevision(state,body);
   if(route==='reset-match'){
    const match=state.matches.find(m=>m.id===body.matchId);
    requireThat(match,'Match not found.',404);
@@ -117,7 +118,19 @@ const result=await store.transaction(async state=>{
    return {id:match.id};
   }
   if(route==='delete-match')throw new InputError('Refresh the Race Desk and choose Reset match.',409);
-  if(route==='ddt2-sync'){const sourceCache=[...previews.values()].find(preview=>preview.hash===body.sourceHash && (body.offline===undefined || preview.offline===body.offline));requireThat(sourceCache,'Refresh the DDT2 import preview first.',409);requireThat(!sourceCache.offline || state.site?.offline!==false,'The published bracket is already saved on this desk.',409);const result=importDDT2(state,sourceCache.source);state.site.offline=sourceCache.offline;audit(state,'ddt2.synchronized',{...result,commit:sourceCache.source.commit});return result;}
+  if(route==='ddt2-sync'||route==='switch-to-ddt2'){const sourceCache=[...previews.values()].find(preview=>preview.hash===body.sourceHash && (body.offline===undefined || preview.offline===body.offline));requireThat(sourceCache,'Refresh the DDT2 import preview first.',409);if(sourceCache.offline && state.site?.offline===false)return {readyMatches:state.matches.filter(m=>m.siteMatchId).length,savedBracket:true};
+   let backup;
+   if(route==='switch-to-ddt2'){
+    requireThat(body.confirm===true&&state.tournament.id!=='ddt2','Choose the saved DDT2 bracket or refresh it.');
+    backup=path.join(dataDir,'backups','tournament-'+id()+'.json');
+    await atomicWrite(backup,state);
+    const watch=state.watch,revision=state.revision;
+    const inbox=state.races.filter(r=>r.status==='pending'&&!r.heatId&&!r.approval).map(r=>({...r,mapping:{}}));
+    for(const key of Object.keys(state))delete state[key];
+    Object.assign(state,initialState(),{watch,revision,races:inbox});
+    audit(state,'tournament.archived',{backup});
+   }
+   const result=importDDT2(state,sourceCache.source);if(backup)result.backup=backup;state.site.offline=sourceCache.offline;audit(state,'ddt2.synchronized',{...result,commit:sourceCache.source.commit});return result;}
   else if(route==='lineup'){const result=saveLineup(state,body);audit(state,'match.lineup',result);return result;}
   else if(route==='player-alias'){const p=state.tournament.players.find(p=>p.id===body.playerId);requireThat(p,'Player not found.');const name=cleanName(String(body.gameName||'')).slice(0,120);requireThat(!name||!state.tournament.players.some(x=>x.id!==p.id&&x.gameName===name),'That in-game name is already assigned to another player.');p.gameName=name;audit(state,'player.alias',{playerId:p.id,name});}
   else if(route==='series-match')throw new InputError('DDT2 matchups come from the published bracket.',409);
@@ -165,7 +178,13 @@ const result=await store.transaction(async state=>{
     race.approval={operator,at:new Date().toISOString(),result:{raceId:race.id,match:review.match,heat:review.heat,track:review.track,rows:review.rows,rules:review.rules}};
     audit(state,'race.revised',{raceId:race.id,operator,previousHeat:before.result.heat.id,previousPlayers:before.result.rows.map(r=>r.playerId)});
    }
-   else if(route==='assign'){requireThat(race.status==='pending','Only pending results can be reassigned.');heatFor(state,body.heatId);race.heatId=body.heatId;race.mapping={};audit(state,'race.assigned',{raceId:race.id,heatId:race.heatId});}
+   else if(route==='assign'){requireThat(race.status==='pending','Only pending results can be reassigned.');if(compareTag)requireThat((race.heatId||null)===body.previousHeatId,'This file was retagged in another window. Open it in the inbox to see its current tag.',409);
+    const target=body.heatId?heatFor(state,body.heatId).match:null;
+    const previous=race.heatId?heatFor(state,race.heatId).match:null;
+    if(target?.id!==previous?.id)race.mapping={};
+    race.heatId=body.heatId||null;
+    if(race.heatId&&race.heatId===state.armedHeatId)state.armedHeatId=null;
+    audit(state,'race.assigned',{raceId:race.id,heatId:race.heatId});}
    else if(route==='map'){requireThat(race.status==='pending'&&race.heatId,'Assign the pending race to a heat first.');const {match}=heatFor(state,race.heatId);requireThat(body.mapping&&typeof body.mapping==='object'&&!Array.isArray(body.mapping),'Participant mapping is invalid.');const mapping={};for(const [index,pid] of Object.entries(body.mapping)){requireThat(race.runners.some(r=>String(r.index)===index)&&match.playerIds.includes(pid),'Participant mapping is invalid.');mapping[index]=pid;}if(state.tournament.id==='ddt2')requireThat(new Set(Object.values(mapping)).size===Object.keys(mapping).length,'Each player can be assigned to only one gate.');race.mapping=mapping;audit(state,'race.mapped',{raceId:race.id});}
    else if(route==='approve'){requireThat(race.status==='pending','Only pending results can be approved.');const review=reviewRace(state,race);requireThat(body.reviewHash===review.hash,'The score review changed. Review it again before approval.',409);requireThat(review.canApprove,review.problems.join(' '));requireThat(body.broadcastFinished===true,'Confirm that the broadcast race has finished before approving.');
     const operator=text(body.operator,'Operator name',80);race.status='approved';race.approval={at:new Date().toISOString(),operator,result:{raceId:race.id,match:review.match,heat:review.heat,track:review.track,rows:review.rows,rules:review.rules}};audit(state,'race.approved',{raceId:race.id,heatId:race.heatId,operator});}
@@ -174,7 +193,7 @@ const result=await store.transaction(async state=>{
   }
   return {ok:true};
  });
- if(['reset-match','select','setup','ddt2-sync'].includes(route)){try{if(store.state.activeHeatId)await syncActive();else if(route==='ddt2-sync')await saveConfig({...config,tournament:store.state.tournament.name,matchup:store.state.site?.bracketPublished?'Select a match':'BRACKET TO BE ANNOUNCED',stage:'DDT2',round:'FIRST TO 25'});}catch(e){overlayNotice=`Match saved; header update needs attention: ${e.message}`;}}
+ if(['reset-match','select','setup','ddt2-sync','switch-to-ddt2'].includes(route)){try{if(store.state.activeHeatId)await syncActive();else if(route==='ddt2-sync'||route==='switch-to-ddt2')await saveConfig({...config,tournament:store.state.tournament.name,matchup:store.state.site?.bracketPublished?'Select a match':'BRACKET TO BE ANNOUNCED',stage:'DDT2',round:'FIRST TO 25'});}catch(e){overlayNotice=`Match saved; header update needs attention: ${e.message}`;}}
  return result;
 }
 const staticFiles={'/race-result':'feature.html','/uma-highlight':'feature.html','/feature.js':'feature.js','/feature.css':'feature.css','/desk-scenes.js':'desk-scenes.js','/stinger.webm':'ddt2-stinger.webm','/':'ops.html','/ops.js':'ops.js','/ops.css':'ops.css','/ddt2-ops.js':'ddt2-ops.js','/ddt2-ops.css':'ddt2-ops.css','/broadcast':'settings.html','/settings':'settings.html','/settings.js':'settings.js','/settings.css':'settings.css','/overlay':'overlay.html','/overlay.js':'overlay.js','/overlay.css':'overlay.css','/ddt2-race.css':'ddt2-race.css','/model.js':'model.js','/matchup':'intermission.html','/scoreboard':'intermission.html','/intermission.css':'intermission.css','/intermission.js':'intermission.js','/matchup.css':'matchup.css','/matchup.js':'matchup.js','/operator-flow.js':'operator-flow.js','/operator-flow.css':'operator-flow.css'};
@@ -237,6 +256,6 @@ if((!args.data || args.event==='ddt2') && needsOpeningDraw(opened.state)){
 }
 if(needsMatchRecovery(opened.state))await opened.transaction(recoverMatches);
 store=opened;
-await mkdir(dataDir,{recursive:true});await writeFile(path.join(dataDir,'companion-process.json'),JSON.stringify({pid:process.pid,port,version:'0.6.13',startedAt:new Date().toISOString()}));
+await mkdir(dataDir,{recursive:true});await writeFile(path.join(dataDir,'companion-process.json'),JSON.stringify({pid:process.pid,port,version:'0.6.14',startedAt:new Date().toISOString()}));
 await refreshBridge();setInterval(refreshBridge,100);setInterval(watchTick,2000);
-console.log(`DDT2 tournament companion 0.6.13: ${origin} (bridge ${bridgePort})`);
+console.log(`DDT2 tournament companion 0.6.14: ${origin} (bridge ${bridgePort})`);

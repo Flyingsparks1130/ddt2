@@ -2,7 +2,7 @@ import {setupScenes} from './desk-scenes.js';
 import {outfitCatalog} from './ddt2-ops.js';
 import './ops.js';
 const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
-let state,revision=-1,catalog=[],lineupMatch='',lineupRevision=-1,dirty=false;
+let state,revision=-1,catalog=[],lineupMatch='',lineupRoster='',lineupRevision=-1,dirty=false;
 function tab(id){document.querySelector(`[data-tab="${id}"]`)?.click();window.scrollTo({top:0,behavior:'smooth'});}
 function note(text,error=false){$('notice').textContent=text;$('notice').hidden=false;$('notice').classList.toggle('error',error);}
 function details(label,...nodes){const d=make('details',null,'operator-details');d.append(make('summary',label),...nodes);return d;}
@@ -18,7 +18,7 @@ const primary=document.querySelector('#show .primary'),aside=document.querySelec
 aside.prepend($('series-card'));
 const standings=$('player-standings').closest('section');$('history').append(details('Recorded-race standings',standings));
 $('github-form').hidden=true;
-const connection=details('Race capture connection',$('watch-form'),$('github-form'));connection.id='connection-settings';$('roster').prepend(connection);
+const connection=details('Race capture connection',$('watch-form'),$('github-form'));connection.id='connection-settings';$('site-status').closest('section').after(connection);
 $('roster').append(details('Other tournament formats',$('tournament-form'),$('match-form')));
 $('connection-forms').remove();
 const lineups=make('form',null,'card lineup-editor');lineups.id='lineup-form';
@@ -34,8 +34,12 @@ const correctionData=$('correction-preview'),reviewSummary=make('div',null,'corr
 new MutationObserver(()=>{let data;try{data=JSON.parse(correctionData.textContent);}catch{return;}reviewSummary.replaceChildren();if(data.series)reviewSummary.append(make('h3',data.series));const names={score:'Set team scores',automatic:'Use calculated scores',outcome:'Confirm the series winner',reopen:'Reopen the series'};if(data.change)reviewSummary.append(make('p',names[data.change]||data.change));if(data.currentScores){const list=make('div',null,'correction-scores');for(const [i,row] of data.currentScores.entries()){const cell=make('div');cell.append(make('span',row.team),make('strong',row.points+' points now'));if(data.newScores){const entry=data.newScores[row.id];cell.append(make('b',entry+' points after approval'));}list.append(cell);}reviewSummary.append(list);}if(data.winner)reviewSummary.append(make('p','Winner: '+data.winner,'outcome-winner'));if(data.podium)for(const row of data.podium)reviewSummary.append(make('p',`${row.rank}. ${row.playerName} · ${row.points} points`));if(data.reason)reviewSummary.append(make('p','Reason: '+data.reason,'help'));}).observe(correctionData,{childList:true,characterData:true,subtree:true});
 function current(){return state?.matches.find(m=>m.heats.some(h=>h.id===state.activeHeatId));}
 function renderGuide(){const match=current(),series=state.series.find(s=>s.id===match?.id),pending=state.races.find(r=>r.status==='pending'&&r.heatId===state.activeHeatId);let title,help,action,label,step='select';
- if(state.tournament.id!=='ddt2'){title='Load the DDT2 teams';help='Import the published roster once, then choose your matchup.';label='Connect DDT2';action=()=>tab('roster');}
- else if(!state.matches.length){title='Load the bracket';help='Open Teams & connection to import the published matchups.';label='Open bracket';action=()=>tab('roster');}
+ if(state.tournament.id!=='ddt2'){title='Load the DDT2 teams';help='Open Teams & connection and click Check DDT2 for updates.';label='Connect DDT2';action=()=>tab('roster');}
+ else if(!state.matches.length){title='Load the bracket';help='Click Check DDT2 for updates in Teams & connection, then return here.';label='Open bracket';action=()=>tab('roster');}
+ else if(!pending&&state.races.some(r=>r.status==='pending'&&!r.heatId)){
+  step='review';title='A saved file needs a race tag';help='Open the file in Race inbox, choose its matchup and race, then click Save race tag.';label='Review untagged file';
+  action=()=>{const file=state.races.findLast(r=>r.status==='pending'&&!r.heatId);document.querySelector('[data-race-id='+CSS.escape(file.id)+']')?.click();};
+ }
  else if(!match){title='Choose the race you are running';help='Select a matchup and race below, then click Broadcast This Race.';label='Choose race';action=()=>$('match-select').focus();}
  else if(series?.winnerId && series.teams.some(t=>t.id===series.winnerId&&t.points>=series.target)){
   step='publish';title='Matchup confirmed';help=match.name;label='Download match ZIP';action=()=>{location.href='/api/ops/match-zip?match='+encodeURIComponent(match.id);};
@@ -66,7 +70,9 @@ function rebuildLineup(force=false){
  if(!state)return;
  const match=state.matches.find(m=>m.id===$('match-select').value);
  lineupPanel.hidden=!match?.teamIds?.length;
- if(!force&&dirty&&lineupMatch===match?.id)return;
+ const roster=JSON.stringify(match?.playerIds||[]);
+ if(!force&&dirty&&lineupMatch===match?.id&&lineupRoster===roster)return;
+ lineupRoster=roster;
  dirty=false;lineupMatch=match?.id||'';lineupRevision=state.revision;
  const target=$('lineup-players');target.replaceChildren();
  if(lineupPanel.hidden)return;
