@@ -184,3 +184,6 @@
  .draw-toolbar .matchday-path-tools {flex-wrap:wrap;gap:8px}
  .draw-toolbar .matchday-path-tools select {font-size:16px}
 }
+
+.matchday-picker .is-disqualified img,.matchday-build-art.is-disqualified img{filter:grayscale(1);opacity:.65}
+.matchday-dq{color:#ff9aa9}

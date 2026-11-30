@@ -13,6 +13,8 @@ def save_replays(staging, companion):
     incoming = read_json(staging / "approved-results.json")
     match = incoming["series"]["matches"][0]
     package = read_json(companion / "approved-results.json")
+    published_match = next(m for m in package["series"]["matches"] if m["id"] == match["id"])
+    disqualifications = published_match.get("disqualifications", {})
     folder = companion / "replays" / match["siteMatchId"]
     for result in package["results"]:
         if result["match"]["id"] != match["id"]:
@@ -32,6 +34,8 @@ def save_replays(staging, companion):
         for runner in race["results"]:
             row = approved[runner["entry_id"]]
             runner.update(owner=row["playerName"], team_id=row["teamId"], points=row["points"])
+            if row["playerId"] in disqualifications:
+                runner.update(eligible=False, disqualified_entry=disqualifications[row["playerId"]])
             runner.pop("capture_trainer", None)
         race.update(scoring_verified=True, match_name=match["name"], track_name=result["track"].get("name"))
         folder.mkdir(parents=True, exist_ok=True)

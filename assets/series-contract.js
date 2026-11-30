@@ -13,6 +13,9 @@
    ensure(m.target===25&&m.standardRaces===6&&m.maxRaces===7,'Unsupported DDT2 series format.');
    ensure(Array.isArray(m.teams)&&m.teams.length===2&&m.teams[0].id!==m.teams[1].id,'A series needs two different teams.');
    const players=new Map(),scores={};for(const t of m.teams){ensure(series.teams.some(x=>x.id===t.id&&x.name===t.name)&&points(t.points)&&Array.isArray(t.players)&&t.players.length===5,'Invalid series team.');scores[t.id]=0;for(const p of t.players){ensure(str(p.id)&&str(p.name)&&!players.has(p.id),'Duplicate series participant.');players.set(p.id,t.id);}}
+   for(const [id,entry] of Object.entries(m.disqualifications||{})){
+    ensure(players.has(id)&&str(entry?.name)&&Number.isSafeInteger(entry.card)&&entry.card>0,'Unknown disqualified player or outfit.');
+   }
    ensure(Array.isArray(m.races)&&m.races.length<=7&&m.raceCount===m.races.length,'Invalid race count.');const numbers=new Set();
    for(const r of m.races){ensure(str(r.id)&&str(r.heatId)&&!raceIds.has(r.id)&&!heatIds.has(r.heatId)&&Number.isInteger(r.number)&&r.number>=1&&r.number<=7&&!numbers.has(r.number),'Duplicate or invalid series race.');raceIds.add(r.id);heatIds.add(r.heatId);numbers.add(r.number);let rows;
     if(r.manual===true){ensure(str(r.reason)&&str(r.operator)&&Number.isFinite(Date.parse(r.approvedAt))&&Array.isArray(r.rows)&&r.rows.length===3,'Manual podium requires approval.');rows=r.rows;ensure(rows.every((p,i)=>p.rank===i+1&&p.points===[4,2,1][i])&&new Set(rows.map(p=>p.playerId)).size===3,'Invalid manual podium.');ensure(!bundle.results.some(x=>x.raceId===r.id||x.heat.id===r.heatId),'A race cannot count as both manual and recorded.');}
@@ -47,6 +50,11 @@
    const recorded=bundle.results.filter(r=>r.match.id===s.id);if(recorded.length){
     const players=new Map((m.lineup||[]).map(p=>[p.team_id+'|'+p.display_name,p]));
     for(const r of recorded)for(const row of r.rows){const key=row.teamId+'|'+row.playerName;if(!players.has(key)){
+     const dq=s.disqualifications?.[row.playerId];
+     if(dq){
+      players.set(key,{team_id:row.teamId,display_name:row.playerName,uma:dq.name,card_id:dq.card,benched:false,disqualified:true});
+      continue;
+     }
      const build=s.builds?.[row.playerId]||{};
      players.set(key,{team_id:row.teamId,display_name:row.playerName,uma:row.name,card_id:row.card,benched:false,
       running_style:['','Front Runner','Pace Chaser','Late Surger','End Closer'][row.style],support:build.support,

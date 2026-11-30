@@ -13,6 +13,7 @@
   }
   const previous=existing?.series?.matches.find(m=>m.siteMatchId===match.siteMatchId);
   if(previous){
+   if(previous.disqualifications)match.disqualifications={...match.disqualifications,...previous.disqualifications};
    if(previous.id!==match.id||previous.races.some(old=>!match.races.some(r=>r.id===old.id&&r.number===old.number)))throw Error('This ZIP would replace or remove an already published race.');
    if(previous.winnerId&&previous.winnerId!==match.winnerId)throw Error('This ZIP conflicts with a published winner.');
   }
