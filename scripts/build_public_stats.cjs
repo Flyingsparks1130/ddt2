@@ -24,6 +24,7 @@ if(fs.existsSync(path.join(root,'data/companion/approved-results.json'))){
 }
 for(const m of index.matches)for(const f of m.races)if(f.data_file)docs[f.id]=read(f.data_file);
 const catalogues={supports:read('assets/support-cards.json').cards,portraits:read('assets/uma-portraits.json'),skills:read('assets/award-skills.json').skills,skillMeta:read('assets/skill-metadata.json')};
+catalogues.cards=read('assets/uma-race-art-catalog.json').assets;
 const statistics=require('./tournament_statistics.cjs').compute(index,docs,catalogues);
 // Only reference artwork actually bundled in this static site.
 for(const key of ['support','skills','fielded','veto','preban','umas_ran'])for(const row of statistics[key])if(row.image&&!fs.existsSync(path.join(root,row.image)))row.image=null;
