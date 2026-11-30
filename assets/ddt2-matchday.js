@@ -100,7 +100,7 @@
     const artwork = global.UmaRaceArt?.resolve(p);
     const statLabels = [['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']];
     return `<div class="matchday-build-art">${figure(p)}</div><div class="matchday-build-info">
-      <p class="matchday-owner"><span>Trainer</span> ${esc(p.display_name || p.owner || 'Player not announced')}</p><h3>${esc(p.uma || p.name || 'Uma not announced')}</h3>
+      <p class="matchday-owner"><span>Trainer</span> ${esc(p.display_name || p.owner || 'Player not announced')}</p><h3>${esc(artwork?.character_name || p.uma || p.name || 'Uma not announced')}</h3>
       ${artwork ? `<p class="matchday-outfit"><span>Outfit</span> ${esc(artwork.outfit_name)}</p>` : ''}
       <p class="matchday-style">Running style <strong>${esc(p.running_style || '—')}</strong></p>
       <dl class="matchday-stats">${statLabels.map(([key,label]) => `<div><dt>${label}</dt><dd>${esc(p.stats?.[key] ?? '—')}</dd></div>`).join('')}</dl>
