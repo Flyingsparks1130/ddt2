@@ -92,11 +92,36 @@
   if(!card || !global.UmaRaceArt?.resolve({card_id:card}))return head(title);
   return `<div class="team-art-backdrop" aria-hidden="true">${art({card_id:card})}</div>`+head(title);
  }
+ function teamPlayerPoints(d,team,fixtures){
+  const players=new Map();
+  function player(name){
+   if(!players.has(name))players.set(name,{name,total:0,matches:new Map()});
+   return players.get(name);
+  }
+  for(const member of members(d,team.id))player(member.display_name);
+  const scored=fixtures.filter(m=>m.player_points_recorded&&m.player_points?.some(p=>p.team_id===team.id&&!p.benched&&p.display_name));
+  for(const m of scored)for(const row of m.player_points){
+   if(row.team_id!==team.id||!row.display_name||row.benched)continue;
+   const p=player(row.display_name),cell=p.matches.get(m.id)||{points:0,dq:false};
+   cell.points+=row.points;
+   cell.dq||=!!row.disqualified;
+   p.matches.set(m.id,cell);
+   p.total+=row.points;
+  }
+  if(!players.size)return '<p class="season-no-data">Players have not been announced.</p>';
+  const roundName=id=>d.index.rounds.find(r=>r.id===id)?.name.split(' / ')[0]||id;
+  const columns=scored.map(m=>`<th scope="col"><a href="${esc(matchURL(m))}">${esc(roundName(m.round))}<small>vs ${esc(m.participants.find(t=>t&&t.id!==team.id)?.name||'TBD')}</small></a></th>`);
+  const rows=[...players.values()].sort((a,b)=>b.total-a.total).map(p=>`<tr><th scope="row">${esc(p.name)}</th><td class="profile-points-total">${p.matches.size?p.total:'—'}</td>${scored.map(m=>{
+   const cell=p.matches.get(m.id);
+   return `<td>${cell?cell.points:'—'}${cell?.dq?' <abbr class="matchday-dq" title="Disqualified in this matchup">DQ</abbr>':''}</td>`;
+  }).join('')}</tr>`);
+  return `<div class="profile-points-scroll"><table class="profile-points" aria-label="${esc(team.name)} player points"><thead><tr><th scope="col">Player</th><th scope="col">Total</th>${columns.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>${scored.length?'':'<p class="season-no-data">Awaiting the first match result.</p>'}`;
+ }
  function club(d){const c=d.index.teams.find(c=>c.id===d.params.get('id'));if(!c)return head('Team Details','The requested team is not registered for DDT2.')+`<div class="season-workspace">${state('clubs','Team Not Available','See the current list of confirmed participants.')}<a class="season-empty-link" href="teams.html">View teams →</a></div>`;const r=record(d,c.id);
   const fixtures=d.index.matches.filter(m=>m.participants.some(t=>t?.id===c.id));
   return teamHeading(d,c)
    + `<div class="matchday-club-toolbar"><a class="season-text-link" href="teams.html">← All teams</a>${Matchday.followButton(d,c.id)}<p role="status">${d.followNotice||''}</p></div>
-    <div class="profile-grid"><section class="season-section season-team-section profile-roster"><h2>Team Roster</h2>${roster(d,c.id,false)}</section>
+    <div class="profile-grid"><section id="player-points" class="season-section season-team-section profile-roster"><h2>Player Points</h2>${teamPlayerPoints(d,c,fixtures)}</section>
     <section class="season-section season-team-section profile-fixtures"><h2>Matches</h2>${fixtures.length?`<div class="season-match-grid">${fixtures.map(m=>match(m,undefined,d.event.team_artwork,d.event.round_schedule)).join('')}</div>`:'<p class="season-no-data">The draw is pending.</p>'}</section>
     <section class="season-section season-team-section profile-lineup"><h2>Uma Lineup</h2>${Matchday.clubLineup(d,c.id)}</section></div>
     ${r.wins+r.losses?`<div class="season-metrics">${metric(r.wins,'Wins')}${metric(r.losses,'Losses')}${metric(r.points,'Points')}</div>`:''}`;
