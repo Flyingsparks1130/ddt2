@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r1-m3",
+  "status": "in_progress",
+  "track_picks": [
+    {
+      "team_id": "dominante",
+      "track": "Tokyo 1600 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Sapporo 2600 m"
+    },
+    {
+      "team_id": "dominante",
+      "track": "Kyoto (Outer) 1800 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Nakayama (Inner) 2500 m"
+    },
+    {
+      "team_id": "dominante",
+      "track": "Kyoto (Outer) 2200 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Niigata (Inner) 2400 m"
+    },
+    {
+      "team_id": "dominante",
+      "track": "Tokyo 2400 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Hanshin (Outer) 2400 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominante",
+      "track": "Sapporo 2600 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Tokyo 1600 m"
+    }
+  ],
+  "final_tracks": [
+    "Kyoto (Outer) 1800 m · Turf · Right · Spring · Sunny · Firm",
+    "Nakayama (Inner) 2500 m · Turf · Right · Winter · Snowy · Good",
+    "Kyoto (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+    "Niigata (Inner) 2400 m · Turf · Left · Fall · Sunny · Firm",
+    "Tokyo 2400 m · Turf · Left · Winter · Snowy · Good",
+    "Hanshin (Outer) 2400 m · Turf · Right · Spring · Sunny · Firm"
+  ],
+  "tiebreaker_track": "Kyoto (Outer) 1400 m · Turf · Right · Winter · Sunny · Good",
+  "uma_pre_bans": [
+    {
+      "team_id": "domimoon",
+      "uma": "Ballroom Seiun Sky"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Gold Ship"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Valentine Mihono Bourbon"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "dominante",
+      "uma": "Festival Tamamo Cross"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Narita Taishin"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Festival Inari One"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Valentine Eishin Flash"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "domimoon",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "New Year Kitasan Black"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "domimoon",
+      "uma": "Seiun Sky"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Super Creek"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Maruzensky"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominante",
+      "uma": "Festival Tamamo Cross"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Narita Taishin"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Festival Inari One"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Valentine Eishin Flash"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Seiun Sky"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "dominante",
+      "uma": "Super Creek"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Maruzensky"
+    }
+  ]
+}
