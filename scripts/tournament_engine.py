@@ -403,6 +403,13 @@ def build(root: Path, write=True) -> dict:
     portrait_path = root / 'assets/uma-portraits.json'
     portraits = json.loads(portrait_path.read_text(encoding='utf-8')) if portrait_path.exists() else {}
     team_rosters = attach_participants(matches, race_docs, portraits, config['teams'])
+    for match in matches:
+        folder = root / 'data/companion/replays' / match['id']
+        for file in sorted(folder.glob('race-*.json')):
+            key = re.fullmatch(r'race-([1-7])-([a-f0-9]{64})\.json', file.name)
+            if key:
+                match.setdefault('helper_replays', {})[key[2]] = {
+                    'number': int(key[1]), 'data_file': file.relative_to(root).as_posix()}
     final = next((m for m in matches if m['round']=='R4'), None)
     output={'schema_version':1,'generated_at':now(),'id':config['id'],'name':config['name'],
         'published':config.get('published',False),'revision':control['revision'],'rounds':config['rounds'],

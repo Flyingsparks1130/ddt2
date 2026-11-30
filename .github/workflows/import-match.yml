@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/companion/approved-results.json data/companion/bracket-slots.json data/tournament-statistics.json
+          git add data/companion data/tournament-statistics.json
           if ! git diff --cached --quiet; then
             git commit -m 'Import approved DDT2 match'
             git push origin HEAD:main
