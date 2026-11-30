@@ -152,7 +152,7 @@
     href='companion.html?'+new URLSearchParams({match:m.companion_series.id,race:r.number})+'#race-results';action='View results';
    }
    const status=m.winner_id?'Not needed':s.number===7?'If needed':'Awaiting result';
-   const content=`<span class="course-race-label">${esc(label)}</span><span class="result-course"><strong>${esc(course+surface)}</strong>${winner?`<small>1st · ${esc(winner)}</small>`:''}</span><span class="result-action">${esc(action||(confirmed?'Podium':status))}${href?' →':''}</span>`;
+   const content=`<span class="course-race-label">${esc(label)}</span><span class="result-course"><strong>${esc(course+surface)}${distanceBadge(course,file?.course?.distance_m)}</strong>${winner?`<small>1st · ${esc(winner)}</small>`:''}</span><span class="result-action">${esc(action||(confirmed?'Podium':status))}${href?' →':''}</span>`;
    if(href)return `<li><a href="${esc(href)}">${content}</a></li>`;
    if(r)return `<li><details><summary>${content}</summary><ol class="podium-list">${(r.podium||[]).map(p=>`<li><span>${esc(p.place)}</span><strong>${esc(p.display_name||p.uma)}</strong><b>+${esc(p.points)}</b></li>`).join('')}</ol></details></li>`;
    return `<li><div class="result-pending">${content}</div></li>`;
@@ -168,21 +168,28 @@
   if(courseSymbols.has(key))icon=`<svg aria-hidden="true" width="20" height="20"><use href="assets/track-conditions/course.svg#${key}"/></svg>`;
   return `<span class="course-condition" data-condition="${esc(key)}">${icon}${esc(value)}</span>`;
  }
+ function distanceBadge(track,metres){
+  const distance=metres??Number(track.replace(/,/g,'').match(/\b(\d{3,4})\s*m\b/i)?.[1]);
+  const label=Matchday.distanceType(distance);
+  return label?` <span class="course-distance">${label}</span>`:'';
+ }
  function scheduleRow(track,label){
   const [name,...conditions]=track.split(' · ');
-  return `<li><span class="course-race-label">${label}</span><strong>${esc(name)}</strong><div class="course-conditions">${conditions.map(conditionBadge).join('')}</div></li>`;
+  return `<li><span class="course-race-label">${label}</span><strong>${esc(name)}${distanceBadge(name)}</strong><div class="course-conditions">${conditions.map(conditionBadge).join('')}</div></li>`;
  }
  function umaTile(entry, status=''){
   const portrait=entry.portrait|| (Number.isInteger(entry.variant_id)?'assets/runners/'+entry.variant_id+'.webp':'');
   const art=portrait?`<img src="${esc(portrait)}" alt="">`:'';
-  return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(entry.uma)}</span></li>`;
+  const card=global.UmaRaceArt?.resolve(entry);
+  const name=card?.outfit_name?card.character_name:entry.uma;
+  return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(name)}${card?.outfit_name?`<small class="draft-outfit">${esc(card.outfit_name)}</small>`:''}</span></li>`;
  }
  function draftBoard(m,teamArtwork){
   const draft=m.draft||{},teams=(m.participants||[]).filter(Boolean);
   const names=new Map(teams.map(t=>[t.id,t.name]));
   const schedule=(draft.final_tracks||[]).map((track,i)=>scheduleRow(track,'Race '+(i+1)));
   if(draft.tiebreaker_track)schedule.push(scheduleRow(draft.tiebreaker_track,'Tiebreaker'));
-  const trackVetoes=(draft.track_vetoes||[]).map(v=>`<li><span aria-hidden="true">×</span><s>${esc(v.track)}</s><small>Vetoed by ${esc(names.get(v.team_id)||v.team_id)}</small></li>`);
+  const trackVetoes=(draft.track_vetoes||[]).map(v=>`<li><span aria-hidden="true">×</span><div><s>${esc(v.track)}</s>${distanceBadge(v.track)}</div><small>Vetoed by ${esc(names.get(v.team_id)||v.team_id)}</small></li>`);
   const courses=`<section class="season-section draft-schedule"><h2>Race Schedule</h2>${schedule.length?`<ol class="draft-course-list">${schedule.join('')}</ol>`:'<p class="season-no-data">Draft tracks unavailable.</p>'}${trackVetoes.length?`<h3>Track vetoes</h3><ul class="draft-track-vetoes">${trackVetoes.join('')}</ul>`:''}</section>`;
   const actions=key=>m.draft_uma_actions?.[key]||draft[key]||[];
   const teamHeader=t=>`<h3>${Matchday.teamCrest(t.id,teamArtwork)}${esc(t.name)}</h3>`;

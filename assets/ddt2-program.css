@@ -312,6 +312,7 @@ img.team-crest.profile-uma-icon {
 .draft-course-list li+li{border-top:1px solid var(--line)}
 .draft-course-list li:nth-child(odd){background:#241c23}
 .course-race-label{color:var(--gold-soft)}
+.course-distance{display:inline-block;vertical-align:middle;padding:.14em .5em;border:1px solid #675043;border-radius:4px;color:#edcd98;font:600 .78rem/1.15 var(--body,sans-serif)}
 .course-conditions{display:flex;gap:6px;flex-wrap:wrap}
 .course-condition{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid #594753;border-radius:7px;background:#241d25;font-size:.82rem;line-height:1.4}
 .course-condition img,.course-condition svg{flex:none;object-fit:contain;fill:currentColor}
@@ -337,6 +338,7 @@ img.team-crest.profile-uma-icon {
 .draft-portrait{position:relative;display:grid;place-items:end center;overflow:hidden;height:105px;background:radial-gradient(ellipse at 50% 110%,#915354 0%,#60343c 42%,#30212a 90%)}
 .draft-portrait img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;display:block}
 .draft-uma-name{display:block;padding:7px 8px;text-align:center;font:700 1.06rem/1.12 var(--display);color:#ffefda}
+.draft-outfit{display:block;margin-top:.25rem;font:400 .84rem/1.25 var(--body,sans-serif);color:#ddcbb5;overflow-wrap:anywhere}
 .draft-uma-tile.is-out{background:#262326;border-color:#4d4249}
 .is-out .draft-portrait{background:radial-gradient(ellipse at 50% 105%,#625863,#302d33 75%)}
 .is-out .draft-portrait img{filter:grayscale(1);opacity:.78}
