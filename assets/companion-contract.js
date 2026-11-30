@@ -134,12 +134,18 @@
     }
     return value;
   }
-  function course(track) {
+  function courseConditions(track) {
     const label = (value, values, fallback) => values[value] || (value ? `${fallback} ${value}` : '');
-    return [track.name || (track.id ? `Track ${track.id}` : ''), `${track.distance} m`,
-      label(track.surface, {1:'Turf', 2:'Dirt'}, 'Surface'), label(track.going, {1:'Firm', 2:'Good', 3:'Soft', 4:'Heavy'}, 'Going'),
-      label(track.weather, {1:'Sunny', 2:'Cloudy', 3:'Rainy', 4:'Snow'}, 'Weather'),
-      label(track.season, {1:'Spring', 2:'Summer', 3:'Fall', 4:'Winter', 5:'Cherry blossom'}, 'Season')].filter(Boolean).join(' · ');
+    return {
+      surface:label(track.surface,{1:'Turf',2:'Dirt'},'Surface'),
+      going:label(track.going,{1:'Firm',2:'Good',3:'Soft',4:'Heavy'},'Going'),
+      weather:label(track.weather,{1:'Sunny',2:'Cloudy',3:'Rainy',4:'Snow'},'Weather'),
+      season:label(track.season,{1:'Spring',2:'Summer',3:'Fall',4:'Winter',5:'Cherry blossom'},'Season')
+    };
   }
-  return {SCHEMA, MAX_BYTES, validate, config, standings, course};
+  function course(track) {
+    const {surface,going,weather,season}=courseConditions(track);
+    return [track.name || (track.id ? `Track ${track.id}` : ''), `${track.distance} m`,surface,going,weather,season].filter(Boolean).join(' · ');
+  }
+  return {SCHEMA, MAX_BYTES, validate, config, standings, course, courseConditions};
 });

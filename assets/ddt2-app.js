@@ -3,6 +3,7 @@
  'use strict';
  const Guide=global.DDT2Guide||(typeof require==='function'?require('./ddt2-guide.js'):null);
  const Matchday=global.DDT2Matchday||(typeof require==='function'?require('./ddt2-matchday.js'):null);
+ const Companion=global.CompanionContract||(typeof require==='function'?require('./companion-contract.js'):null);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icons={bracket:'<path d="M5 5h9v9H5zM5 26h9v9H5zM27 15h9v9h-9zM14 9h6v20h-6M20 20h7"/>',clubs:'<path d="M20 3 35 9v11c0 9-15 17-15 17S5 29 5 20V9Z"/><path d="m12 14 4 5 4-9 4 9 4-5-2 12H14Z"/>',stats:'<path d="M5 35h31M9 28V18M20 28V6M31 28V12"/>',drafts:'<path d="M7 5h26v31H7Z M13 13h14M13 20h14M13 27h8"/>'};
  const matchLabel=id=>String(id).replace(/^r([1-4])-m(\d+)$/i,(_,round,slot)=>['Round 1','Round 2 / Quarterfinals','Semifinals','Grand Final'][Number(round)-1]+' · Match '+slot);
@@ -136,9 +137,8 @@
   }
   const rows=[...slots.values()].sort((a,b)=>(a.number||Infinity)-(b.number||Infinity)).map(s=>{
    const r=s.result, label=s.number===7?'Tiebreaker':s.number?'Race '+s.number:'Race';
-   const drafted=s.track?.split(' · ')||[], file=s.files[0];
-   const course=(r?.source!=='manual'&&r?.track)||file?.race_folder.replace(/^\d+\s*-\s*/,'')||drafted[0]||'Course unavailable';
-   const surface=!file&&!r&&drafted[1]?' · '+drafted[1]:'';
+   const file=s.files[0];
+   const course=resultCourse(s.track,r,file);
    const replay=m.helper_replays?.[r?.fingerprint];
    const query={round:m.round,match:m.id};
    const confirmed=Boolean(r||file);
@@ -152,10 +152,10 @@
     href='companion.html?'+new URLSearchParams({match:m.companion_series.id,race:r.number})+'#race-results';action='View results';
    }
    const status=m.winner_id?'Not needed':s.number===7?'If needed':'Awaiting result';
-   const content=`<span class="course-race-label">${esc(label)}</span><span class="result-course"><strong>${esc(course+surface)}${distanceBadge(course,file?.course?.distance_m)}</strong>${winner?`<small>1st · ${esc(winner)}</small>`:''}</span><span class="result-action">${esc(action||(confirmed?'Podium':status))}${href?' →':''}</span>`;
-   if(href)return `<li><a href="${esc(href)}">${content}</a></li>`;
-   if(r)return `<li><details><summary>${content}</summary><ol class="podium-list">${(r.podium||[]).map(p=>`<li><span>${esc(p.place)}</span><strong>${esc(p.display_name||p.uma)}</strong><b>+${esc(p.points)}</b></li>`).join('')}</ol></details></li>`;
-   return `<li><div class="result-pending">${content}</div></li>`;
+   const content=courseRow(label,course,winner)+`<span class="result-action">${esc(action||(confirmed?'Podium':status))}${href?' →':''}</span>`;
+   if(href)return `<li><a class="course-row" href="${esc(href)}">${content}</a></li>`;
+   if(r)return `<li><details><summary class="course-row">${content}</summary><ol class="podium-list">${(r.podium||[]).map(p=>`<li><span>${esc(p.place)}</span><strong>${esc(p.display_name||p.uma)}</strong><b>+${esc(p.points)}</b></li>`).join('')}</ol></details></li>`;
+   return `<li><div class="course-row result-pending">${content}</div></li>`;
   });
   return `<section class="season-section match-race-results"><h2>Race Results</h2>${m.companion_conflict?'<p>Results are under review.</p>':''}${m.companion_series?.manualOverride?'<p>Scores adjusted by the tournament organizer.</p>':''}${rows.length?`<ol class="match-result-list">${rows.join('')}</ol>`:'<p class="season-no-data">Awaiting the race schedule.</p>'}</section>`;
  }
@@ -173,9 +173,35 @@
   const label=Matchday.distanceType(distance);
   return label?` <span class="course-distance">${label}</span>`:'';
  }
+ function parseCourse(track=''){
+  const [first,...conditions]=track.split(' · ');
+  const title=/^[\d,]+\s*m$/i.test(conditions[0]||'')?first+' '+conditions.shift():first;
+  return {title,conditions};
+ }
+ function resultCourse(scheduled,result,file){
+  const draft=parseCourse(scheduled);
+  const actual=result?.source!=='manual'&&result?.track;
+  const course=parseCourse(actual||file?.race_folder.replace(/^\d+\s*-\s*/,'')||scheduled||'Course unavailable');
+  if(result?.recordedTrack){
+   const t=result.recordedTrack,{surface,season,weather,going}=Companion.courseConditions(t);
+   // The Helper captures the venue and distance but omits the course direction.
+   const venue=draft.title.replace(/\s*\((?:outer|inner)\)/ig,'').replace(/\s*[\d,]+\s*m$/i,'').trim();
+   const sameRoute=venue&&venue.toLowerCase()===t.name?.toLowerCase()&&
+    Number(draft.title.replace(/,/g,'').match(/(\d+)\s*m$/i)?.[1])===t.distance&&draft.conditions.includes(surface);
+   if(sameRoute)course.title=draft.title;
+   course.conditions=[surface,sameRoute&&draft.conditions.find(v=>/^(left|right)$/i.test(v)),season,weather==='Snow'?'Snowy':weather,going].filter(Boolean);
+  }else if(file?.course&&!actual){
+   const c=file.course;
+   if(c.distance_m&&!/\d\s*m\b/i.test(course.title))course.title+=' '+c.distance_m+' m';
+   course.conditions=[c.surface,c.turn,c.season,c.weather==='Snow'?'Snowy':c.weather,({Good:'Firm',Soft:'Good',Hard:'Soft',Bad:'Heavy'})[c.condition]||c.condition].filter(v=>typeof v==='string'&&v&&v!=='Unknown');
+  }
+  return course;
+ }
+ function courseRow(label,{title,conditions},winner){
+  return `<span class="course-race-label">${esc(label)}</span><span class="course-title"><strong>${esc(title)}</strong>${distanceBadge(title)}${winner?`<small>1st · ${esc(winner)}</small>`:''}</span><span class="course-conditions">${conditions.map(conditionBadge).join('')}</span>`;
+ }
  function scheduleRow(track,label){
-  const [name,...conditions]=track.split(' · ');
-  return `<li><span class="course-race-label">${label}</span><strong>${esc(name)}${distanceBadge(name)}</strong><div class="course-conditions">${conditions.map(conditionBadge).join('')}</div></li>`;
+  return `<li><div class="course-row">${courseRow(label,parseCourse(track))}</div></li>`;
  }
  function umaTile(entry, status=''){
   const portrait=entry.portrait|| (Number.isInteger(entry.variant_id)?'assets/runners/'+entry.variant_id+'.webp':'');

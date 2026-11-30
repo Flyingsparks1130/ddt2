@@ -13,11 +13,13 @@ assert.equal((UI.views.bracket(data).match(/data-match-id=/g)||[]).length,11);
 assert.match(UI.views.bracket(data),/Grand Final/);
 const scheduled={...data.index.matches[0],status:'ready'};
 {
- const draft={final_tracks:['Kyoto 1600 m · Turf','Tokyo 2000 m · Turf'],tiebreaker_track:'Hakodate 2000 m · Turf'};
+ const draft={final_tracks:['Kyoto 1600 m · Turf','Tokyo 2000 m · Turf · Left · Spring · Sunny · Firm'],tiebreaker_track:'Hakodate 2000 m · Turf'};
  const render=overrides=>UI.views.archive({...data,index:{...data.index,matches:[{...scheduled,draft,...overrides}]},params:new URLSearchParams({match:scheduled.id})});
  const pending=render({});
  assert.equal((pending.match(/Awaiting result/g)||[]).length,2);
- assert.match(pending,/Hakodate 2000 m · Turf/);
+ assert.match(pending,/Hakodate 2000 m/);
+ const conditions=html=>[...html.matchAll(/data-condition="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(conditions(pending),['turf','turf','left','spring','sunny','firm','turf']);
  assert.deepEqual([...pending.matchAll(/class="course-distance">([^<]+)/g)].map(m=>m[1]),['Mile','Medium','Medium']);
  assert.match(pending,/If needed/);
  assert.doesNotMatch(pending,/Watch replay/);
@@ -28,6 +30,10 @@ const scheduled={...data.index.matches[0],status:'ready'};
  const available=render({...confirmed,helper_replays:{abc:{number:2}}});
  assert.match(available,/race\.html\?round=R1&amp;match=r1-m1&amp;replay=abc/);
  assert.match(available,/Watch replay/);
+ const captured={...race,track:'Tokyo · 2,000 m · Turf',recordedTrack:{name:'Tokyo',distance:2000,surface:1,season:4,weather:4,going:3}};
+ assert.deepEqual(conditions(render({reported_results:{races:[captured]}})),['turf','turf','left','winter','snowy','soft','turf']);
+ captured.recordedTrack.name='Oi';
+ assert.ok(!conditions(render({reported_results:{races:[captured]}})).includes('left'));
  assert.equal((available.match(/Awaiting result/g)||[]).length,1);
 }
 const upcoming={...data,index:{...data.index,matches:[scheduled]},event:{...data.event,round_schedule:{R1:{draft:'2026-11-29',races:'2026-11-30'}}}};
