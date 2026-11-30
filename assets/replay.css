@@ -108,3 +108,51 @@ body .dt-main.rp-page{max-width:1720px}
 .rp-race-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rp-race-nav a{padding:10px 0;color:#e9d6c3;font-size:14px}
 .rp-race-nav a[rel=next]{margin-left:auto}
+
+/* Recorded race workspace */
+.rp-page .rp-playback{background:#18161c;border:1px solid #56404c;padding:clamp(12px,2vw,24px)}
+.rp-playback .dt-caption{align-items:center;margin-bottom:8px}
+.rp-distance-left{font:600 clamp(14px,1.8vw,21px)/1.2 system-ui;color:#f2d49a;font-variant-numeric:tabular-nums}
+.rp-race-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,24%);gap:8px;align-items:stretch}
+.rp-race-stage .rp-track{display:grid;align-items:center;min-width:0;background:#183129;border-color:#475e51;overflow:hidden}
+.rp-race-stage.is-dirt .rp-track{background:#392b21;border-color:#685243}
+.rp-course-bed{fill:#355b42}
+.is-dirt .rp-course-bed{fill:#745339}
+.rp-rails{stroke:#cdcfb2;stroke-width:3;fill:none}
+.rp-lanes{stroke:#fff;opacity:.13;stroke-width:1;fill:none}
+.rp-track [data-grid] line:not(:last-child){stroke:#cfe3c5;opacity:.27}
+.rp-track [data-grid] text{fill:#e1e9d9}
+.rp-running-order{display:flex;flex-direction:column;gap:2px}
+.rp-order-runner{display:grid;grid-template-columns:2ch 26px minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 6px;border:1px solid transparent;border-radius:4px;background:#252129;color:#fff4e9;cursor:pointer;text-align:left;line-height:1.12;font:inherit}
+.rp-order-runner:hover,.rp-order-runner[aria-pressed=true]{border-color:#dfbb81;background:#362d28}
+.rp-order-runner>b,.rp-order-gap{color:#f2d49a;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.rp-order-runner img,.rp-order-runner .rp-number{width:26px;height:28px;object-fit:contain;padding:0;border-radius:3px}
+.rp-order-name{min-width:0}.rp-order-name strong,.rp-order-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-order-name strong{font-size:12px}.rp-order-name small{font-size:10px;color:#ccbfc9}
+.rp-page .rp-playback .rp-controls{padding-block:10px;margin:4px 0;border-bottom:1px solid #443642;gap:8px}
+.rp-controls .dt-button,.rp-controls select{min-height:38px}
+.rp-page .rp-course{margin:0 0 8px;height:23px}
+.rp-telemetry{margin-top:14px;background:#201c23;padding:12px;border:1px solid #473b45;border-radius:6px}
+.rp-telemetry-head,.rp-readouts,.rp-chart-axis{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rp-telemetry-head{flex-wrap:wrap;margin-bottom:10px}
+.rp-telemetry-head h3{margin:0;font-size:17px}
+.rp-telemetry-head [data-focus-owner],.rp-chart-axis,.rp-readouts span{color:#cabbc6;font-size:12px}
+.rp-readouts b{display:block;color:#fff1da;font-variant-numeric:tabular-nums}
+.rp-readouts [data-focus-speed]{color:#80d2ff}.rp-readouts [data-focus-hp]{color:#9edfa0}
+.rp-telemetry svg{width:100%;height:90px;display:block;background:#18161d;cursor:crosshair}
+.rp-telemetry path[class]{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.rp-speed-trace{stroke:#80d2ff}.rp-hp-trace{stroke:#9edfa0}
+.rp-event-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:8px}
+.rp-event-filter select{min-width:0;max-width:100%;font:inherit;color:#fff1da;background:#27232a;border:1px solid #5e505e;border-radius:4px;padding:7px}
+@media(max-width:760px){
+ .rp-race-stage{grid-template-columns:minmax(0,1fr)}
+ .rp-running-order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:145px;overflow:auto}
+ .rp-order-runner{grid-template-columns:2ch minmax(0,1fr) auto;min-height:36px}
+ .rp-order-runner .rp-portrait,.rp-order-runner .rp-number{display:none}
+ .rp-controls label{max-width:100%}.rp-page .rp-scrubber output{min-width:0}
+}
+.rp-playback .rp-distance-left{margin-left:auto}
+.rp-playback .rp-expand{min-height:32px;padding:4px 10px;font-size:12px}
+.rp-playback:fullscreen{overflow:auto;box-sizing:border-box;max-width:none;width:100%;height:100%;margin:0;background:#18161c}
+.rp-order-meta{text-align:right;white-space:nowrap}.rp-order-meta b,.rp-order-meta small{display:block}
+.rp-order-hp{color:#a4d4ae;font-size:10px}
