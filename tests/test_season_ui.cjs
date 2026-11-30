@@ -63,6 +63,17 @@ for (const view of ['clubs','tracks','bracket']) {
  assert.ok(UI.views[view](data).includes(palmerPortrait),view+' shows the assigned portrait');
 }
 const profileFor=id=>UI.views.club({...data,params:new URLSearchParams({id})});
+{
+ const team=data.index.teams.find(t=>t.id==='dominante');
+ const fixture=data.index.matches.find(m=>m.id==='r1-m3');
+ const scored=(id,round,points,dq=false)=>({...fixture,id,round,player_points_recorded:true,
+  player_points:[{team_id:team.id,display_name:'Bloop',points,disqualified:dq}]});
+ const matches=[scored('r1-m3','R1',0,true),scored('r2-m3','R2',6)];
+ const html=UI.views.club({...data,index:{...data.index,matches},params:new URLSearchParams({id:team.id})});
+ assert.match(html,/<th scope="row">Bloop<\/th><td class="profile-points-total">6<\/td><td>0 <abbr[^>]*>DQ<\/abbr><\/td><td>6<\/td>/);
+ assert.match(html,/<th scope="row">Dinomar<\/th><td class="profile-points-total">—<\/td><td>—<\/td><td>—<\/td>/);
+ assert.match(profileFor('dominator'),/Awaiting the first match result/);
+}
 assert.ok(profileFor('dominant-h').includes(palmerPortrait));
 assert.ok(!profileFor('domineer').includes(palmerPortrait));
 
