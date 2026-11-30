@@ -254,7 +254,7 @@
   const portrait=entry.portrait|| (Number.isInteger(entry.variant_id)?'assets/runners/'+entry.variant_id+'.webp':'');
   const art=portrait?`<img src="${esc(portrait)}" alt="">`:'';
   const card=global.UmaRaceArt?.resolve(entry);
-  const name=entry.uma||card?.character_name;
+  const name=card?.character_name||entry.uma;
   return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(card?.outfit_name||name)}${card?.outfit_name?`<small class="draft-outfit">${esc(name)}</small>`:''}</span></li>`;
  }
  function draftBoard(m,teamArtwork){
