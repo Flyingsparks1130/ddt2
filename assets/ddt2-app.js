@@ -102,6 +102,7 @@
     ${r.wins+r.losses?`<div class="season-metrics">${metric(r.wins,'Wins')}${metric(r.losses,'Losses')}${metric(r.points,'Points')}</div>`:''}`;
  }
  function rankPanel(title,rows,note,artKind=''){
+  if(!rows?.length)return '';
   function renderRow(row,index){
    let image='';
    if(artKind==='support'&&row.thumbnail){
@@ -112,9 +113,50 @@
    }
    return `<li><span>${row.rank||index+1}</span>${image}<strong>${esc(row.name)}</strong><b>${row.count}</b></li>`;
   }
-  return `<article class="season-stat-panel"><header><h2>${title}</h2><p>${note}</p></header>${rows?.length?`<ol class="season-rank-list">${rows.slice(0,10).map(renderRow).join('')}</ol>`:'<div class="season-stat-empty"><span>—</span><p>No data recorded</p></div>'}</article>`;
+  return `<article class="season-stat-panel"><header><h2>${title}</h2><p>${note}</p></header><ol class="season-rank-list">${rows.slice(0,10).map(renderRow).join('')}</ol></article>`;
  }
- function stats(d){const s=d.stats?.statistics||{},c=s.coverage||{},i=d.index;const teams=i.teams.map(t=>({...t,...record(d,t.id)})).sort((a,b)=>b.wins-a.wins||b.points-a.points||a.name.localeCompare(b.name));return head('Tournament Stats','Official results and statistics for DDT2.')+`<div class="season-metrics">${metric(i.matches.filter(m=>m.winner_id).length,'Completed matches')}${metric(c.reported_races||0,'Recorded races')}${metric(c.builds||0,'Submitted builds')}${metric(c.starts||0,'Verified starts')}</div><nav class="season-stat-nav" aria-label="Statistics sections"><a href="#standings">Team standings</a><a href="#race-stats">Race & draft data</a><a href="#build-stats">Build statistics</a></nav><section class="season-stat-panel" id="standings"><header><div><p class="season-eyebrow">Results</p><h2>Team Standings</h2></div><span class="season-pill">${teams.length?'Current event':'Awaiting participants'}</span></header><div class="season-table-wrap"><table><thead><tr><th scope="col">Team</th><th scope="col">Played</th><th scope="col">Won</th><th scope="col">Lost</th><th scope="col">Points</th></tr></thead><tbody>${teams.length?teams.map(t=>`<tr><th scope="row"><a href="team.html?id=${encodeURIComponent(t.id)}">${Matchday.teamCrest(t.id,d.event.team_artwork)}${esc(t.name)}</a></th><td>${t.wins+t.losses}</td><td>${t.wins}</td><td>${t.losses}</td><td>${t.points}</td></tr>`).join(''):'<tr><td colspan="5" class="season-table-empty">Standings will appear after teams are registered and results are confirmed.</td></tr>'}</tbody></table></div></section><div class="season-stat-grid" id="race-stats">${rankPanel('Umas Ran',s.umas_ran,'Matchups run by each Uma. All outfits count together.','uma')}${rankPanel('Support Cards',s.support,'Builds using each support card.','support')}${rankPanel('Uma Selections',s.fielded,'Fielded Umas recorded in match lineups.')}${rankPanel('Track Selections',s.track_picks,'Recorded track picks from match drafts.')}${rankPanel('Uma Bans',s.veto,'Opponent bans recorded during the draft.')}</div><section class="season-stat-panel" id="build-stats"><header><h2>Build Statistics</h2><p>Median base stats across verified submitted builds.</p></header><div class="season-build-stats">${[['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']].map(([k,n])=>`<div><span>${n}</span><strong>${s.distributions?.[k]?.n?Math.round(s.distributions[k].median):'—'}</strong><small>${s.distributions?.[k]?.n?s.distributions[k].n+' builds':'No data'}</small></div>`).join('')}</div></section><p class="season-data-note">Statistics are based on confirmed DDT2 results and submitted builds. Missing data is shown as —.</p>`;}
+ function draftRanking(title,group,choices){
+  const options=Object.keys(choices);
+  const panels=options.map((key,i)=>{
+   const rows=group?.[key]||[];
+   const renderRows=list=>list.map(row=>`<li><span>${esc(row.rank)}</span>${row.image?`<img src="${esc(row.image)}" alt="" width="42" height="42" loading="lazy">`:''}<div><strong>${esc(row.name)}</strong>${row.outfit?`<small>${esc(row.outfit)}</small>`:''}</div><b>${esc(row.count)}</b></li>`).join('');
+   return `<div data-ranking="${key}"${i?' hidden':''}><p class="ranking-note">${choices[key][1]}</p>${rows.length?`<ol class="draft-ranking-list">${renderRows(rows.slice(0,5))}</ol>${rows.length>5?`<details><summary>Show ${rows.length-5} more</summary><ol class="draft-ranking-list" start="6">${renderRows(rows.slice(5))}</ol></details>`:''}`:'<p>No entries in completed drafts.</p>'}</div>`;
+  }).join('');
+  return `<article class="season-stat-panel draft-ranking"><header><h2>${title}</h2><select data-ranking-select aria-label="${title} ranking">${options.map(k=>`<option value="${k}">${choices[k][0]}</option>`).join('')}</select></header>${panels}</article>`;
+ }
+ function stats(d){
+  const s=d.stats?.statistics||{}, c=s.coverage||{}, draft=s.drafts;
+  const teams=d.index.teams.map(t=>({...t,...record(d,t.id)})).sort((a,b)=>b.wins-a.wins||b.points-a.points||a.name.localeCompare(b.name));
+  const played=d.index.matches.some(m=>m.winner_id);
+  const raceRanks=rankPanel('Umas Ran',s.umas_ran,'Matchups run by each Uma. All outfits count together.','uma')+
+   rankPanel('Support Cards',s.support,'Builds using each support card.','support')+
+   rankPanel('Fielded lineups',s.fielded,'Active selections in submitted match lineups.','uma');
+  const sum=rows=>(rows||[]).reduce((n,r)=>n+r.count,0);
+  const metrics=`<div class="season-metrics">${metric(draft?.matches||0,'Completed drafts')}${metric(sum(draft?.umas.picks),'Uma picks')}${metric(sum(draft?.tracks.scheduled),'Scheduled races')}${metric(c.reported_races||0,'Recorded races')}</div>`;
+  const nav='<nav class="season-stat-nav" aria-label="Statistics sections"><a href="#draft-stats">Drafts</a><a href="#standings">Team standings</a>'+(raceRanks?'<a href="#race-stats">Race statistics</a>':'')+(c.builds?'<a href="#build-stats">Build statistics</a>':'')+'</nav>';
+  let drafts='<p class="season-no-data">Draft rankings will appear after a matchup’s draft is complete.</p>';
+  if(draft?.matches){
+   const umas=draftRanking('Uma outfits',draft.umas,{
+    picks:['All picks','Selections from both pick phases, including picks later vetoed.'],
+    eligible:['Eligible picks','Selections remaining after Uma vetoes.'],
+    prebans:['Pre-bans','Outfits banned before either team picked.'],
+    vetoes:['Vetoes','Picked outfits removed by the opponent.']
+   });
+   const tracks=draftRanking('Courses',draft.tracks,{
+    scheduled:['Race schedule','Regular races on the final schedules.'],
+    picks:['Map picks','All course picks before track vetoes.'],
+    vetoes:['Track vetoes','Courses removed by the opposing team.'],
+    reserve:['Tiebreakers','Reserve courses scheduled if a matchup needs a seventh race.']
+   });
+   const distances=Object.entries(draft.distances),max=Math.max(1,...distances.map(([,v])=>v));
+   drafts=`<div class="season-stat-grid">${umas}${tracks}</div><section class="season-stat-panel distance-mix"><header><h2>Scheduled race distances</h2></header><div>${distances.map(([label,n])=>`<div><span>${esc(label)}</span><b>${n}</b><div class="distance-track"><i style="width:${100*n/max}%"></i></div></div>`).join('')}</div></section>`;
+  }
+  const table=`<div class="season-table-wrap"><table><thead><tr><th scope="col">Team</th><th scope="col">Played</th><th scope="col">Won</th><th scope="col">Lost</th><th scope="col">Points</th></tr></thead><tbody>${teams.map(t=>`<tr><th scope="row"><a href="team.html?id=${encodeURIComponent(t.id)}">${Matchday.teamCrest(t.id,d.event.team_artwork)}${esc(t.name)}</a></th><td>${t.wins+t.losses}</td><td>${t.wins}</td><td>${t.losses}</td><td>${t.points}</td></tr>`).join('')}</tbody></table></div>`;
+  const standings=`<section class="season-stat-panel" id="standings"><header><h2>Team Standings</h2></header>${played?table:'<p>Standings will appear after the first confirmed matchup.</p>'}</section>`;
+  const racePanels=raceRanks?`<div class="season-stat-grid" id="race-stats">${raceRanks}</div>`:'';
+  const builds=c.builds?`<section class="season-stat-panel" id="build-stats"><header><h2>Build Statistics</h2><p>Median base stats across ${c.builds} verified builds.</p></header><div class="season-build-stats">${[['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']].map(([k,n])=>`<div><span>${n}</span><strong>${s.distributions?.[k]?.n?Math.round(s.distributions[k].median):'—'}</strong></div>`).join('')}</div></section>`:'';
+  return head('Tournament Stats')+metrics+nav+`<section id="draft-stats">${drafts}</section>`+standings+racePanels+builds;
+ }
  function rules(d){return head('Tournament Rules','Draft format, build requirements and match scoring.')+`
   ${d.event.start_date?`<p class="season-home-description">Tournament starts <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>.</p>`:''}
   <div class="season-rules-grid"><section class="season-stat-panel"><header><h2>What Is a Draft?</h2></header><p>Two teams of five trainers race on six tracks chosen during the draft. Each trainer enters one Uma from their team’s picks and uses the same build throughout the match.</p><a class="season-text-link" href="#draft-process">Draft process ↓</a></section><section class="season-stat-panel season-rules-prize"><p class="season-eyebrow">Prize pool</p><strong>${d.event.prize.count}</strong><h2>Discord Nitro Prizes</h2><p>Prize allocation will be announced separately.</p></section></div>
@@ -251,6 +293,10 @@
  global.DDT2Views={views,record,lineup,match,esc};
  if(typeof module!=='undefined'&&module.exports){module.exports=global.DDT2Views;return;}
  const root=document.getElementById('season-root');if(!root)return;
+ document.addEventListener('change',event=>{
+  const select=event.target.closest?.('[data-ranking-select]');
+  if(select)for(const panel of select.closest('.draft-ranking').querySelectorAll('[data-ranking]'))panel.hidden=panel.dataset.ranking!==select.value;
+ });
  const routes={index:'home',bracket:'bracket',tracks:'tracks',clubs:'clubs',club:'club',teams:'clubs',team:'club',stats:'stats',rules:'rules',archive:'archive'};
  let data,currentURL=location.href,navigating=false,clubQuery='',refreshing=false;
  const read=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('Tournament information could not be loaded.');return r.json();};

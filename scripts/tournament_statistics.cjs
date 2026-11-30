@@ -11,6 +11,42 @@ function distribution(values,width=100){
  for(let x=start;x<end;x+=width)bins.push({low:x,high:x+width,count:v.filter(n=>n>=x&&n<x+width).length});
  return {n:v.length,min:v[0],max:v.at(-1),mean:v.reduce((n,x)=>n+x,0)/v.length,median:q(.5),q1:q(.25),q3:q(.75),bins};
 }
+function draftStatistics(matches,portraits,cards=[]){
+ const locked=matches.map(m=>m.draft).filter(d=>d?.status==='locked');
+ const outfits=new Map(cards.map(c=>[String(c.card_id),c]));
+ function umaRanking(fields){
+  const counts=new Map(),labels=new Map();
+  for(const d of locked)for(const field of fields)for(const pick of d[field]||[]){
+   const portrait=portraits[pick.uma],id=String(portrait?.variant_id||pick.uma),card=outfits.get(id);
+   add(counts,id);
+   labels.set(id,{name:card?.character_name||pick.uma,outfit:card?.outfit_name||'',image:portrait?.portrait||null});
+  }
+  return ranking(counts,id=>labels.get(id)).sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name)||a.outfit.localeCompare(b.outfit));
+ }
+ const tracks={scheduled:new Map(),picks:new Map(),vetoes:new Map(),reserve:new Map()};
+ const distances={Sprint:0,Mile:0,Medium:0,Long:0};
+ function countCourse(group,track){
+  if(!track)return;
+  const [name,...conditions]=track.split(' · ');
+  const title=name.replace(/(\d)\s*m\b/i,'$1 m').trim();
+  const ground=conditions.find(c=>/^(Turf|Dirt)$/i.test(c));
+  add(tracks[group],ground?title+' · '+ground:title);
+  if(group==='scheduled'){
+   const metres=Number(title.replace(/,/g,'').match(/(\d+)\s*m\b/i)?.[1]);
+   const type=distanceType(metres);
+   if(type)distances[type]++;
+  }
+ }
+ for(const d of locked){
+  for(const course of d.final_tracks||[])countCourse('scheduled',course);
+  for(const pick of d.track_picks||[])countCourse('picks',pick.track);
+  for(const veto of d.track_vetoes||[])countCourse('vetoes',veto.track);
+  countCourse('reserve',d.tiebreaker_track);
+ }
+ return {matches:locked.length,distances,
+  umas:{picks:umaRanking(['uma_picks','uma_additions']),eligible:umaRanking(['uma_selections']),prebans:umaRanking(['uma_pre_bans']),vetoes:umaRanking(['uma_bans'])},
+  tracks:Object.fromEntries(Object.entries(tracks).map(([k,v])=>[k,ranking(v)]))};
+}
 function compute(index,docs,catalogues={}){
  const {supports={},portraits={},skills={},skillMeta={}}=catalogues;
  const builds=new Map(),seenRaces=new Set(),support=new Map(),skill=new Map(),fielded=new Map(),veto=new Map(),preban=new Map(),picks=new Map(),trackVeto=new Map(),dist=new Map(['Sprint','Mile','Medium','Long'].map(x=>[x,0])),surface=new Map([['Turf',0],['Dirt',0]]);
@@ -69,6 +105,7 @@ function compute(index,docs,catalogues={}){
   skills:ranking(skill,id=>({name:skills[id]?.name||'Skill '+id,image:skillMeta[id]?.icon_id?`assets/icons/skills/${skillMeta[id].icon_id}.webp`:null})),
   fielded:ranking(fielded,uma),veto:ranking(veto,uma),preban:ranking(preban,uma),track_picks:ranking(picks),track_vetoes:ranking(trackVeto),distance:ranking(dist),surface:ranking(surface),aptitudes:grades,active_aptitudes:active,
   distributions:Object.fromEntries(['speed','stamina','power','guts','wisdom'].map(k=>[k,distribution([...builds.values()].map(b=>b.stats?.[k]))]))};
+ out.drafts=draftStatistics(index.matches,portraits,catalogues.cards);
  return out;
 }
 module.exports={compute,distribution,trackKey,distanceType,ranking};

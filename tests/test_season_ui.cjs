@@ -66,7 +66,8 @@ const profileFor=id=>UI.views.club({...data,params:new URLSearchParams({id})});
 assert.ok(profileFor('dominant-h').includes(palmerPortrait));
 assert.ok(!profileFor('domineer').includes(palmerPortrait));
 
-assert.match(UI.views.stats(data),/Team Standings/);assert.match(UI.views.stats({...data,stats:{statistics:{}}}),/No data recorded/);
+assert.match(UI.views.stats(data),/Team Standings/);
+assert.match(UI.views.stats({...data,stats:{statistics:{}}}),/Draft rankings will appear/);
 const teamList=UI.views.clubs(data);
 assert(!/Roster full|season-roster-status|5\/5/.test(teamList));
 assert.equal((teamList.match(/<li>/g)||[]).length,60);

@@ -26,6 +26,13 @@ assert.equal(appearances([[105802],[105801]],original).image,original);
 assert.equal(appearances([[null]],original).image,null);
 const draftOnly=S.compute({matches:[{...match,races:[],reported_results:null}]},{});
 assert.deepEqual(draftOnly.umas_ran,[]);
+const completed={...draft,status:'locked',uma_picks:[{uma:'Alias'}],uma_additions:[{uma:'Same outfit'}],uma_selections:[{uma:'Alias'}],
+ final_tracks:['Kyoto (Outer) 1800 m · Turf · Right · Winter'],tiebreaker_track:'Tokyo 2100 m · Dirt'};
+const summary=S.compute({matches:[{...match,draft:completed},{...match,draft:{...completed,status:'in_progress'}}]}, {},
+ {portraits:{Alias:{variant_id:123},'Same outfit':{variant_id:123}},cards:[{card_id:'123',character_name:'Character',outfit_name:'Outfit'}]}).drafts;
+assert.equal(summary.matches,1);assert.equal(summary.umas.picks[0].count,2);assert.equal(summary.umas.picks[0].outfit,'Outfit');
+assert.equal(summary.umas.eligible[0].count,1);assert.equal(summary.tracks.scheduled[0].name,'Kyoto (Outer) 1800 m · Turf');
+assert.deepEqual(summary.distances,{Sprint:0,Mile:1,Medium:0,Long:0});assert.equal(summary.tracks.reserve[0].count,1);
 const catalog=require('../assets/support-cards.json').cards;
 const slots=new Set();
 for(const {thumbnail} of Object.values(catalog)){
