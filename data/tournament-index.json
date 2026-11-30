@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T19:13:31Z",
+  "generated_at": "2026-11-30T19:19:52Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -2314,7 +2314,29 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "2ee87c04b57037732eddb92e81edd81ebbe3af18aa5325617e0f763934dedcf4": {
+          "number": 1,
+          "data_file": "data/companion/replays/r1-m4/race-1-2ee87c04b57037732eddb92e81edd81ebbe3af18aa5325617e0f763934dedcf4.json"
+        },
+        "e4d292e6fefe73ff6800c4a18bffec9956087fefd5f6e8cc6d4353ce287b81a1": {
+          "number": 2,
+          "data_file": "data/companion/replays/r1-m4/race-2-e4d292e6fefe73ff6800c4a18bffec9956087fefd5f6e8cc6d4353ce287b81a1.json"
+        },
+        "a926c39ee6f7f4d90e9e2a908c373576522715d38fe50ada2af9bb12d357e0fc": {
+          "number": 3,
+          "data_file": "data/companion/replays/r1-m4/race-3-a926c39ee6f7f4d90e9e2a908c373576522715d38fe50ada2af9bb12d357e0fc.json"
+        },
+        "f05708274f3b244d5b5a2fb044af88c90f1639d2edd0c317ae97990b39770e41": {
+          "number": 4,
+          "data_file": "data/companion/replays/r1-m4/race-4-f05708274f3b244d5b5a2fb044af88c90f1639d2edd0c317ae97990b39770e41.json"
+        },
+        "fefd1de512c8391989ab98b9bb69998c2fee7a139b6d0d86905050be9d074331": {
+          "number": 5,
+          "data_file": "data/companion/replays/r1-m4/race-5-fefd1de512c8391989ab98b9bb69998c2fee7a139b6d0d86905050be9d074331.json"
+        }
+      }
     },
     {
       "id": "r2-m1",
