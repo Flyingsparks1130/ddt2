@@ -83,3 +83,28 @@ body .dt-main.rp-page{max-width:1720px}
 @media(prefers-reduced-motion:reduce){.rp-live .rp-table tbody tr{animation:none!important;transition:none!important}}
 /* Build information in the runner sidebar. */
 .ra-training{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-block:1px solid #604253;margin:12px 0}.ra-training span{font-size:11px;color:#c6aebd}.ra-training strong{display:block;font-size:24px;color:#f2d48e;margin-top:5px}.ra-rank{font-size:25px;color:#e9bcff}.ra-aptitudes{display:block!important}.ra-aptitude-row{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ra-aptitude-row>small{width:100%;color:#bba6b4}.ra-aptitude-row span{text-transform:capitalize;font-size:10px;display:flex;gap:9px;padding:5px;border:1px solid #604253}.ra-aptitude-row b[data-grade="S"]{color:#ffb1cc}.ra-aptitude-row b[data-grade="A"]{color:#f6d582}.ra-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ra-support-grid figure{margin:0;min-width:0}.ra-support-grid img{display:block;width:100%;height:auto;border-radius:6px}.ra-support-grid figcaption{text-align:center;color:#f2ca79;font-size:12px}.ra-support-grid small{display:block;font-size:10px;color:#cbb6c2}.ra-supports h3{font-size:12px;color:#efa3b9}
+
+/* Race playback and the official finishing order. */
+.rp-sections{display:flex;gap:1.25rem;flex-wrap:wrap;border-bottom:1px solid #543943}
+.rp-sections a{display:inline-flex;align-items:center;min-height:44px;color:#e9d6c3;font-weight:600;text-decoration:none}
+.rp-sections a:hover,.rp-sections a:focus-visible{color:#ffe0a1;text-decoration:underline}
+.rp-page :is(.rp-playback,.rp-summary,.rp-live){scroll-margin-top:100px}
+.rp-page .rp-playback{border-top:3px solid #cb526e;background:linear-gradient(155deg,#30202a,#19171d 60%);box-shadow:0 10px 32px #0002}
+.rp-summary .rp-earned{color:#f4d299;font-size:1.15em;font-variant-numeric:tabular-nums}
+.rp-results-table th:last-child,.rp-results-table td:last-child{text-align:right}
+.rp-page .rp-results-table tr:first-child .rp-place{color:#f4d299}
+@media(max-width:900px){
+ .rp-page .rp-results-table{display:table;table-layout:auto}
+ .rp-page .rp-results-table thead{display:table-header-group}
+ .rp-page .rp-results-table tbody{display:table-row-group}
+ .rp-page .rp-results-table tr{display:table-row;border:0}
+ .rp-page .rp-results-table :is(td,th){display:table-cell;width:auto;padding:9px 4px;font-size:12px;border-bottom:1px solid #44323e}
+ .rp-page .rp-results-table td::before{display:none}
+ .rp-page .rp-results-table .rp-runner{min-width:0;gap:6px}
+ .rp-page .rp-results-table .rp-runner strong{font-size:14px}
+ .rp-page .rp-results-table .rp-portrait{width:27px;height:34px}
+ .rp-page .rp-results-table .rp-place{font-size:18px}
+}
+.rp-race-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rp-race-nav a{padding:10px 0;color:#e9d6c3;font-size:14px}
+.rp-race-nav a[rel=next]{margin-left:auto}
