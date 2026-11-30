@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T01:09:04Z",
+  "generated_at": "2026-11-30T18:11:52Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -779,7 +779,37 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "7a78a3043c06f67e1ba99be22be77e8ff35b7059f8a4a56369e1172261606464": {
+          "number": 1,
+          "data_file": "data/companion/replays/r1-m1/race-1-7a78a3043c06f67e1ba99be22be77e8ff35b7059f8a4a56369e1172261606464.json"
+        },
+        "16688658de13982f626fb60835e8b7c80e4984fabbfcc695ad95a7837265ee30": {
+          "number": 2,
+          "data_file": "data/companion/replays/r1-m1/race-2-16688658de13982f626fb60835e8b7c80e4984fabbfcc695ad95a7837265ee30.json"
+        },
+        "e1ddec3530d895b6b011a3100bf21f54e5e82ac0e54cf380c6e3f20d3f199946": {
+          "number": 3,
+          "data_file": "data/companion/replays/r1-m1/race-3-e1ddec3530d895b6b011a3100bf21f54e5e82ac0e54cf380c6e3f20d3f199946.json"
+        },
+        "b3af0a5bf85e5d9678e7a05c324ff78eab4811b6accd9ad0bf66187dd4d1f3be": {
+          "number": 4,
+          "data_file": "data/companion/replays/r1-m1/race-4-b3af0a5bf85e5d9678e7a05c324ff78eab4811b6accd9ad0bf66187dd4d1f3be.json"
+        },
+        "7f0cf39885ca16e5e69a92e7d048cda9d264bdd58ebe7e1f3d1dd2ccd12bb174": {
+          "number": 5,
+          "data_file": "data/companion/replays/r1-m1/race-5-7f0cf39885ca16e5e69a92e7d048cda9d264bdd58ebe7e1f3d1dd2ccd12bb174.json"
+        },
+        "779bba0e2a9c7071a3a0bf7ee56d61ab3747c0e519b2c65b5ffbec1a26804767": {
+          "number": 6,
+          "data_file": "data/companion/replays/r1-m1/race-6-779bba0e2a9c7071a3a0bf7ee56d61ab3747c0e519b2c65b5ffbec1a26804767.json"
+        },
+        "c65e42d30f6f8f751744adec9734cb870048b1de516ae74ad34a37f8cf8e396c": {
+          "number": 7,
+          "data_file": "data/companion/replays/r1-m1/race-7-c65e42d30f6f8f751744adec9734cb870048b1de516ae74ad34a37f8cf8e396c.json"
+        }
+      }
     },
     {
       "id": "r1-m2",
