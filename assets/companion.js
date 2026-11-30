@@ -87,7 +87,7 @@ function display(bundle, isPreview) {
       '<p class="cp-meta">Scoring rules have not been announced.</p>'}</details>
     <div class="cp-filter"><label for="match-select">Show results for</label><select id="match-select"><option value="">All matches · event totals</option>${matches.map(m => `<option value="${esc(m.id)}">${esc([roundLabel(m),m.name].filter(Boolean).join(' · '))}</option>`).join('')}</select></div>
     <div id="match-results"></div>
-    ${bundle.voided.length ? `<details class="cp-panel cp-audit"><summary>Voided races (${bundle.voided.length}) · excluded from scores</summary><ul>${bundle.voided.map(v => `<li>${esc(v.reason)}<br>Race ${esc(v.raceId)}${v.heatId ? ' · Heat '+esc(v.heatId) : ''}</li>`).join('')}</ul></details>` : ''}`;
+    ${bundle.voided.length ? `<details class="cp-panel cp-audit"><summary>Voided Races (${bundle.voided.length}) · excluded from scores</summary><ul>${bundle.voided.map(v => `<li>${esc(v.reason)}<br>Race ${esc(v.raceId)}${v.heatId ? ' · Heat '+esc(v.heatId) : ''}</li>`).join('')}</ul></details>` : ''}`;
   const selected = new URLSearchParams(location.search).get('match');
   if (matches.some(m => m.id === selected)) byId('match-select').value = selected;
   byId('match-select').addEventListener('change', () => { renderMatches(); });
@@ -113,7 +113,7 @@ function renderMatches() {
   const fixture=current.series?.matches.find(m=>m.id===selected);
   const archiveURL = fixture?.siteMatchId ? 'archive.html?'+new URLSearchParams({round:fixture.siteRoundId,match:fixture.siteMatchId}) : link ? `archive.html?${new URLSearchParams({round:link.archiveRoundId,match:link.archiveMatchId})}` : null;
   const series = (current.series?.matches||[]).filter(m=>!selected||m.id===selected);
-  const seriesHTML = series.map(m=>`<section class="cp-panel"><h2>${esc(m.name)} · Series score</h2><p>${m.teams.map(t=>`${esc(t.name)} <strong>${t.points}</strong>`).join(' — ')}</p><p class="cp-meta">First to 25 · ${m.raceCount} approved races · ${m.winnerId?'Winner confirmed: '+esc(m.teams.find(t=>t.id===m.winnerId).name):'Outcome awaits operator confirmation'}</p>${m.manualOverride?`<p class="cp-meta">Static scores approved by ${esc(m.manualOverride.approval.operator)}: ${esc(m.manualOverride.reason)}</p>`:''}${m.races.filter(r=>r.manual).map(r=>`<details><summary>Race ${r.number} · Manual podium</summary><p>${r.rows.map(p=>`${p.rank}. ${esc(p.playerName)} (${p.points})`).join(' · ')}</p><p>${esc(r.reason)} · Approved by ${esc(r.operator)}</p></details>`).join('')}</section>`).join('');
+  const seriesHTML = series.map(m=>`<section class="cp-panel"><h2>${esc(m.name)} · Series Score</h2><p>${m.teams.map(t=>`${esc(t.name)} <strong>${t.points}</strong>`).join(' — ')}</p><p class="cp-meta">First to 25 · ${m.raceCount} approved races · ${m.winnerId?'Winner confirmed: '+esc(m.teams.find(t=>t.id===m.winnerId).name):'Outcome awaits operator confirmation'}</p>${m.manualOverride?`<p class="cp-meta">Static scores approved by ${esc(m.manualOverride.approval.operator)}: ${esc(m.manualOverride.reason)}</p>`:''}${m.races.filter(r=>r.manual).map(r=>`<details><summary>Race ${r.number} · Manual Podium</summary><p>${r.rows.map(p=>`${p.rank}. ${esc(p.playerName)} (${p.points})`).join(' · ')}</p><p>${esc(r.reason)} · Approved by ${esc(r.operator)}</p></details>`).join('')}</section>`).join('');
   byId('match-results').innerHTML = `
     ${seriesHTML}
     ${archiveURL ? `<p><a class="cp-link" href="${esc(archiveURL)}">View match details →</a></p>` : ''}

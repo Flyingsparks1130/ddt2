@@ -7,14 +7,14 @@ const data={event:{id:'ddt2',prize:{count:6}},index:{id:'ddt2',teams,rounds:[{id
 assert.equal(M.featured(data.index),null);
 data.index.matches=[match('pending','awaiting_opponent'),match('next','ready'),match('active','in_progress')];
 assert.equal(M.featured(data.index).match.id,'active');
-assert.equal(M.featured(data.index).label,'In progress');
+assert.equal(M.featured(data.index).label,'In Progress');
 assert.equal(M.featured(data.index,'c'),null);
 data.index.matches[2].winner_id='a';
 assert.equal(M.featured(data.index).match.id,'next','A recorded winner takes precedence over a stale status');
 data.index.matches[1].status='needs_review';
-assert.equal(M.featured(data.index).label,'Under review','Unverified results are never presented as final');
+assert.equal(M.featured(data.index).label,'Under Review','Unverified results are never presented as final');
 data.index.matches[1].winner_id='b';
-assert.equal(M.featured(data.index).label,'Latest result');
+assert.equal(M.featured(data.index).label,'Latest Result');
 
 const storage=new Map(),store={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
 const prefs=M.createPreference(()=>store);
