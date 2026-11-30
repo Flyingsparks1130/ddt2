@@ -5,7 +5,7 @@
   const items=[['index.html','Home','home'],['bracket.html','Bracket','bracket'],['tracks.html','Matches','tracks'],['teams.html','Teams','clubs'],['rules.html','Rulebook','rules'],['stats.html','Stats','stats']];
   function header(active){
     const key={overview:'bracket',archive:'tracks',drafts:'tracks'}[active]||active;
-    return `<a class="ddt-skip" href="#season-root">Skip to content</a><div class="ddt-header-inner"><a class="ddt-brand" href="index.html" aria-label="DDT2 home"><span class="ddt-brand-mark">${crown}</span><span class="ddt-wordmark">DDT<span>2</span><small>DOMINATOR DRAFT TOURNAMENT</small></span></a><nav class="ddt-nav" aria-label="Main">${items.map(([href,label,id])=>`<a href="${href}" ${key===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>`;
+    return `<a class="ddt-skip" href="#${global.document?.querySelector?.('main')?.id||'season-root'}">Skip to content</a><div class="ddt-header-inner"><a class="ddt-brand" href="index.html" aria-label="DDT2 home"><span class="ddt-brand-mark">${crown}</span><span class="ddt-wordmark">DDT<span>2</span><small>DOMINATOR DRAFT TOURNAMENT</small></span></a><nav class="ddt-nav" aria-label="Main">${items.map(([href,label,id])=>`<a href="${href}" ${key===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>`;
   }
   function footer(){return `<div class="ddt-footer-inner"><a class="ddt-footer-brand" href="index.html">${crown}<strong>DDT2</strong><span>WHO WILL DOMINATE?</span></a><div><p>Dominator Draft Tournament 2.</p><p><a href="https://umamusume.jp/character/gentildonna/" target="_blank" rel="noopener">Character art © Cygames</a> · Poster by Yoi-Koi</p></div></div>`;}
   // Original SVG: a running Uma silhouette, animated by CSS at the limbs and tail.
