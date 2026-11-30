@@ -12,6 +12,22 @@ assert.match(UI.views.home(data),/>6<\/strong>/);assert.match(UI.views.rules(dat
 assert.equal((UI.views.bracket(data).match(/data-match-id=/g)||[]).length,11);
 assert.match(UI.views.bracket(data),/Grand Final/);
 const scheduled={...data.index.matches[0],status:'ready'};
+{
+ const draft={final_tracks:['Kyoto 1600 m · Turf','Tokyo 2000 m · Turf'],tiebreaker_track:'Hakodate 2000 m · Turf'};
+ const render=overrides=>UI.views.archive({...data,index:{...data.index,matches:[{...scheduled,draft,...overrides}]},params:new URLSearchParams({match:scheduled.id})});
+ const pending=render({});
+ assert.equal((pending.match(/Awaiting result/g)||[]).length,2);
+ assert.match(pending,/Hakodate 2000 m · Turf/);
+ assert.match(pending,/If needed/);
+ assert.doesNotMatch(pending,/Watch replay/);
+ const race={number:2,track:'Recorded course',source:'horseACT',fingerprint:'abc',podium:[]};
+ const confirmed={reported_results:{races:[race]},companion_series:{id:'test'}};
+ assert.match(render(confirmed),/View results/);
+ const available=render({...confirmed,helper_replays:{abc:{number:2}}});
+ assert.match(available,/race\.html\?round=R1&amp;match=r1-m1&amp;replay=abc/);
+ assert.match(available,/Watch replay/);
+ assert.equal((available.match(/Awaiting result/g)||[]).length,1);
+}
 const upcoming={...data,index:{...data.index,matches:[scheduled]},event:{...data.event,round_schedule:{R1:{draft:'2026-11-29',races:'2026-11-30'}}}};
 for(const view of ['results','draft']){
  const selected={...upcoming,params:new URLSearchParams({match:scheduled.id,view})};

@@ -345,3 +345,20 @@ img.team-crest.profile-uma-icon {
 .draft-removed{margin:0 12px 12px;padding-top:10px;border-top:1px solid #514349;display:flex;align-items:center;gap:12px;color:#cbbec3}
 .draft-removed .draft-uma-tile{display:flex;align-items:center}.draft-removed .draft-portrait{height:55px;width:68px;flex:none}.draft-removed .draft-stamp{font-size:.56rem}
 @media(max-width:760px){.draft-team-grid,.draft-track-vetoes{grid-template-columns:1fr;gap:10px}.draft-track-vetoes small{margin-left:auto}.draft-team h3{padding:10px 12px}.draft-team .draft-ban-grid,.draft-team .draft-pick-grid{padding:8px;gap:5px}.draft-portrait{height:90px}.draft-uma-name{font-size:1rem}.draft-removed{margin:0 8px 8px}}
+.match-race-results>h2 {margin-bottom:1rem;}
+.match-result-list {list-style:none;margin:0;padding:0;overflow:hidden;border:1px solid #513d43;border-radius:6px;background:#241d23;}
+.match-result-list>li+li {border-top:1px solid #41343c;}
+.match-result-list>li>a,.match-result-list summary,.match-result-list .result-pending {display:grid;grid-template-columns:6rem minmax(0,1fr) auto;align-items:center;gap:1rem;padding:.9rem 1.15rem;text-decoration:none;color:inherit;}
+.match-result-list summary {cursor:pointer;}
+.match-result-list>li>a:hover,.match-result-list summary:hover {background:#32252c;}
+.match-result-list>li>a:focus-visible,.match-result-list summary:focus-visible {outline:2px solid #ebca94;outline-offset:-3px;}
+.result-course strong,.result-course small {display:block;}
+.result-course small {color:#d5c5c6;margin-top:.2rem;}
+.result-action {color:#efce98;font-size:.9rem;}
+.result-pending .result-action {color:#cfbfc3;}
+@media(max-width:580px){
+ .match-result-list>li>a,.match-result-list summary,.match-result-list .result-pending {grid-template-columns:minmax(0,1fr) auto;gap:.25rem .6rem;padding:.7rem .85rem;}
+ .match-result-list .course-race-label {grid-column:1;}
+ .match-result-list .result-course {grid-column:1;}
+ .match-result-list .result-action {grid-column:2;grid-row:1 / 3;}
+}

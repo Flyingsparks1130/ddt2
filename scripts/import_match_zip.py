@@ -1,10 +1,44 @@
 """Read a Helper export into a fresh staging directory before updating the site."""
 import argparse
+import json
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 import zipfile
+from tournament_engine import normalize_race, read_json, TournamentError
+
+
+def save_replays(staging, companion):
+    incoming = read_json(staging / "approved-results.json")
+    match = incoming["series"]["matches"][0]
+    package = read_json(companion / "approved-results.json")
+    folder = companion / "replays" / match["siteMatchId"]
+    for result in package["results"]:
+        if result["match"]["id"] != match["id"]:
+            continue
+        number = result["heat"]["number"]
+        raw = read_json(staging / "races" / f"race-{number}.json")
+        if not raw.get("simDataBase64"):
+            continue
+        try:
+            race = normalize_race(raw)
+        except TournamentError as error:
+            print(f"Race {number}: finishing order available without replay ({error})")
+            continue
+        if race["replay"]["status"] != "ready":
+            continue
+        approved = {str(row["index"]): row for row in result["rows"]}
+        for runner in race["results"]:
+            row = approved[runner["entry_id"]]
+            runner.update(owner=row["playerName"], team_id=row["teamId"], points=row["points"])
+            runner.pop("capture_trainer", None)
+        race.update(scoring_verified=True, match_name=match["name"], track_name=result["track"].get("name"))
+        folder.mkdir(parents=True, exist_ok=True)
+        target = folder / f"race-{number}-{result['fingerprint']}.json"
+        temp = target.with_suffix(".tmp")
+        temp.write_text(json.dumps(race, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        temp.replace(target)
 
 
 def import_zip(filename):
@@ -29,6 +63,7 @@ def import_zip(filename):
                 raise ValueError(f"Oversize ZIP entry: {entry.filename}")
             (staging / entry.filename).write_bytes(archive.read(entry))
         subprocess.run(["node", "scripts/import_match.cjs", str(staging / "approved-results.json")], check=True)
+        save_replays(staging, Path("data/companion"))
 
 
 if __name__ == "__main__":

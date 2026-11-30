@@ -124,6 +124,17 @@ async function archive(p=new URLSearchParams(location.search)){
  const bc=[{name:r.name,href:pageUrl({round})}];
  if(!mid){$('#dt-root').innerHTML=`${crumbs([{name:r.name}])}<div class="dt-head"><div><p class="dt-kicker">${r.id}</p><h1>${esc(r.name)}</h1><p class="dt-lead">Choose a matchup to view its race folders, results and official score.</p></div></div><div class="dt-grid">${index.matches.filter(m=>m.round===round).map(matchCard).join('')}</div>`;return}
  const m=index.matches.find(m=>m.id===mid&&m.round===round);if(!m)throw new Error('Match not found.');
+ if(p.has('replay')){
+  const replay=m.helper_replays?.[p.get('replay')];
+  if(!replay?.data_file)throw new Error('Replay unavailable for this matchup.');
+  const data=await getJSON(pathUrl(replay.data_file));
+  const back=pageUrl({round,match:mid,view:'results'});
+  const title='Race '+replay.number;
+  $('#dt-root').classList.add('rp-page');
+  $('#dt-root').innerHTML=`${crumbs([{name:r.name,href:'bracket.html'},{name:data.match_name,href:back},{name:title}])}<div class="dt-head"><div><p class="dt-kicker">${esc(title)} · Race replay</p><h1>${esc(data.track_name||title)}</h1><p class="dt-lead">${esc(data.match_name)}</p></div></div><div class="dt-data-facts">${courseFacts(data.course).map(f=>`<span class="dt-fact">${esc(f)}</span>`).join('')}</div><div id="race-analysis"></div><a class="dt-button" href="${esc(back)}">Back to match results</a>`;
+  await mountRace(data);
+  return;
+ }
  bc.push({name:matchName(m),href:pageUrl({round,match:mid})});
  const title=matchName(m);
  const scoreboard=TournamentUI.scoreboard(m);
@@ -144,6 +155,9 @@ async function archive(p=new URLSearchParams(location.search)){
  bc.push({name:'Race analysis'});
  $('#dt-root').classList.add('rp-page');
  $('#dt-root').innerHTML=`${crumbs(bc)}<div class="dt-head"><div><p class="dt-kicker">Race analysis</p><h1>${esc(raceFolder.replace(/^\d+\s*-\s*/,''))}</h1><p class="dt-lead">${esc(matchName(m))}</p></div><span class="dt-badge">${data.runner_count} runners</span></div><div class="dt-data-facts">${courseFacts(data.course).map(f=>`<span class="dt-fact">${esc(f)}</span>`).join('')}</div>${raceNav(m,fid)}<div id="race-analysis"></div><div class="dt-button-row"><a class="dt-button" href="${pathUrl(data.raw_path)}" download>Download original JSON</a><a class="dt-button" href="${pageUrl({round,match:mid})}">Back to match results</a></div>`;
+ await mountRace(data);
+}
+async function mountRace(data){
  const dispose=await RaceReplay.mount($('#race-analysis'),data,teamName);
  window.addEventListener('pagehide',event=>event.persisted?dispose.pause():dispose());
 }

@@ -116,17 +116,48 @@
   <div class="season-rules-grid season-section"><section class="season-stat-panel"><header><h2>Match Scoring</h2></header><p>The top three finishers in each race earn points for their team.</p><div class="matchday-points"><div><span>1st place</span><strong>4</strong><small>points</small></div><div><span>2nd place</span><strong>2</strong><small>points</small></div><div><span>3rd place</span><strong>1</strong><small>point</small></div></div><p>Each match lasts <strong>4–7 races</strong>. The first team to reach <strong>25 points</strong> wins, and the match ends immediately. A team can reach 25 as early as the fourth race.</p><p>If neither team reaches 25 after six races, they run a seventh race on the tiebreaker track drawn at the start of the draft. The tiebreaker uses the same 4/2/1 scoring.</p></section><section class="season-stat-panel"><header><h2>Build Requirements</h2></header><ul class="matchday-requirements"><li>Each trainer must submit exactly one Uma from their team’s final lineup.</li><li>All builds must be trained in <strong>Unity Cup</strong>.</li><li>Training and submission must be completed within the 24-hour window.</li><li>The same submitted build must be used for every race, including the tiebreaker.</li></ul></section></div>${Guide.scoring()}`;}
 
  function results(m){
-  const races=m.reported_results?.races||[];
-  const cards=races.map(r=>{
-   const podium=[...(r.podium||[])].sort((a,b)=>a.place-b.place);
-   const detailURL=m.companion_series && r.source==='horseACT'
-    ? 'companion.html?'+new URLSearchParams({match:m.companion_series.id,race:r.number})+'#race-results' : null;
-   return `<details class="race-summary"><summary><strong>Race ${esc(r.number)}</strong><span>${esc(r.track||'Track unavailable')}</span><span class="race-summary-winner">${esc(podium[0]?.display_name||'')}</span></summary>
-    <ol class="podium-list">${podium.map(p=>`<li><span>${esc(p.place)}</span><div><strong>${esc(p.display_name||p.uma)}</strong><small>${esc(p.uma)}</small></div><b>+${esc(p.points)}</b></li>`).join('')}</ol>
-    ${detailURL?`<a class="season-text-link" href="${esc(detailURL)}">Full finishing order →</a>`:''}</details>`;
-  }).join('');
-  const files=(m.races||[]).map(r=>`<a class="season-text-link" href="race.html?${esc(new URLSearchParams({round:m.round,match:m.id,race:r.race_folder,file:r.id}))}">${esc(r.race_folder)} · Race analysis →</a>`).join('');
-  return `<section class="season-section match-race-results"><h2>Race Results</h2>${m.companion_conflict?'<p>Results are under review.</p>':''}${m.companion_series?.manualOverride?'<p>Scores adjusted by the tournament organizer.</p>':''}${cards?`<div class="race-list-labels"><span>Race</span><span>Course</span><span>Winner</span></div>${cards}`:''}${files}${!cards&&!files?'<p class="season-no-data">No confirmed race results.</p>':''}</section>`;
+  const draft=m.draft||{}, slots=new Map();
+  const slot=number=>{
+   if(!slots.has(number))slots.set(number,{number,files:[]});
+   return slots.get(number);
+  };
+  (draft.final_tracks||[]).forEach((track,i)=>{slot(i+1).track=track;});
+  if(draft.tiebreaker_track)slot(7).track=draft.tiebreaker_track;
+  for(const race of m.reported_results?.races||[])slot(Number(race.number)).result=race;
+  const archives=new Map();
+  for(const file of m.races||[]){
+   if(!archives.has(file.race_folder))archives.set(file.race_folder,[]);
+   archives.get(file.race_folder).push(file);
+  }
+  for(const [folder,files] of archives){
+   const number=Number(folder.match(/^\d+/)?.[0]);
+   if(number)slot(number).files.push(...files);
+   else slots.set(folder,{files,track:folder});
+  }
+  const rows=[...slots.values()].sort((a,b)=>(a.number||Infinity)-(b.number||Infinity)).map(s=>{
+   const r=s.result, label=s.number===7?'Tiebreaker':s.number?'Race '+s.number:'Race';
+   const drafted=s.track?.split(' · ')||[], file=s.files[0];
+   const course=(r?.source!=='manual'&&r?.track)||file?.race_folder.replace(/^\d+\s*-\s*/,'')||drafted[0]||'Course unavailable';
+   const surface=!file&&!r&&drafted[1]?' · '+drafted[1]:'';
+   const replay=m.helper_replays?.[r?.fingerprint];
+   const query={round:m.round,match:m.id};
+   const confirmed=Boolean(r||file);
+   const winner=r?.podium?.find(p=>p.place===1)?.display_name;
+   let href,action;
+   if(replay&&replay.number===s.number){
+    href='race.html?'+new URLSearchParams({...query,replay:r.fingerprint});action='Watch replay';
+   }else if(file){
+    href='race.html?'+new URLSearchParams({...query,race:file.race_folder,...(s.files.length===1?{file:file.id}:{})});action='Race analysis';
+   }else if(r?.source==='horseACT'&&m.companion_series){
+    href='companion.html?'+new URLSearchParams({match:m.companion_series.id,race:r.number})+'#race-results';action='View results';
+   }
+   const status=m.winner_id?'Not needed':s.number===7?'If needed':'Awaiting result';
+   const content=`<span class="course-race-label">${esc(label)}</span><span class="result-course"><strong>${esc(course+surface)}</strong>${winner?`<small>1st · ${esc(winner)}</small>`:''}</span><span class="result-action">${esc(action||(confirmed?'Podium':status))}${href?' →':''}</span>`;
+   if(href)return `<li><a href="${esc(href)}">${content}</a></li>`;
+   if(r)return `<li><details><summary>${content}</summary><ol class="podium-list">${(r.podium||[]).map(p=>`<li><span>${esc(p.place)}</span><strong>${esc(p.display_name||p.uma)}</strong><b>+${esc(p.points)}</b></li>`).join('')}</ol></details></li>`;
+   return `<li><div class="result-pending">${content}</div></li>`;
+  });
+  return `<section class="season-section match-race-results"><h2>Race Results</h2>${m.companion_conflict?'<p>Results are under review.</p>':''}${m.companion_series?.manualOverride?'<p>Scores adjusted by the tournament organizer.</p>':''}${rows.length?`<ol class="match-result-list">${rows.join('')}</ol>`:'<p class="season-no-data">Awaiting the race schedule.</p>'}</section>`;
  }
  const weatherAndSeasons=new Set(['sunny','cloudy','rainy','snowy','spring','summer','fall','winter']);
  const courseSymbols=new Set(['left','right','turf','dirt','firm','good','soft','heavy']);
