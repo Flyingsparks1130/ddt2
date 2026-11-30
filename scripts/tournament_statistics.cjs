@@ -19,7 +19,7 @@ function draftStatistics(matches,portraits,cards=[]){
   for(const d of locked)for(const field of fields)for(const pick of d[field]||[]){
    const portrait=portraits[pick.uma],id=String(portrait?.variant_id||pick.uma),card=outfits.get(id);
    add(counts,id);
-   labels.set(id,{name:card?.character_name||pick.uma,outfit:card?.outfit_name||'',image:portrait?.portrait||null});
+   if(!labels.has(id))labels.set(id,{name:pick.uma||card?.character_name,outfit:card?.outfit_name||'',image:portrait?.portrait||null});
   }
   return ranking(counts,id=>labels.get(id)).sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name)||a.outfit.localeCompare(b.outfit));
  }
