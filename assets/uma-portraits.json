@@ -1,4 +1,28 @@
 {
+  "New Year T.M. Opera O": {
+    "variant_id": 101502,
+    "portrait": "assets/runners/101502.webp"
+  },
+  "New Year Satono Diamond": {
+    "variant_id": 106702,
+    "portrait": "assets/runners/106702.webp"
+  },
+  "Halloween Rice Shower": {
+    "variant_id": 103002,
+    "portrait": "assets/runners/103002.webp"
+  },
+  "Cheerleader Nice Nature": {
+    "variant_id": 106002,
+    "portrait": "assets/runners/106002.webp"
+  },
+  "Wedding Fine Motion": {
+    "variant_id": 102202,
+    "portrait": "assets/runners/102202.webp"
+  },
+  "Super Creek": {
+    "variant_id": 104501,
+    "portrait": "assets/runners/104501.webp"
+  },
   "Christmas Oguri Cap": {
     "variant_id": 100602,
     "portrait": "assets/runners/100602.webp"

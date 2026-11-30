@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T00:05:52Z",
+  "generated_at": "2026-11-30T00:32:55Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -844,9 +844,211 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r1-m2",
+        "status": "in_progress",
+        "track_pool": [],
+        "track_picks": [
+          {
+            "team_id": "domimommy",
+            "track": "Funabashi 1000 m"
+          },
+          {
+            "team_id": "dominion",
+            "track": "Kyoto (Outer) 3000 m"
+          },
+          {
+            "team_id": "domimommy",
+            "track": "Nakayama (Inner) 2500 m"
+          },
+          {
+            "team_id": "dominion",
+            "track": "Hanshin (Inner) 3000 m"
+          },
+          {
+            "team_id": "domimommy",
+            "track": "Tokyo 2000 m"
+          },
+          {
+            "team_id": "dominion",
+            "track": "Hanshin (Outer) 2400 m"
+          },
+          {
+            "team_id": "domimommy",
+            "track": "Tokyo 2400 m"
+          },
+          {
+            "team_id": "dominion",
+            "track": "Niigata (Inner) 2400 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "domimommy",
+            "track": "Hanshin (Inner) 3000 m"
+          },
+          {
+            "team_id": "dominion",
+            "track": "Funabashi 1000 m"
+          }
+        ],
+        "final_tracks": [
+          "Nakayama (Inner) 2500 m · Turf · Right · Fall · Rainy · Soft",
+          "Kyoto (Outer) 3000 m · Turf · Right · Spring · Rainy · Soft",
+          "Tokyo 2000 m · Turf · Left · Spring · Sunny · Good",
+          "Hanshin (Outer) 2400 m · Turf · Right · Fall · Sunny · Firm",
+          "Tokyo 2400 m · Turf · Left · Winter · Sunny · Firm",
+          "Niigata (Inner) 2400 m · Turf · Left · Spring · Rainy · Heavy"
+        ],
+        "tiebreaker_track": "Tokyo 2100 m · Dirt · Left · Fall · Sunny · Firm",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominion",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Palmer"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Manhattan Cafe"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Blaze Narita Brian"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "domimommy",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year T.M. Opera O"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year Satono Diamond"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Halloween Rice Shower"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Gold Ship"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Cheerleader Nice Nature"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Wedding Fine Motion"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominion",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Halloween Rice Shower"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominion",
+            "uma": "Mejiro Dober"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Super Creek"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Bright"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Tamamo Cross"
+          }
+        ],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominion",
+            "uma": "New Year T.M. Opera O"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year Satono Diamond"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Gold Ship"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Cheerleader Nice Nature"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Wedding Fine Motion"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Mejiro Dober"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Super Creek"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Bright"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Tamamo Cross"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "",
+        "external_match_id": null,
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R1/Domimommy vs Dominion/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -857,12 +1059,209 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
-        "uma_picks": [],
-        "uma_bans": [],
-        "uma_additions": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominion",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Palmer",
+            "variant_id": 106401,
+            "portrait": "assets/runners/106401.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Manhattan Cafe",
+            "variant_id": 102501,
+            "portrait": "assets/runners/102501.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Blaze Narita Brian",
+            "variant_id": 101602,
+            "portrait": "assets/runners/101602.webp"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "domimommy",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year T.M. Opera O",
+            "variant_id": 101502,
+            "portrait": "assets/runners/101502.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year Satono Diamond",
+            "variant_id": 106702,
+            "portrait": "assets/runners/106702.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Halloween Rice Shower",
+            "variant_id": 103002,
+            "portrait": "assets/runners/103002.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Gold Ship",
+            "variant_id": 100701,
+            "portrait": "assets/runners/100701.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Cheerleader Nice Nature",
+            "variant_id": 106002,
+            "portrait": "assets/runners/106002.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Wedding Fine Motion",
+            "variant_id": 102202,
+            "portrait": "assets/runners/102202.webp"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominion",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Halloween Rice Shower",
+            "variant_id": 103002,
+            "portrait": "assets/runners/103002.webp"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominion",
+            "uma": "Mejiro Dober",
+            "variant_id": 105901,
+            "portrait": "assets/runners/105901.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Super Creek",
+            "variant_id": 104501,
+            "portrait": "assets/runners/104501.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Bright",
+            "variant_id": 107401,
+            "portrait": "assets/runners/107401.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Tamamo Cross",
+            "variant_id": 102101,
+            "portrait": "assets/runners/102101.webp"
+          }
+        ],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominion",
+            "uma": "New Year T.M. Opera O",
+            "variant_id": 101502,
+            "portrait": "assets/runners/101502.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "New Year Satono Diamond",
+            "variant_id": 106702,
+            "portrait": "assets/runners/106702.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Gold Ship",
+            "variant_id": 100701,
+            "portrait": "assets/runners/100701.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Cheerleader Nice Nature",
+            "variant_id": 106002,
+            "portrait": "assets/runners/106002.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Wedding Fine Motion",
+            "variant_id": 102202,
+            "portrait": "assets/runners/102202.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Mejiro Dober",
+            "variant_id": 105901,
+            "portrait": "assets/runners/105901.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Super Creek",
+            "variant_id": 104501,
+            "portrait": "assets/runners/104501.webp"
+          },
+          {
+            "team_id": "domimommy",
+            "uma": "Mejiro Bright",
+            "variant_id": 107401,
+            "portrait": "assets/runners/107401.webp"
+          },
+          {
+            "team_id": "dominion",
+            "uma": "Tamamo Cross",
+            "variant_id": 102101,
+            "portrait": "assets/runners/102101.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",
