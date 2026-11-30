@@ -46,13 +46,13 @@
   function featured(index, clubId) {
     const matches = (index.matches || []).filter(m => !clubId || belongs(m, clubId));
     const active = matches.filter(m => !ended(m) && m.status === 'in_progress');
-    if (active.length) return {match:active[0], label:'In progress'+(active[0].companion_series?.raceCount?' · After Race '+active[0].companion_series.raceCount:''), activeCount:active.length};
+    if (active.length) return {match:active[0], label:'In Progress'+(active[0].companion_series?.raceCount?' · After Race '+active[0].companion_series.raceCount:''), activeCount:active.length};
     const next = matches.find(m => !ended(m) && m.status === 'ready');
-    if (next) return {match:next, label:clubId ? 'Your next match' : 'Upcoming match', activeCount:0};
+    if (next) return {match:next, label:clubId ? 'Your Next Match' : 'Upcoming Match', activeCount:0};
     const review = matches.find(m => !ended(m) && m.status === 'needs_review');
-    if (review) return {match:review, label:'Under review', activeCount:0};
+    if (review) return {match:review, label:'Under Review', activeCount:0};
     const final = [...matches].reverse().find(ended);
-    return final ? {match:final, label:'Latest result', activeCount:0} : null;
+    return final ? {match:final, label:'Latest Result', activeCount:0} : null;
   }
   function createPreference(getStorage) {
     const memory = new Map();
@@ -83,11 +83,11 @@
     const m = item?.match;
     const round = m && d.index.rounds.find(r => r.id === m.round);
     return `<section class="matchday-hub" aria-label="Match updates and followed team">
-      <div class="matchday-fixture"><p class="season-eyebrow">${esc(item?.label || 'Match updates')}</p>
+      <div class="matchday-fixture"><p class="season-eyebrow">${esc(item?.label || 'Match Updates')}</p>
         ${m ? `<a class="matchday-feature" href="${esc(url(m))}"><span class="matchday-versus">${m.participants.map(t => `<span>${esc(t?.name || 'Opponent to be confirmed')}<b>${esc(m.scores?.[t?.id] ?? '—')}</b></span>`).join('<i>VS</i>')}</span><span class="matchday-fixture-footer">${esc(round?.name || m.round)} <span>View match ↗</span></span></a>${item.activeCount > 1 ? `<a class="season-text-link" href="bracket.html">${item.activeCount} matches in progress →</a>` : ''}` : '<h2>Schedule to Be Announced</h2><p>Match details will appear here once fixtures are published.</p>'}
         <p class="matchday-sync" role="status">${d.syncError ? 'Updates unavailable. Showing the last loaded results.' : m ? 'Updates as results are published.' : ''}</p>
       </div>
-      <div class="matchday-follow-panel"><label class="season-eyebrow" for="follow-club">${club ? 'Your team' : 'Follow your team'}</label>
+      <div class="matchday-follow-panel"><label class="season-eyebrow" for="follow-club">${club ? 'Your Team' : 'Follow Your Team'}</label>
         <select id="follow-club" ${d.index.teams.length ? '' : 'disabled'}><option value="">${d.index.teams.length ? 'Choose a team' : 'Teams to be announced'}</option>${d.index.teams.map(t => `<option value="${esc(t.id)}" ${club?.id===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
         ${club ? `<div class="matchday-follow-links"><a href="team.html?id=${encodeURIComponent(club.id)}">View team →</a><button type="button" data-follow="${esc(club.id)}" aria-label="Unfollow ${esc(club.name)}">Unfollow</button></div>` : '<p>Your team’s matches, one tap away.</p>'}
         <small role="status">${d.followNotice || 'Saved in this browser. No account needed.'}</small>
@@ -139,7 +139,7 @@
   function pathSummary(d, id) {
     if (!id) return '';
     const matches = pathMatches(d.index,id), upcoming = matches.find(m => !ended(m) && ['ready','in_progress'].includes(m.status));
-    return `${matches.length} published ${matches.length===1?'fixture':'fixtures'}${upcoming ? ` <a href="${esc(url(upcoming))}">${upcoming.status==='ready'?'Next match':'Latest results'} ↗</a>` : ''}`;
+    return `${matches.length} published ${matches.length===1?'fixture':'fixtures'}${upcoming ? ` <a href="${esc(url(upcoming))}">${upcoming.status==='ready'?'Next Match':'Latest Results'} ↗</a>` : ''}`;
   }
   function bracketTools(d) {
     const id = pathClub(d);

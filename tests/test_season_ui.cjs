@@ -80,7 +80,7 @@ for(const team of data.index.teams){
  const detail=UI.views.club({...data,params:new URLSearchParams({id:team.id})});
  assert.match(teamList,new RegExp('team.html\\?id='+team.id));
  for(const member of team.members){assert(teamList.includes(member.display_name));assert(detail.includes(member.display_name));}
- assert.match(detail,/Match details/);assert.match(detail,/No Uma builds have been submitted yet/);
+ assert.match(detail,/Match Details/);assert.match(detail,/No Uma builds have been submitted yet/);
  assert(!detail.includes('data-runner='),'Registration cannot invent Uma selections');
 }
 const empty={...data,index:{...data.index,teams:[],team_rosters:{},club_rosters:{}}};
@@ -94,7 +94,7 @@ future.index.teams=[{id:'a',name:'<Club A>'},{id:'b',name:'Club B'}];future.inde
 const match={id:'r1-m1',round:'R1',participants:future.index.teams,status:'in_progress',winner_id:null,scores:{a:99,b:1},draft_lineup:[{team_id:'a',uma:'Gentildonna',variant_id:111602,benched:false}],races:[]};future.index.matches=[match];
 assert.deepEqual(UI.record(future,'a'),{wins:0,losses:0,points:0});assert.match(UI.views.bracket(future),/&lt;Club A&gt;/);assert(!UI.views.bracket(future).includes('<Club A>'));
 match.winner_id='b';match.loser_id='a';assert.deepEqual(UI.record(future,'a'),{wins:0,losses:1,points:99});
-const html=UI.views.stats(future);assert.match(html,/Club B/);assert.match(html,/Team standings/);
+const html=UI.views.stats(future);assert.match(html,/Club B/);assert.match(html,/Team Standings/);
 console.log('DDT2 views: twelve full team rosters, confirmed bracket and pending builds, future fixtures, official decisions and escaped names passed.');
 
 // The interactive guide is a self-contained example, never a tournament mutation.
