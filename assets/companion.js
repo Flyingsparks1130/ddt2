@@ -13,7 +13,7 @@ const status = (message, state = '') => {
 };
 function clear() {
   current = null; byId('results').replaceChildren(); byId('results').hidden = true;
-  byId('event-name').textContent = 'Live results'; byId('download').hidden = true;
+  byId('event-name').textContent = 'Live Results'; byId('download').hidden = true;
   if (downloadURL) URL.revokeObjectURL(downloadURL); downloadURL = null;
 }
 async function readJSON(response) {
