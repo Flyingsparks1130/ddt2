@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T00:39:17Z",
+  "generated_at": "2026-11-30T01:09:04Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -360,7 +360,7 @@
       "draft": {
         "schema_version": 1,
         "match_id": "r1-m1",
-        "status": "in_progress",
+        "status": "locked",
         "track_pool": [],
         "track_picks": [
           {
@@ -847,7 +847,7 @@
       "draft": {
         "schema_version": 1,
         "match_id": "r1-m2",
-        "status": "in_progress",
+        "status": "locked",
         "track_pool": [],
         "track_picks": [
           {
@@ -1334,7 +1334,7 @@
       "draft": {
         "schema_version": 1,
         "match_id": "r1-m3",
-        "status": "in_progress",
+        "status": "locked",
         "track_pool": [],
         "track_picks": [
           {
@@ -1818,9 +1818,211 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r1-m4",
+        "status": "locked",
+        "track_pool": [],
+        "track_picks": [
+          {
+            "team_id": "domineer",
+            "track": "Hanshin (Outer) 1800 m"
+          },
+          {
+            "team_id": "dominium",
+            "track": "Fukushima 1800 m"
+          },
+          {
+            "team_id": "domineer",
+            "track": "Kyoto 1800 m"
+          },
+          {
+            "team_id": "dominium",
+            "track": "Hanshin (Inner) 2000 m"
+          },
+          {
+            "team_id": "domineer",
+            "track": "Tokyo 2100 m"
+          },
+          {
+            "team_id": "dominium",
+            "track": "Kyoto (Outer) 1600 m"
+          },
+          {
+            "team_id": "domineer",
+            "track": "Morioka 2000 m"
+          },
+          {
+            "team_id": "dominium",
+            "track": "Hanshin (Inner) 2200 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "domineer",
+            "track": "Fukushima 1800 m"
+          },
+          {
+            "team_id": "dominium",
+            "track": "Tokyo 2100 m"
+          }
+        ],
+        "final_tracks": [
+          "Hanshin (Outer) 1800 m · Turf · Right · Winter · Sunny · Firm",
+          "Hanshin (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+          "Kyoto 1800 m · Dirt · Right · Winter · Sunny · Firm",
+          "Kyoto (Outer) 1600 m · Turf · Right · Summer · Sunny · Firm",
+          "Morioka 2000 m · Dirt · Left · Spring · Sunny · Firm",
+          "Hanshin (Inner) 2200 m · Turf · Right · Spring · Sunny · Firm"
+        ],
+        "tiebreaker_track": "Kyoto (Inner) 1400 m · Turf · Right · Winter · Sunny · Firm",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominium",
+            "uma": "Agnes Digital"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Copano Rickey"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Festival Inari One"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Summer Maruzensky"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "domineer",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Smart Falcon"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Taiki Shuttle"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Camping Taiki Shuttle"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Fantasy El Condor Pasa"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Inari One"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Gold City"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Bamboo Memory"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Mihono Bourbon"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominium",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Smart Falcon"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominium",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Halloween Agnes Digital"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Maruzensky"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Ines Fujin"
+          }
+        ],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominium",
+            "uma": "Taiki Shuttle"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Camping Taiki Shuttle"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Fantasy El Condor Pasa"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Inari One"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Gold City"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Bamboo Memory"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Halloween Agnes Digital"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Maruzensky"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Ines Fujin"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "",
+        "external_match_id": null,
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R1/Dominium vs Domineer/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -1831,12 +2033,209 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
-        "uma_picks": [],
-        "uma_bans": [],
-        "uma_additions": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominium",
+            "uma": "Agnes Digital",
+            "variant_id": 101901,
+            "portrait": "assets/runners/101901.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Copano Rickey",
+            "variant_id": 109801,
+            "portrait": "assets/runners/109801.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Festival Inari One",
+            "variant_id": 103402,
+            "portrait": "assets/runners/103402.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "domineer",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Smart Falcon",
+            "variant_id": 104601,
+            "portrait": "assets/runners/104601.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Taiki Shuttle",
+            "variant_id": 101001,
+            "portrait": "assets/runners/101001.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Camping Taiki Shuttle",
+            "variant_id": 101002,
+            "portrait": "assets/runners/101002.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Fantasy El Condor Pasa",
+            "variant_id": 101402,
+            "portrait": "assets/runners/101402.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Inari One",
+            "variant_id": 103401,
+            "portrait": "assets/runners/103401.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Gold City",
+            "variant_id": 104001,
+            "portrait": "assets/runners/104001.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Bamboo Memory",
+            "variant_id": 105301,
+            "portrait": "assets/runners/105301.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominium",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Smart Falcon",
+            "variant_id": 104601,
+            "portrait": "assets/runners/104601.webp"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominium",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Halloween Agnes Digital",
+            "variant_id": 101902,
+            "portrait": "assets/runners/101902.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          }
+        ],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominium",
+            "uma": "Taiki Shuttle",
+            "variant_id": 101001,
+            "portrait": "assets/runners/101001.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Camping Taiki Shuttle",
+            "variant_id": 101002,
+            "portrait": "assets/runners/101002.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Fantasy El Condor Pasa",
+            "variant_id": 101402,
+            "portrait": "assets/runners/101402.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Inari One",
+            "variant_id": 103401,
+            "portrait": "assets/runners/103401.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Gold City",
+            "variant_id": 104001,
+            "portrait": "assets/runners/104001.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Bamboo Memory",
+            "variant_id": 105301,
+            "portrait": "assets/runners/105301.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Halloween Agnes Digital",
+            "variant_id": 101902,
+            "portrait": "assets/runners/101902.webp"
+          },
+          {
+            "team_id": "domineer",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          },
+          {
+            "team_id": "dominium",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",

@@ -37,6 +37,16 @@ const scheduled={...data.index.matches[0],status:'ready'};
  assert.equal((available.match(/Awaiting result/g)||[]).length,1);
 }
 const upcoming={...data,index:{...data.index,matches:[scheduled]},event:{...data.event,round_schedule:{R1:{draft:'2026-11-29',races:'2026-11-30'}}}};
+for(const status of ['pending','in_progress','locked']){
+ const fixture={...scheduled,draft:{...scheduled.draft,status}};
+ for(const view of ['draft','results']){
+  const page={...upcoming,index:{...upcoming.index,matches:[fixture]},params:new URLSearchParams({match:fixture.id,view})};
+  for(const render of [UI.views.tracks,UI.views.archive]){
+   assert.equal(render(page).includes('Draft complete'),view==='draft'&&status==='locked');
+  }
+  assert.equal(UI.views.archive(page).includes('<h2>Lineups</h2>'),view==='results');
+ }
+}
 for(const view of ['results','draft']){
  const selected={...upcoming,params:new URLSearchParams({match:scheduled.id,view})};
  for(const render of [UI.views.tracks,UI.views.archive]){

@@ -1,4 +1,20 @@
 {
+  "Camping Taiki Shuttle": {
+    "variant_id": 101002,
+    "portrait": "assets/runners/101002.webp"
+  },
+  "Fantasy El Condor Pasa": {
+    "variant_id": 101402,
+    "portrait": "assets/runners/101402.webp"
+  },
+  "Halloween Agnes Digital": {
+    "variant_id": 101902,
+    "portrait": "assets/runners/101902.webp"
+  },
+  "Copano Rickey": {
+    "variant_id": 109801,
+    "portrait": "assets/runners/109801.webp"
+  },
   "Ballroom Seiun Sky": {
     "variant_id": 102002,
     "portrait": "assets/runners/102002.webp"
