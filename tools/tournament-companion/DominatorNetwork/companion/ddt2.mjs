@@ -67,15 +67,14 @@ function participantId(match,slot,index){
 }
 export function importDDT2(state,source){
  validateSource(source);
- requireThat(state.tournament.id==='ddt2'||hasOnlyInboxData(state),'This desk contains another tournament. Preserve it before connecting DDT2.');
+ requireThat(state.tournament.id==='ddt2'||hasOnlyInboxData(state),'This desk contains another tournament. Back it up and switch to DDT2 to load this bracket.');
  const t=source.tournament,old=state.tournament.players,players=[];
  if(state.matches.length)for(const team of state.tournament.teams||[])requireThat(t.teams.some(t=>t.id===team.id&&t.name.toLowerCase()===team.name.toLowerCase()),'A team identity changed on DDT2. Review the existing series before replacing the roster.');
  for(const team of t.teams)for(const member of team.members){
   const sourceKey=team.id+':'+member.display_name.toLowerCase();const prior=old.find(p=>p.sourceKey===sourceKey);
-  players.push({...prior,id:prior?.id||'ddt2-'+digest(sourceKey).slice(0,20),sourceKey,name:member.display_name,gameName:prior?.gameName||'',team:team.name,teamId:team.id});
+  players.push({...prior,retired:false,id:prior?.id||'ddt2-'+digest(sourceKey).slice(0,20),sourceKey,name:member.display_name,gameName:prior?.gameName||'',team:team.name,teamId:team.id});
  }
- const inUse=new Set(state.matches.flatMap(m=>m.playerIds));
- for(const prior of old)if(!players.some(p=>p.id===prior.id)&&inUse.has(prior.id))players.push({...prior,retired:true});
+ const rosterUpdates=[], historicalMatches=[];
  state.tournament={...state.tournament,id:'ddt2',name:'DDT2 · Dominator Draft Tournament',teams:t.teams.map(team=>({id:team.id,name:team.name,representativeCard:(source.teamArtwork??seed.teamArtwork)[team.id]?.card||null})),players,rules:{points:[4,2,1],tiebreak:'shared',aggregation:'sum',unlistedPlaces:0},seriesFormat:{standardRaces:6,maxRaces:7,target:25,entries:10,playersPerTeam:5}};
  state.github={...destination};state.corrections||=[];state.manualHeats||=[];
  const generated=source.index.matches||[];const imported=[];const deferred=[];
@@ -84,13 +83,36 @@ export function importDDT2(state,source){
   const teamIds=raw.sources.map((slot,i)=>participantId(published,slot,i)).filter(Boolean);
   if(teamIds.length!==2||new Set(teamIds).size!==2||!teamIds.every(id=>t.teams.some(t=>t.id===id))){deferred.push(raw.id);continue;}
   const found=state.matches.find(m=>m.siteMatchId===raw.id);
-  if(found){requireThat(JSON.stringify(found.teamIds)===JSON.stringify(teamIds),`Published participants changed for ${found.name}. Review that series before syncing.`);continue;}
+  const playerIds=players.filter(p=>teamIds.includes(p.teamId)).map(p=>p.id);
+  requireThat(playerIds.length===10,'Each matchup needs ten registered players.');
+  if(found){requireThat(JSON.stringify(found.teamIds)===JSON.stringify(teamIds),`Published participants changed for ${found.name}. Review that series before syncing.`);
+   const removed=found.playerIds.filter(id=>!playerIds.includes(id));
+   if(removed.length || playerIds.length!==found.playerIds.length){
+    const heats=new Set(found.heats.map(h=>h.id));
+    const races=state.races.filter(r=>heats.has(r.heatId));
+    const scored=races.some(r=>r.approval)||state.manualHeats.some(r=>r.matchId===found.id&&['pending','approved'].includes(r.status))||state.corrections.some(r=>r.matchId===found.id&&['pending','approved'].includes(r.status));
+    if(scored){historicalMatches.push(found.name);continue;}
+    const added=players.filter(p=>playerIds.includes(p.id)&&!found.playerIds.includes(p.id));
+    rosterUpdates.push({match:found.name,added:added.map(p=>p.name),removed:old.filter(p=>removed.includes(p.id)).map(p=>p.name)});
+    found.playerIds=playerIds;
+    for(const pid of removed){
+     delete found.lineup?.[pid];
+     for(const h of found.heats)delete h.lineup?.[pid];
+    }
+    if(found.disqualifiedPlayerIds)found.disqualifiedPlayerIds=found.disqualifiedPlayerIds.filter(id=>playerIds.includes(id));
+    for(const r of races)if(r.status==='pending')for(const [gate,id] of Object.entries(r.mapping||{}))if(removed.includes(id))delete r.mapping[gate];
+   }
+   continue;
+  }
   const matchId='ddt2-'+raw.id;requireThat(/^[\w-]{1,80}$/.test(matchId),'Published match ID is invalid.');
   const round=t.rounds.find(r=>r.id===raw.round);
-  const match={id:matchId,siteMatchId:raw.id,siteRoundId:raw.round,name:teamIds.map(id=>t.teams.find(t=>t.id===id).name).join(' vs '),round:round?.name||raw.round,stage:bracketStages[raw.round],teamIds,playerIds:players.filter(p=>teamIds.includes(p.teamId)&&!p.retired).map(p=>p.id),expected:{},heats:Array.from({length:7},(_,i)=>({id:matchId+'-race-'+(i+1),number:i+1,tiebreaker:i===6,expected:{}}))};
+  const match={id:matchId,siteMatchId:raw.id,siteRoundId:raw.round,name:teamIds.map(id=>t.teams.find(t=>t.id===id).name).join(' vs '),round:round?.name||raw.round,stage:bracketStages[raw.round],teamIds,playerIds,expected:{},heats:Array.from({length:7},(_,i)=>({id:matchId+'-race-'+(i+1),number:i+1,tiebreaker:i===6,expected:{}}))};
   requireThat(match.playerIds.length===10,'A published match does not have ten registered players.');state.matches.push(match);imported.push(match.id);
  }
  requireThat(imported.length || state.matches.some(m=>m.siteMatchId),'The bracket has no confirmed matchups to load.');
+ const activeCount=players.length;
+ const inUse=new Set(state.matches.flatMap(m=>m.playerIds));
+ for(const prior of old)if(inUse.has(prior.id)&&!players.some(p=>p.id===prior.id))players.push({...prior,retired:true});
  state.site={repository:'Flyingsparks1130/ddt2',commit:source.commit,syncedAt:new Date().toISOString(),bracket:bracketPreview(source),pendingMatchIds:deferred,bracketPublished:!!t.published};
- return {readyMatches:state.matches.filter(m=>m.siteMatchId).length,teams:t.teams.length,players:players.length,addedMatches:imported.length,deferredMatches:deferred.length};
+ return {readyMatches:state.matches.filter(m=>m.siteMatchId).length,teams:t.teams.length,players:activeCount,rosterUpdates,historicalMatches,addedMatches:imported.length,deferredMatches:deferred.length};
 }

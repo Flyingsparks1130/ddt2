@@ -7,7 +7,19 @@ const notice=(message,error=false)=>{$('notice').hidden=false;$('notice').textCo
 const time=iso=>new Date(iso).toLocaleString();
 async function api(route,body){const options=body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Dominator-Ops':'1'},body:JSON.stringify({revision:state?.revision,...body})};const res=await fetch('/api/ops/'+route,{...options,cache:'no-store'});const data=await res.json();if(!res.ok)throw Error(data.error||'Operation failed');return data;}
 async function action(fn){if(busy)return;busy=true;try{await fn();await refresh();}catch(e){notice(e.message,true);await refresh();}finally{busy=false;}}
-function heatOptions(select,current){select.replaceChildren(node('option','Select a heat'));select.firstChild.value='';for(const match of state.matches)for(const heat of match.heats){const option=node('option',`${match.name} · ${match.stage||match.round} · ${heat.tiebreaker?'Tiebreaker':'Race '+heat.number}`);option.value=heat.id;select.append(option);}select.value=current||'';}
+function tagHeats(matchId,heatId){
+ const select=$('assign-heat'),match=state.matches.find(m=>m.id===matchId);
+ select.replaceChildren(new Option('Choose a race',''));
+ for(const heat of match?.heats||[])select.add(new Option(heat.tiebreaker?'Tiebreaker':'Race '+heat.number,heat.id));
+ select.value=heatId||'';select.disabled=!match||reviewData.race.status!=='pending';
+}
+function tagOptions(race){
+ const select=$('tag-match'),match=findHeat(race.heatId)?.match;
+ select.replaceChildren(new Option('No matchup selected',''));
+ for(const m of state.matches)select.add(new Option(m.name,m.id));
+ select.value=match?.id||'';select.disabled=race.status!=='pending';
+ tagHeats(select.value,race.heatId);
+}
 function findHeat(heatId){for(const match of state.matches){const heat=match.heats.find(h=>h.id===heatId);if(heat)return {match,heat};}return null;}
 function matchOptions(){
  const select=$('match-select'),old=select.value,active=findHeat(state.activeHeatId);
@@ -21,7 +33,7 @@ $('reset-match').addEventListener('click',()=>{
  if(!match)return;
  const revision=state.revision;
  if(!confirm('Reset '+match.name+' to 0–0 and clear its race results and winner? The teams, tracks and lineups stay in place.'))return;
- action(async()=>{await api('reset-match',{matchId:match.id,confirm:true,revision});$('heat-select').value=match.heats[0]?.id||'';notice('Match reset to 0–0.');});
+ action(async()=>{await api('reset-match',{matchId:match.id,confirm:true,revision});$('heat-select').value=match.heats[0]?.id||'';notice('Match reset to 0–0. Open its saved files in Race inbox to tag them again.');});
 });
 function updateHeats(){const old=$('heat-select').value;const match=state.matches.find(m=>m.id===$('match-select').value);$('heat-select').replaceChildren();for(const h of match?.heats||[]){const approved=state.races.some(r=>r.heatId===h.id&&r.status==='approved')||(state.manualHeats||[]).some(r=>r.heatId===h.id&&r.status==='approved');const o=node('option',`${h.number===7?'Tiebreaker':'Race '+h.number}${approved?' · Approved':''}`);o.value=h.id;$('heat-select').append(o);}if(match?.heats.some(h=>h.id===old))$('heat-select').value=old;else if(match?.heats.some(h=>h.id===state.activeHeatId))$('heat-select').value=state.activeHeatId;$('select-heat').disabled=!match;$('reset-match').disabled=!state.canResetMatch||!match||match.heats.some(h=>h.id===state.armedHeatId);syncDeskSelection();}
 function syncDeskSelection(){
@@ -49,12 +61,19 @@ function render(){if(!state)return;const active=findHeat(state.activeHeatId),app
  if(state.revision===lastRenderedRevision)return;lastRenderedRevision=state.revision;setup();matchOptions();
  const selectedPlayers=[...$('match-players').selectedOptions].map(o=>o.value);$('match-players').replaceChildren();for(const p of state.tournament.players){const o=node('option',p.name+(p.team?' · '+p.team:''));o.value=p.id;o.selected=selectedPlayers.includes(p.id);$('match-players').append(o);}
  $('inbox').replaceChildren();if(!state.races.length)$('inbox').textContent='No races imported yet.';
- for(const race of [...state.races].reverse()){const button=node('button',null,'inbox-row'+(selectedRace===race.id?' selected':''));button.dataset.raceId=race.id;const labels=node('span');labels.append(node('strong',race.filename));const heat=findHeat(race.heatId);labels.append(node('small',`${race.count} runners · ${heat?heat.match.name+' / Heat '+heat.heat.number:'Unassigned'} · ${time(race.importedAt)}`));button.append(labels,node('span',race.status,'badge'));button.addEventListener('click',()=>action(()=>openReview(race.id)));$('inbox').append(button);}
+ for(const race of [...state.races].reverse()){const button=node('button',null,'inbox-row'+(selectedRace===race.id?' selected':''));button.dataset.raceId=race.id;const labels=node('span');labels.append(node('strong',race.filename));const heat=findHeat(race.heatId);labels.append(node('small',`${race.count} runners · ${heat?heat.match.name+' / Heat '+heat.heat.number:'Needs a race tag'} · ${time(race.importedAt)}`));button.append(labels,node('span',race.status,'badge'));button.addEventListener('click',()=>action(()=>openReview(race.id)));$('inbox').append(button);}
  standings('player-standings',state.standings.players);standings('team-standings',state.standings.teams);
  $('audit').replaceChildren();for(const event of state.audit){const el=node('div',null,'audit-item');el.append(node('strong',event.action.replaceAll('.',' / ')),node('small',time(event.at)));if(event.detail?.operator||event.detail?.reason)el.append(node('p',event.detail.operator||event.detail.reason));$('audit').append(el);}if(!state.audit.length)$('audit').textContent='No activity yet.';
  $('publications').replaceChildren();for(const entry of state.publications){const el=node('div',null,'audit-item');el.append(node('strong',`${entry.target.owner}/${entry.target.repo}`),node('small',time(entry.at)),node('p',entry.commit?`Commit ${entry.commit.slice(0,12)}`:'Existing matching publication confirmed'));$('publications').append(el);}if(!state.publications.length)$('publications').textContent='Nothing has been sent to GitHub.';
 }
-async function refresh(){try{state=await api('state');render();}catch(e){notice('Companion connection unavailable: '+e.message,true);}}
+async function refresh(){try{
+ const reviewing=selectedRace,tag=$('tag-match').value;
+ const previous=state?.matches.find(m=>m.id===tag)?.playerIds;
+ state=await api('state');render();
+ if(reviewing&&reviewing===selectedRace&&tag&&JSON.stringify(previous)!==JSON.stringify(state.matches.find(m=>m.id===tag)?.playerIds)){
+  await openReview(reviewing,false);notice('The team roster changed. Check the players for this file.');
+ }
+}catch(e){notice('Companion connection unavailable: '+e.message,true);}}
 let reviewRevision=0,outfits=new Map();
 function reviewRoster(){
  const heatId=$('assign-heat').value;
@@ -116,7 +135,12 @@ function reviewStatus(){
  $('roster-status').textContent=status;
  $('save-mapping').hidden=!pending||race.status==='approved';$('save-mapping').disabled=!match||(ddt&&!complete)||saved;
  $('save-mapping').textContent=ddt?'Confirm players':'Save participant assignments';
- $('assign').hidden=ddt||!pending;$('assign').disabled=!match||heatId===race.heatId;
+ $('assign').hidden=race.status!=='pending';
+ $('assign').disabled=(heatId||null)===(race.heatId||null)||!!($('tag-match').value&&!heatId);
+ $('assign').textContent=!$('tag-match').value&&race.heatId?'Remove race tag':'Save race tag';
+ const tag=findHeat(race.heatId);
+ $('tag-status').textContent=tag?'Tagged to '+tag.match.name+' · Race '+tag.heat.number+'.':'File saved in the inbox. Choose its matchup and race whenever you are ready.';
+ if(race.status==='pending'&&!$('assign').disabled)$('tag-status').textContent+=' Click '+$('assign').textContent+' to apply your choice.';
  const problems=review.problems.filter(p=>!pending||(!p.startsWith('Assign gate ')&&!p.startsWith('Missing participant:')&&p!=='Assign this race to a match and heat.'&&p!=='DDT2 needs ten runners, one per registered player.'&&p!=='Assign each of the ten runners to a different registered player.'));
  $('review-problems').replaceChildren(...(heatId===race.heatId?problems:[]).map(p=>node('li',p)));
  if(race.voidReason)$('review-problems').append(node('li','Voided: '+race.voidReason));
@@ -127,7 +151,7 @@ function reviewStatus(){
  }
  return pending&&(ddt?saved:heatId===race.heatId&&reviewedMapping)&&review.canApprove;
 }
-async function openReview(raceId){
+async function openReview(raceId,scroll=true){
  reviewRevision=state.revision;
  const [detail,courses,catalog]=await Promise.all([api('race/'+raceId),courseCatalogReady,outfitCatalog]);
  outfits=new Map(catalog.map(uma=>[uma.card,uma]));
@@ -140,25 +164,45 @@ async function openReview(raceId){
  $('review-track').textContent=[labels.track,labels.distance,labels.surface,track.going&&labels.going,track.weather&&labels.weather,track.season&&labels.season].filter(Boolean).join(' · ');
  $('review-empty').hidden=true;$('review-content').hidden=false;
  const pending=race.status!=='void';
- heatOptions($('assign-heat'),race.heatId||(pending&&($('heat-select').value||state.activeHeatId)));
- $('assign-heat').disabled=!pending;$('approval-form').hidden=!pending;
+ tagOptions(race);
+ $('approval-form').hidden=!pending;
  $('void').disabled=race.status==='void';$('void-reason').value='';$('broadcast-finished').checked=false;$('approve').disabled=true;
- renderReviewRows();$('review-card').scrollIntoView({behavior:'smooth',block:'start'});
+ renderReviewRows();if(scroll)$('review-card').scrollIntoView({behavior:'smooth',block:'start'});
 }
+$('tag-match').onchange=()=>{tagHeats($('tag-match').value,null);$('assign-heat').onchange();};
 $('assign-heat').onchange=()=>{renderReviewRows();$('broadcast-finished').checked=false;$('approve').disabled=true;};
 for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==button.dataset.tab;for(const tab of document.querySelectorAll('.tab'))tab.classList.toggle('active',tab===button);});
 $('match-select').addEventListener('change',updateHeats);
 $('select-heat').addEventListener('click',()=>action(async()=>{await api('select',{heatId:$('heat-select').value});notice('Heat selected. The broadcast header is synchronized.');}));
 $('arm').addEventListener('click',()=>action(async()=>{await api('arm',{});notice('Armed. The next new valid race file will be staged for this heat.');}));
 $('disarm').addEventListener('click',()=>action(()=>api('disarm',{})));
-$('race-file').addEventListener('change',()=>action(async()=>{const file=$('race-file').files[0];if(!file)return;try{if(file.size>16*1024*1024)throw Error('File exceeds the 16 MB limit.');const query=new URLSearchParams({filename:file.name,heat:state.activeHeatId||''});
- const res=await fetch('/api/ops/import-file?'+query,{method:'POST',headers:{'Content-Type':'application/json','X-Dominator-Ops':'1'},body:file});
- const result=await res.json();if(!res.ok)throw Error(result.error||'Race import failed.');await refresh();await openReview(result.id);notice(result.duplicate?'This replay is already in the inbox; no duplicate was created.':'Race imported for review. Nothing has been published.');}finally{$('race-file').value='';}}));
+$('race-file').addEventListener('change',()=>action(async()=>{
+ const files=Array.from($('race-file').files);
+ if(!files.length)return;
+ const imported=[],errors=[];
+ const heat=files.length===1?state.activeHeatId||'':'';
+ for(const file of files){
+  try{
+   if(file.size>16*1024*1024)throw Error('File exceeds the 16 MB limit.');
+   const query=new URLSearchParams({filename:file.name,heat});
+   const res=await fetch('/api/ops/import-file?'+query,{method:'POST',headers:{'Content-Type':'application/json','X-Dominator-Ops':'1'},body:file});
+   const result=await res.json();if(!res.ok)throw Error(result.error||'Race import failed.');
+   imported.push(result);
+  }catch(error){errors.push(file.name+' — '+error.message);}
+ }
+ $('race-file').value='';await refresh();
+ if(imported.length===1)await openReview(imported[0].id);
+ const saved=imported.filter(r=>!r.duplicate).length,existing=imported.length-saved;
+ const summary=[saved+' new '+(saved===1?'file':'files')+' saved.'];
+ if(existing)summary.push(existing+' already in the inbox.');
+ if(imported.length)summary.push('Open a file to check or change its race tag.');
+ notice([...summary,...errors].join(' '),errors.length>0);
+}));
 $('tournament-form').addEventListener('submit',event=>{event.preventDefault();action(async()=>{const points=$('points').value.trim();const players=$('participants').value.split('\n').filter(line=>line.trim()).map(line=>{const [name,gameName,team='']=line.split('|').map(v=>v.trim());if(!name||!gameName)throw Error('Use: Display name | In-game name | Team (optional).');const existing=state.tournament.players.find(p=>p.gameName===gameName.replace(/^@+/,''));return {id:existing?.id,name,gameName,team};});await api('setup',{name:$('tournament-name').value,players,rules:points?{points:points.split(',').map(v=>v.trim()?Number(v):NaN),tiebreak:$('tiebreak').value}:null});setupLoaded=false;notice('Tournament setup saved.');});});
 $('match-form').addEventListener('submit',event=>{event.preventDefault();action(async()=>{await api('match',{name:$('match-name').value,round:$('round-name').value,stage:$('stage-name').value,heats:Number($('heat-count').value),playerIds:[...$('match-players').selectedOptions].map(o=>o.value),expected:{distance:Number($('expected-distance').value),surface:Number($('expected-surface').value),trackId:Number($('expected-track').value)}});notice('Match created. Select its first heat on the Race desk.');});});
 $('watch-form').addEventListener('submit',event=>{event.preventDefault();action(async()=>{await api('watch',{folder:$('watch-folder').value,enabled:$('watch-enabled').checked});notice('Race folder saved. Existing files will not be imported automatically.');});});
 $('github-form').addEventListener('submit',event=>{event.preventDefault();action(async()=>{await api('github',Object.fromEntries(['owner','repo','branch','file'].map(key=>[key,$('github-'+key).value])));notice('GitHub destination saved. No files were published.');});});
-$('assign').addEventListener('click',()=>action(async()=>{await api('assign',{raceId:selectedRace,heatId:$('assign-heat').value});await refresh();await openReview(selectedRace);}));
+$('assign').addEventListener('click',()=>action(async()=>{await api('assign',{raceId:selectedRace,heatId:$('assign-heat').value||null,previousHeatId:reviewData.race.heatId||null,revision:reviewRevision});await refresh();await openReview(selectedRace);notice('Race tag saved.');}));
 $('save-mapping').addEventListener('click',()=>action(async()=>{
  const heatId=$('assign-heat').value,raceId=selectedRace;
  if(state.revision!==reviewRevision)throw Error('The desk has changed. Reopen this capture before confirming the players.');

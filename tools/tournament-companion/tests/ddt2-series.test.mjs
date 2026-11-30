@@ -15,6 +15,31 @@ test('live preview reads one public Pages snapshot and reports a refused live re
  assert.equal(preview.teamCount,12);
  await assert.rejects(sourcePreview(false,async()=>new Response(null,{status:403})),/DDT2 website returned HTTP 403/);
 });
+test('refresh replaces a departed player in existing matchups and keeps recorded lineups',()=>{
+ const desk=initialState(),oldDraw=structuredClone(source);
+ const team=oldDraw.tournament.teams.find(t=>t.id==='domimoon');
+ team.members.find(p=>p.display_name==='Reynauld').display_name='Moon';
+ importDDT2(desk,oldDraw);
+ const match=desk.matches.find(m=>m.teamIds.includes('domimoon'));
+ const moon=desk.tournament.players.find(p=>p.name==='Moon');
+ const teammate=desk.tournament.players.find(p=>p.teamId==='domimoon'&&p.id!==moon.id);
+ match.lineup={[moon.id]:1,[teammate.id]:2};
+ match.disqualifiedPlayerIds=[moon.id];
+ desk.races.push({status:'pending',heatId:match.heats[0].id,mapping:{1:moon.id,2:teammate.id}});
+ const played=structuredClone(desk);played.races[0].approval={};
+ const change=importDDT2(desk,source);
+ assert.deepEqual(change.rosterUpdates,[{match:match.name,added:['Reynauld'],removed:['Moon']}]);
+ assert.equal(match.playerIds.length,10);
+ assert.ok(match.playerIds.includes(desk.tournament.players.find(p=>p.name==='Reynauld').id));
+ assert.deepEqual(match.lineup,{[teammate.id]:2});assert.deepEqual(match.disqualifiedPlayerIds,[]);
+ assert.deepEqual(desk.races[0].mapping,{2:teammate.id});
+ assert.deepEqual(importDDT2(desk,source).rosterUpdates,[]);
+ assert.deepEqual(importDDT2(played,source).historicalMatches,[match.name]);
+ assert.ok(played.tournament.players.find(p=>p.id===moon.id).retired);
+ assert.ok(played.matches.find(m=>m.id===match.id).playerIds.includes(moon.id));
+ importDDT2(played,oldDraw);
+ assert.equal(played.tournament.players.find(p=>p.id===moon.id).retired,false);
+});
 test('fixed bracket slots resolve identically in the preview and on Race Desk',()=>{
  const draw=structuredClone(source);
  draw.index.matches.forEach(match=>{match.participants=[null,null];});
@@ -138,9 +163,16 @@ assert.equal(s.tournament.players.length,60);assert.equal(s.github.repo,'ddt2');
   const order=[...podium,...m.playerIds.filter(id=>!podium.includes(id))];
   const capture={...raw,randomSeed:n+100};
   const bytes='\uFEFF'+JSON.stringify(capture,null,2)+'\n';
-  const uploaded=await fetch(base+'/api/ops/import-file?filename=round.json&heat='+m.heats[n-1].id,{method:'POST',headers:{Origin:base,'Content-Type':'application/json','X-Dominator-Ops':'1'},body:bytes});
+  const tagAtImport=n===1?'':m.heats[n-1].id;
+  const uploaded=await fetch(base+'/api/ops/import-file?filename=round.json&heat='+tagAtImport,{method:'POST',headers:{Origin:base,'Content-Type':'application/json','X-Dominator-Ops':'1'},body:bytes});
   assert.equal(uploaded.status,200);
   const {id}=await uploaded.json();
+  if(n===1){
+   await post('assign',{raceId:id,previousHeatId:null,heatId:other.heats[0].id});
+   await post('assign',{raceId:id,previousHeatId:null,heatId:m.heats[0].id},409);
+   await post('assign',{raceId:id,previousHeatId:other.heats[0].id,heatId:null});
+   await post('assign',{raceId:id,previousHeatId:null,heatId:m.heats[0].id});
+  }
   originals.push(Buffer.from(bytes));
   await post('map',{raceId:id,mapping:Object.fromEntries(order.map((id,i)=>[i,id]))});
   const detail=await get('race/'+id);

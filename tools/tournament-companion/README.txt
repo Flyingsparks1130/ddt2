@@ -1,11 +1,11 @@
-DOMINATOR TOURNAMENT COMPANION 0.6.13 — WINDOWS x64
+DOMINATOR TOURNAMENT COMPANION 0.6.14 — WINDOWS x64
 
 For Steam Umamusume with a Hachimi build supporting plugin API v3 and
 hachimi_register_present_callback. horseACT remains a separate prerequisite
 for automatic race JSON capture. Neither dependency is bundled or modified.
 
 INSTALL / UPDATE
-1. Obtain Dominator-Tournament-0.6.13-win64.zip privately from the organizer.
+1. Obtain Dominator-Tournament-0.6.14-win64.zip privately from the organizer.
    Extract it outside your game folder. Public installer downloads are withdrawn.
 2. Save your Race Desk edits, finish any race or cancel capture, and close Umamusume.
 3. Run Install.cmd. Paste Steam > Umamusume > Manage > Browse local files.
@@ -51,9 +51,8 @@ Each PC has its own store at %LOCALAPPDATA%/DominatorTournament. Choose one
 authoritative results operator; multiple PCs do not share live state. Other
 operators can install this package for local testing or broadcast use.
 Viewing the published roster and running local scoring need no GitHub token.
-Publishing results requires repository Contents write permission, a token in
-DOMINATOR_GITHUB_TOKEN before launch, and explicit approval in the desk.
-No token or personal state is included. See the guide for the full workflow.
+After confirming the matchup winner, give the match ZIP to the organizer.
+The organizer imports the ZIP on GitHub. See TOURNAMENT-GUIDE.txt.
 
 TROUBLESHOOTING
 Desk unavailable: run the launcher. Live feed offline: confirm compatible

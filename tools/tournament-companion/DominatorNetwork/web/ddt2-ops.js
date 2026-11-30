@@ -7,9 +7,9 @@ export const outfitCatalog=fetch('/api/ops/uma-catalog').then(r=>{
 const tab=(id,label)=>`<button class="tab" data-tab="${id}">${label}</button>`;
 document.querySelector('nav[aria-label="Workspace"]').insertAdjacentHTML('beforeend',tab('roster','Teams & bracket')+tab('corrections','Finalize')+tab('previews','OBS & in-game preview'));
 document.querySelector('footer').textContent='DDT2 tournament companion · Approve locally, then publish separately.';
-document.querySelector('.eyebrow').textContent='DDT2 / TOURNAMENT OPERATIONS';$('version').textContent='COMPANION 0.6.13';
+document.querySelector('.eyebrow').textContent='DDT2 / TOURNAMENT OPERATIONS';$('version').textContent='COMPANION 0.6.14';
 document.querySelector('.shell').insertAdjacentHTML('beforeend',`
-<section class="view" id="roster" hidden><section class="card"><div class="card-heading"><div><p class="eyebrow">DDT2 CONNECTION</p><h2>Teams, players & published bracket</h2></div><span class="badge" id="site-status">Not connected</span></div><p id="site-summary" class="help"></p><div class="actions"><button id="site-preview">Check DDT2 for updates</button><button class="quiet" id="site-offline">Use offline bracket</button><button id="site-import" class="secondary" disabled>Import reviewed update</button></div><p class="help" role="status" id="site-preview-text">Check the draw before importing matchups.</p></section><section class="card" id="site-bracket" aria-label="Tournament bracket" hidden></section><section class="card"><h2>Team Roster</h2><div class="fields two"><label>Search teams or players<input type="search" id="roster-search" placeholder="Team or player name"></label><label>Team<select id="roster-team"></select></label></div><div id="team-roster"></div></section></section>
+<section class="view" id="roster" hidden><section class="card"><div class="card-heading"><div><p class="eyebrow">DDT2 CONNECTION</p><h2>Teams, players & published bracket</h2></div><span class="badge" id="site-status">Not connected</span></div><p id="site-summary" class="help"></p><div class="actions"><button id="site-preview">Check DDT2 for updates</button><button class="quiet" id="site-offline">Use offline bracket</button><button id="site-import" class="secondary" disabled>Import reviewed update</button><button id="switch-ddt2" class="secondary" hidden>Back up and switch to DDT2</button><button id="open-race-desk" class="quiet" hidden>Open Race Desk</button></div><p class="help" role="status" id="site-preview-text">Click Check DDT2 for updates to load teams and matchups.</p></section><section class="card" id="site-bracket" aria-label="Tournament bracket" hidden></section><section class="card"><h2>Team Roster</h2><div class="fields two"><label>Search teams or players<input type="search" id="roster-search" placeholder="Team or player name"></label><label>Team<select id="roster-team"></select></label></div><div id="team-roster"></div></section></section>
 <section class="view" id="corrections" hidden><div class="correction-banner"><b>Finalize matchup</b><p>Check both team totals and confirm the winner to unlock the match ZIP.</p></div><div class="setup-grid"><form id="correction-form" class="card"><h2>Series scores & outcome</h2><label>Series<select id="correction-match"></select></label><label>Change<select id="correction-kind"><option value="outcome">Finalize matchup winner</option><option value="score">Set static team scores</option><option value="automatic">Return to calculated scores</option><option value="reopen">Reopen series / clear outcome</option></select></label><div class="fields two" id="score-inputs"><label><span id="score-label-a">Team A</span><input id="manual-score-a" type="number" min="0" max="10000" value="0"></label><label><span id="score-label-b">Team B</span><input id="manual-score-b" type="number" min="0" max="10000" value="0"></label></div><label id="winner-input" hidden>Winner<select id="manual-winner"></select></label><label>Reason<input id="correction-reason" maxlength="500" required placeholder="Why this correction or outcome is correct"></label><p class="help">Static scores stay fixed until you approve “Return to calculated scores”. Confirming a winner is separate from approving an individual race.</p><button>Review change</button> <a id="final-match-zip" hidden download>Download match ZIP</a></form>
 <form id="manual-heat-form" class="card"><h2>Enter a missing race manually</h2><p class="help">Use the verified podium if capture failed. This is identified as a manual result; it does not invent a horseACT file, race time or telemetry.</p><label>Race slot<select id="manual-heat"></select></label><label>1st place · 4 points<select id="manual-first" required></select></label><label>2nd place · 2 points<select id="manual-second" required></select></label><label>3rd place · 1 point<select id="manual-third" required></select></label><label>Track label<input id="manual-track" maxlength="120" placeholder="Optional track label"></label><label>Reason<input id="manual-reason" maxlength="500" required placeholder="Capture failed; podium checked on results screen"></label><button>Stage manual podium</button></form>
 <section class="card"><h2>Corrections awaiting review</h2><div id="correction-queue"></div></section><section class="card"><h2>Manual race results</h2><div id="manual-queue"></div></section></div></section>
@@ -84,7 +84,7 @@ function showBracket(rounds) {
 const statusNames={'not-started':'Ready · 4 / 2 / 1 points per race. First to 25.','in-progress':'Series in progress. One race does not decide the series.','awaiting-confirmation':'25 reached. Review and confirm the series winner.','tiebreaker-required':'Six races complete. Run the reserved tiebreaker track.','manual-score':'Static manual scores are active. Return to calculated scores when resolved.','confirmed':'Series winner confirmed. No automatic bracket advancement.','outcome-needs-review':'Scores changed after confirmation. The old outcome is withheld until reviewed.'};
 function render(next){state=next;$('preview-bridge').textContent=state.bridge.connected?`Game bridge ${state.bridge.version} connected.`:'Start Umamusume to see the in-game preview. The saved toggle applies when the updated plugin loads.';$('version').textContent='COMPANION '+state.version;if(lastRevision===state.revision)return;lastRevision=state.revision;
  showBracket(source?.bracket || state.site?.bracket);
- const connected=state.tournament.id==='ddt2',teams=state.tournament.teams||[];$('site-status').textContent=connected?(state.site?.offline?'Offline bracket loaded':'DDT2 connected'):'Not connected';$('site-summary').textContent=connected?`${teams.length} teams · ${state.tournament.players.length} players · ${state.matches.length} local series. Source ${state.site?.commit?.slice(0,8)||'—'}. ${state.site?.pendingMatchIds?.length||0} matchups awaiting confirmed participants.`:'Connect the published DDT2 roster to this desk.';
+ const connected=state.tournament.id==='ddt2',teams=state.tournament.teams||[];$('site-status').textContent=connected?(state.site?.offline?'Offline bracket loaded':'DDT2 connected'):'Not connected';$('site-summary').textContent=connected?`${teams.length} teams · ${state.tournament.players.filter(p=>!p.retired).length} players · ${state.matches.length} local series. Source ${state.site?.commit?.slice(0,8)||'—'}. ${state.site?.pendingMatchIds?.length||0} matchups awaiting confirmed participants.`:'Connect the published DDT2 roster to this desk.';
  showRoster();
  $('match-form').hidden=connected;$('tournament-form').hidden=connected;
  options($('correction-match'),state.series,current()?.id);correctionFields();const heats=state.matches.flatMap(m=>m.heats.map(h=>({id:h.id,name:`${m.name} · Race ${h.number}${h.tiebreaker?' · Tiebreaker':''}`})));options($('manual-heat'),heats,state.activeHeatId);heatPlayers();
@@ -93,27 +93,40 @@ function render(next){state=next;$('preview-bridge').textContent=state.bridge.co
  $('manual-queue').replaceChildren();for(const m of [...state.manualHeats].reverse()){const row=make('div',null,'queue-item');row.append(make('strong',`${state.matches.find(x=>x.id===m.matchId)?.name} · ${m.status}`),make('p',m.rows.map(r=>`${r.rank}. ${r.playerName} (${r.points})`).join(' · ')),make('small',m.reason));if(m.status==='pending'){const b=make('button','Review','secondary');b.onclick=()=>act(()=>openReview('manual',m.id));row.append(b);}if(m.status!=='void'){const reason=make('input'),b=make('button','Void manual result','quiet');reason.placeholder='Reason for voiding';reason.setAttribute('aria-label','Reason for voiding manual result');b.onclick=()=>act(()=>api('manual-void',{manualId:m.id,reason:reason.value}));row.append(reason,b);}$('manual-queue').append(row);}if(!$('manual-queue').children.length)$('manual-queue').textContent='No manual race results.';
 }
 document.addEventListener('opsstate',e=>render(e.detail));
-async function applyBracket(){
- const result=await api('ddt2-sync',{sourceHash:source.hash,offline:source.offline});
+$('open-race-desk').onclick=()=>{chooseTab('show');$('match-select').focus();};
+$('switch-ddt2').onclick=()=>act(async()=>{
+ if(!confirm('Save a backup of the current tournament and open DDT2? Your race files stay on this PC.'))return;
+ await applyBracket('switch-to-ddt2');
+});
+async function applyBracket(route='ddt2-sync'){
+ let result;
+ try{result=await api(route,{sourceHash:source.hash,offline:source.offline,confirm:route==='switch-to-ddt2'});}
+ catch(error){$('switch-ddt2').hidden=!error.message.includes('another tournament');throw error;}
+ $('switch-ddt2').hidden=true;
+ $('open-race-desk').hidden=false;
  $('site-import').disabled=true;
- $('site-preview-text').textContent=result.readyMatches+' matchups ready in Race Desk.';
+ const notes=[result.readyMatches+' matchups ready in Race Desk.'];
+ if(result.backup)notes.push('Previous tournament saved to '+result.backup+'.');
+ for(const change of result.rosterUpdates||[])notes.push(change.match+' — added '+change.added.join(', ')+', removed '+change.removed.join(', ')+'.');
+ for(const name of result.historicalMatches||[])notes.push(name+' keeps its recorded lineup because it has a score or a result under review.');
+ $('site-preview-text').textContent=notes.join(' ');
 }
 for(const [button,offline] of [['site-preview',false],['site-offline',true]]){
  $(button).onclick=()=>act(async()=>{
-  source=null;
+  source=null;$('switch-ddt2').hidden=true;
   $('site-import').disabled=true;
   const status=$('site-preview-text');
   status.textContent=offline?'Loading offline bracket...':'Checking DDT2...';
   try{
    if(offline && state?.site?.offline===false){
-    showBracket(state.site.bracket);
+    showBracket(state.site.bracket);$('open-race-desk').hidden=false;
     status.textContent='Saved bracket · '+state.matches.filter(m=>m.siteMatchId).length+' matchups ready in Race Desk.';
     return;
    }
    source=await api('ddt2-preview'+(offline?'?offline=1':''));
    showBracket(source.bracket);
    if(offline){
-    status.textContent='Offline bracket · '+source.teamCount+' teams · '+source.matchCount+' matches';
+    status.textContent='Offline draw ready. Click Import reviewed update to load it.';
     $('site-import').disabled=false;
    }else await applyBracket();
   }catch(error){
