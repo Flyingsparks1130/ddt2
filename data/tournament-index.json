@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T23:55:16Z",
+  "generated_at": "2026-11-30T00:05:52Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -587,29 +587,41 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Valentine Mihono Bourbon"
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
           },
           {
             "team_id": "dominate",
-            "uma": "Christmas Oguri Cap"
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
           }
         ],
         "uma_picks": [
           {
             "team_id": "dominate",
-            "uma": "Valentine Ines Fujin"
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
           },
           {
             "team_id": "dominare",
-            "uma": "Summer Maruzensky"
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
           },
           {
             "team_id": "dominare",
-            "uma": "New Year Kitasan Black"
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
           },
           {
             "team_id": "dominate",
-            "uma": "Daitaku Helios"
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
           },
           {
             "team_id": "dominate",
@@ -619,11 +631,15 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Wedding Mayano Top Gun"
+            "uma": "Wedding Mayano Top Gun",
+            "variant_id": 102402,
+            "portrait": "assets/runners/102402.webp"
           },
           {
             "team_id": "dominare",
-            "uma": "Blaze Narita Brian"
+            "uma": "Blaze Narita Brian",
+            "variant_id": 101602,
+            "portrait": "assets/runners/101602.webp"
           },
           {
             "team_id": "dominate",
@@ -647,17 +663,23 @@
         "uma_bans": [
           {
             "team_id": "dominare",
-            "uma": "Daitaku Helios"
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
           },
           {
             "team_id": "dominate",
-            "uma": "New Year Kitasan Black"
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
           }
         ],
         "uma_additions": [
           {
             "team_id": "dominare",
-            "uma": "Halloween Meisho Doto"
+            "uma": "Halloween Meisho Doto",
+            "variant_id": 105802,
+            "portrait": "assets/runners/105802.webp"
           },
           {
             "team_id": "dominate",
@@ -673,18 +695,24 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Haru Urara"
+            "uma": "Haru Urara",
+            "variant_id": 105201,
+            "portrait": "assets/runners/105201.webp"
           }
         ],
         "benched_umas": [],
         "uma_selections": [
           {
             "team_id": "dominate",
-            "uma": "Valentine Ines Fujin"
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
           },
           {
             "team_id": "dominare",
-            "uma": "Summer Maruzensky"
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
           },
           {
             "team_id": "dominate",
@@ -694,11 +722,15 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Wedding Mayano Top Gun"
+            "uma": "Wedding Mayano Top Gun",
+            "variant_id": 102402,
+            "portrait": "assets/runners/102402.webp"
           },
           {
             "team_id": "dominare",
-            "uma": "Blaze Narita Brian"
+            "uma": "Blaze Narita Brian",
+            "variant_id": 101602,
+            "portrait": "assets/runners/101602.webp"
           },
           {
             "team_id": "dominate",
@@ -720,7 +752,9 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Halloween Meisho Doto"
+            "uma": "Halloween Meisho Doto",
+            "variant_id": 105802,
+            "portrait": "assets/runners/105802.webp"
           },
           {
             "team_id": "dominate",
@@ -736,7 +770,9 @@
           },
           {
             "team_id": "dominare",
-            "uma": "Haru Urara"
+            "uma": "Haru Urara",
+            "variant_id": 105201,
+            "portrait": "assets/runners/105201.webp"
           }
         ]
       },

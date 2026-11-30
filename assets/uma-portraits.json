@@ -1,4 +1,44 @@
 {
+  "Christmas Oguri Cap": {
+    "variant_id": 100602,
+    "portrait": "assets/runners/100602.webp"
+  },
+  "Valentine Mihono Bourbon": {
+    "variant_id": 102602,
+    "portrait": "assets/runners/102602.webp"
+  },
+  "Valentine Ines Fujin": {
+    "variant_id": 103102,
+    "portrait": "assets/runners/103102.webp"
+  },
+  "Summer Maruzensky": {
+    "variant_id": 100402,
+    "portrait": "assets/runners/100402.webp"
+  },
+  "New Year Kitasan Black": {
+    "variant_id": 106802,
+    "portrait": "assets/runners/106802.webp"
+  },
+  "Daitaku Helios": {
+    "variant_id": 106501,
+    "portrait": "assets/runners/106501.webp"
+  },
+  "Wedding Mayano Top Gun": {
+    "variant_id": 102402,
+    "portrait": "assets/runners/102402.webp"
+  },
+  "Blaze Narita Brian": {
+    "variant_id": 101602,
+    "portrait": "assets/runners/101602.webp"
+  },
+  "Halloween Meisho Doto": {
+    "variant_id": 105802,
+    "portrait": "assets/runners/105802.webp"
+  },
+  "Haru Urara": {
+    "variant_id": 105201,
+    "portrait": "assets/runners/105201.webp"
+  },
   "Special Week": {
     "variant_id": 100101,
     "portrait": "assets/runners/100101.webp"

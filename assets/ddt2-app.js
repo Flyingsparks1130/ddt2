@@ -141,27 +141,41 @@
   const [name,...conditions]=track.split(' · ');
   return `<li><span class="course-race-label">${label}</span><strong>${esc(name)}</strong><div class="course-conditions">${conditions.map(conditionBadge).join('')}</div></li>`;
  }
- function draftBoard(m){
-  const draft=m.draft||{},tracks=draft.final_tracks||[];
-  const schedule=tracks.map((track,i)=>scheduleRow(track,'Race '+(i+1)));
+ function umaTile(entry, status=''){
+  const portrait=entry.portrait|| (Number.isInteger(entry.variant_id)?'assets/runners/'+entry.variant_id+'.webp':'');
+  const art=portrait?`<img src="${esc(portrait)}" alt="">`:'';
+  return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(entry.uma)}</span></li>`;
+ }
+ function draftBoard(m,teamArtwork){
+  const draft=m.draft||{},teams=(m.participants||[]).filter(Boolean);
+  const names=new Map(teams.map(t=>[t.id,t.name]));
+  const schedule=(draft.final_tracks||[]).map((track,i)=>scheduleRow(track,'Race '+(i+1)));
   if(draft.tiebreaker_track)schedule.push(scheduleRow(draft.tiebreaker_track,'Tiebreaker'));
-  const teams=(m.participants||[]).filter(Boolean);
-  const phases=[['Map picks','track_picks','track'],['Map vetoes','track_vetoes','track'],['Uma pre-bans','uma_pre_bans','uma'],['Phase 1 picks','uma_picks','uma'],['Uma vetoes','uma_bans','uma'],['Phase 2 picks','uma_additions','uma'],['Eligible Umas','uma_selections','uma']];
-  const rows=phases.filter(([,key])=>draft[key]?.length).map(([title,key,field])=>{
-   const cells=teams.map(team=>{
-    const entries=draft[key].flatMap((entry,i)=>entry.team_id===team.id?[`<li value="${i+1}">${esc(entry[field])}</li>`]:[]);
-    return `<td>${entries.length?`<ol class="${key==='uma_selections'?'eligible-umas':'draft-pick-order'}">${entries.join('')}</ol>`:'—'}</td>`;
-   });
-   return `<tr><th scope="row">${title}</th>${cells.join('')}</tr>`;
-  });
-  return `<section class="season-section"><h2>Race Schedule</h2>${schedule.length?`<ol class="draft-course-list">${schedule.join('')}</ol>`:'<p class="season-no-data">Draft tracks unavailable.</p>'}</section>${rows.length?`<section class="season-section"><h2>Draft Picks and Vetoes</h2><table class="draft-actions"><thead><tr><th scope="col">Phase</th>${teams.map(t=>`<th scope="col">${esc(t.name)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`:''}`;
+  const trackVetoes=(draft.track_vetoes||[]).map(v=>`<li><span aria-hidden="true">×</span><s>${esc(v.track)}</s><small>Vetoed by ${esc(names.get(v.team_id)||v.team_id)}</small></li>`);
+  const courses=`<section class="season-section draft-schedule"><h2>Race Schedule</h2>${schedule.length?`<ol class="draft-course-list">${schedule.join('')}</ol>`:'<p class="season-no-data">Draft tracks unavailable.</p>'}${trackVetoes.length?`<h3>Track vetoes</h3><ul class="draft-track-vetoes">${trackVetoes.join('')}</ul>`:''}</section>`;
+  const actions=key=>m.draft_uma_actions?.[key]||draft[key]||[];
+  const teamHeader=t=>`<h3>${Matchday.teamCrest(t.id,teamArtwork)}${esc(t.name)}</h3>`;
+  const bans=[],picks=[];
+  for(const team of teams){
+   const byTeam=rows=>rows.filter(r=>r.team_id===team.id);
+   const pre=byTeam(actions('uma_pre_bans'));
+   if(pre.length)bans.push(`<article class="draft-team">${teamHeader(team)}<ul class="draft-ban-grid">${pre.map(r=>umaTile(r,'Banned')).join('')}</ul></article>`);
+   const vetoes=actions('uma_bans').filter(r=>r.team_id!==team.id);
+   const removed=new Set(vetoes.map(r=>r.uma));
+   const selected=byTeam(actions('uma_selections'));
+   const eligible=selected.length?selected:[...byTeam(actions('uma_picks')).filter(r=>!removed.has(r.uma)),...byTeam(actions('uma_additions'))];
+   const out=vetoes.map(v=>`<div class="draft-removed"><ul>${umaTile(v,'Vetoed')}</ul><small>Vetoed by <strong>${esc(names.get(v.team_id)||v.team_id)}</strong></small></div>`).join('');
+   if(eligible.length||out)picks.push(`<article class="draft-team">${teamHeader(team)}<ul class="draft-pick-grid">${eligible.map(r=>umaTile(r)).join('')}</ul>${out}</article>`);
+  }
+  const section=(title,teams)=>teams.length?`<section class="season-section draft-uma-section"><h2>${title}</h2><div class="draft-team-grid">${teams.join('')}</div></section>`:'';
+  return `<div class="draft-board">${courses}${section('Uma Pre-Bans',bans)}${section('Uma Picks',picks)}</div>`;
  }
  function archive(d){
   const m=d.index.matches.find(m=>m.id===d.params.get('match'));
   if(!m)return bracket(d);
   const view=d.params.get('view')==='draft'?'draft':'results';
   return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
-   (view==='draft'?draftBoard(m):results(m))+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`;
+   (view==='draft'?draftBoard(m,d.event.team_artwork):results(m))+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`;
  }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
  global.DDT2Views={views,record,lineup,match,esc};
