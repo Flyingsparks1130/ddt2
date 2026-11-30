@@ -129,10 +129,20 @@ async function archive(p=new URLSearchParams(location.search)){
   if(!replay?.data_file)throw new Error('Replay unavailable for this matchup.');
   const data=await getJSON(pathUrl(replay.data_file));
   const back=pageUrl({round,match:mid,view:'results'});
+  const replays=Object.entries(m.helper_replays).sort((a,b)=>a[1].number-b[1].number);
+  const current=replays.findIndex(([key])=>key===p.get('replay'));
+  const adjacent=(entry,previous)=>{
+   if(!entry)return '';
+   const [key,item]=entry;
+   const href='race.html?'+new URLSearchParams({round,match:mid,replay:key});
+   return `<a href="${esc(href)}" rel="${previous?'prev':'next'}">${previous?'← ':''}Race ${esc(item.number)}${previous?'':' →'}</a>`;
+  };
   const title='Race '+replay.number;
   $('#dt-root').classList.add('rp-page');
   $('#dt-root').innerHTML=`${crumbs([{name:r.name,href:'bracket.html'},{name:data.match_name,href:back},{name:title}])}<div class="dt-head"><div><p class="dt-kicker">${esc(title)} · Race Replay</p><h1>${esc(data.track_name||title)}</h1><p class="dt-lead">${esc(data.match_name)}</p></div></div><div class="dt-data-facts">${courseFacts(data.course).map(f=>`<span class="dt-fact">${esc(f)}</span>`).join('')}</div><div id="race-analysis"></div><a class="dt-button" href="${esc(back)}">Back to match results</a>`;
   await mountRace(data);
+  const playback=document.querySelector('.rp-sections');
+  if(playback)playback.insertAdjacentHTML('afterend',`<nav class="rp-race-nav" aria-label="Races in this matchup">${adjacent(replays[current-1],true)}${adjacent(replays[current+1],false)}</nav>`);
   return;
  }
  bc.push({name:matchName(m),href:pageUrl({round,match:mid})});

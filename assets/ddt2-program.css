@@ -387,3 +387,12 @@ img.team-crest.profile-uma-icon {
  #draft-stats .season-stat-grid{grid-template-columns:1fr}
  .distance-mix>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.season-stat-nav{flex-wrap:wrap}
+#player-points{margin-block:24px}
+#player-points summary{cursor:pointer;padding:15px 0;color:var(--gold);font-weight:600}
+.player-points-table table{width:100%;min-width:0;table-layout:fixed}
+.player-points-table :is(th,td){overflow-wrap:anywhere;text-align:left}
+.player-points-table :is(th,td):first-child{width:12%}
+.player-points-table :is(th,td):last-child{width:15%;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+@media(max-width:600px){#player-points .player-points-table table{min-width:0}#player-points .player-points-table :is(th,td){padding:9px 4px}}

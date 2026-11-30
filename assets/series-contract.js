@@ -62,6 +62,19 @@
     }}
     m.lineup=[...players.values()];
    }
+   if(s.races.length){
+    const pointsByPlayer=new Map();
+    for(const race of s.races){
+     const rows=race.manual?race.rows:recorded.find(r=>r.raceId===race.id).rows;
+     for(const row of rows)pointsByPlayer.set(row.playerId,(pointsByPlayer.get(row.playerId)||0)+row.points);
+    }
+    m.player_points=s.teams.flatMap(team=>team.players.map(player=>({
+     ...m.lineup?.find(p=>p.team_id===team.id&&p.display_name===player.name),
+     team_id:team.id,display_name:player.name,points:pointsByPlayer.get(player.id)||0,
+     disqualified:!!s.disqualifications?.[player.id]
+    })));
+    m.player_points_recorded=true;
+   }
    m.reported_results={...(m.reported_results||{}),races:s.races.map(r=>{if(r.manual)return {number:r.number,track:'Manually verified podium',source:'manual',podium:r.rows.map(p=>({place:p.rank,points:p.points,display_name:p.playerName,team_id:p.teamId,uma:'Not supplied'}))};const race=recorded.find(x=>x.raceId===r.id);return {number:r.number,track:[race.track.name,race.track.distance.toLocaleString('en-US')+' m',({1:'Turf',2:'Dirt'})[race.track.surface]].filter(Boolean).join(' · '),source:'horseACT',recordedTrack:race.track,fingerprint:race.fingerprint,podium:race.rows.filter(p=>p.rank<=3).map(p=>({place:p.rank,points:p.points,display_name:p.playerName,team_id:p.teamId,uma:p.name,card_id:p.card}))};})};
   }return result;
  }

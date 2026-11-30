@@ -5,7 +5,6 @@
  const fmt=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):'—';
  const startStatus=ms=>Number.isFinite(ms)?(ms>=66?'Late':'Normal'):null;
  const clean=x=>String(x||'').replace(/^@+/,'');
- const styles={1:'Front',2:'Pace',3:'Late',4:'End'};
  const colors=['#f48194','#70c5ff','#c4a2ff','#f4ca6a','#64d9ba','#f89862','#b5d877','#8fa9ff','#e6a7d5','#b6ccd6'];
  let labelsPromise;
  function sample(replay,time){
@@ -82,11 +81,12 @@
   const runner=r=>`<button class="rp-runner" data-inspect="${esc(r.entry_id)}" aria-label="Analyze ${esc(r.uma)} — ${esc(clean(r.owner))}">${portrait(r)}<span><strong>${esc(r.uma)}</strong><span>${esc(clean(r.owner))} · ${esc(r.team_id?teamName(r.team_id):'Unassigned')}${r.disqualified_entry?' · Disqualified ('+esc(r.disqualified_entry.name)+')':r.eligible===false?' · Non-scoring':''}</span></span></button>`;
   const td=(label,value)=>`<td data-label="${label}">${value}</td>`;
   const resultRows=data.results.map(r=>{
-   const m=info.get(r.entry_id);
-   return `<tr>${td('Finish',`<b class="rp-place">${r.disqualified_entry?'DQ':r.place}</b>`)}${td('No.',r.gate)}${td('Character / Trainer',runner(r))}${td('Time',`<strong>${esc(r.raw_display)}</strong>`)}${td('Style',`${esc(styles[r.running_style_code]||'—')}<small>${esc(r.mood==='Max'?'Great':r.mood||'')}</small>`)}${td('Start Delay',m?`${fmt(m.start_delay_ms)} ms<small class="${startStatus(m.start_delay_ms)==='Late'?'rp-late-start':'rp-normal-start'}">${startStatus(m.start_delay_ms)||'—'}</small>`:'—')}${td('Spurt Delay',m?`${fmt(m.spurt_delay_m)} m`:'—')}${td('Finish HP',m?`<strong class="${m.hp_finish>0?'rp-good':'rp-low'}">${fmt(m.hp_finish,0)}</strong><small>${fmt(100*m.hp_finish/m.hp_start)}%</small>`:'—')}${td('Peak Speed',m?`${fmt(m.peak_speed_mps,2)} m/s`:'—')}${td('Points',`${r.points}${data.scoring_verified?'':'*'}`)}</tr>`;
+   const points=Number.isFinite(r.points)?(r.points>0?'+'+r.points:String(r.points)):'—';
+   return `<tr>${td('Place',`<b class="rp-place">${r.disqualified_entry?'DQ':esc(r.place)}</b>`)}${td('Runner',runner(r))}${td('Time',esc(r.raw_display))}${td('Points',`<strong class="rp-earned">${points}${data.scoring_verified?'':'*'}</strong>`)}</tr>`;
   }).join('');
-  host.innerHTML=`<section class="rp-summary"><div class="dt-caption"><h2>Race Results</h2><span class="dt-small">Select a runner for details</span></div><table class="rp-table rp-results-table"><colgroup>${[4,4,24,10,10,8,10,12,12,6].map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${['Finish','No.','Character / Trainer','Time','Style','Start Delay','Spurt Delay','Finish HP','Peak Speed','Points'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${resultRows}</tbody></table></section>${replay?`
-   <section class="rp-playback"><div class="dt-caption"><h2>Race Replay</h2></div>
+  const results=`<section class="rp-summary" id="race-results"><div class="dt-caption"><h2>Race Results</h2><span class="dt-small">Select a runner for details</span></div><table class="rp-table rp-results-table"><colgroup><col style="width:10%"><col style="width:57%"><col style="width:18%"><col style="width:15%"></colgroup><thead><tr><th>Place</th><th>Umamusume / Player</th><th>Time</th><th>Race Points</th></tr></thead><tbody>${resultRows}</tbody></table></section>`;
+  host.innerHTML=replay?`<nav class="rp-sections" aria-label="Race sections"><a href="#playback">Replay</a><a href="#race-results">Results &amp; Points</a><a href="#live-positions">Live Positions</a></nav>
+   <section class="rp-playback" id="playback"><div class="dt-caption"><h2>Race Replay</h2></div>
     <div class="rp-controls"><button class="dt-button primary" data-play>Play</button><button class="dt-button" data-back aria-label="Previous recorded frame">‹ Frame</button><button class="dt-button" data-next aria-label="Next recorded frame">Frame ›</button>
      <label>Speed <select data-speed><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
      <label>View <select data-view><option value="pack">Follow pack</option><option value="full">Full course</option></select></label>
@@ -97,8 +97,8 @@
     <div class="rp-track"><svg data-track viewBox="0 0 1120 420" role="img" aria-label="Race positions"><title>Race Replay</title><defs>${data.results.map(r=>`<clipPath id="rp-clip-${r.gate}"><circle cx="0" cy="0" r="18"/></clipPath>`).join('')}</defs><rect x="52" y="30" width="1020" height="345" rx="6" fill="#17171e"/><g data-grid></g><g data-markers>${data.results.map(r=>`<g data-marker="${esc(r.entry_id)}" tabindex="0" role="button" aria-label="Highlight ${esc(r.uma)} ${esc(clean(r.owner))}"><title>${esc(r.uma)} · ${esc(clean(r.owner))}</title><circle r="21" fill="#24212b" stroke="${colors[(r.gate-1)%colors.length]}" stroke-width="3"/>${labels.portraits[r.variant_id]?`<image href="${esc(labels.portraits[r.variant_id])}" x="-18" y="-18" width="36" height="36" clip-path="url(#rp-clip-${r.gate})"/>`:''}<text y="34" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">#${r.gate}</text></g>`).join('')}</g><g data-popups></g><text x="4" y="30" fill="#b9b6c1" font-size="13">Outer</text><text x="4" y="375" fill="#b9b6c1" font-size="13">Inner</text></svg></div>
     <div class="rp-scrubber"><input data-time type="range" min="0" max="${replay.duration_s}" step="0.001" value="0" aria-label="Race playback time"><output data-clock></output></div><p class="rp-frame" data-frame></p>
    </section>
-   <section class="rp-live"><div class="dt-caption"><h2>Live Positioning</h2><span class="dt-small" data-live-time></span></div><table class="rp-table"><thead><tr>${['Position','Runner','Distance','Gap','Speed','HP','Lane','Blocked By','Recent Skill'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody data-live></tbody></table></section>
-  `:`<section class="dt-empty"><h2>Replay Unavailable</h2><p>This file has no supported replay data.</p></section>`}`;
+   ${results}<section class="rp-live" id="live-positions"><div class="dt-caption"><h2>Live Positioning</h2><span class="dt-small" data-live-time></span></div><table class="rp-table"><thead><tr>${['Position','Runner','Distance','Gap','Speed','HP','Lane','Blocked By','Recent Skill'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody data-live></tbody></table></section>
+  `:`${results}<section class="dt-empty"><h2>Replay Unavailable</h2><p>This file has no supported replay data.</p></section>`;
   if(data.review_reasons?.length)host.insertAdjacentHTML('afterbegin','<div class="dt-notice">Team assignments need review. Points are provisional.</div>');
   function seek(value){if(!replay)return;pause();time=Math.max(0,Math.min(replay.duration_s,value));render()}
   host.addEventListener('click',e=>{const button=e.target.closest('[data-inspect]');if(!button)return;pause();const r=data.results.find(r=>r.entry_id===button.dataset.inspect);if(r)RunnerAnalysis.open({data,runner:r,labels,teamName,sample,seek})});

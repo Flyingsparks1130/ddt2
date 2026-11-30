@@ -124,6 +124,31 @@
   }).join('');
   return `<article class="season-stat-panel draft-ranking"><header><h2>${title}</h2><select data-ranking-select aria-label="${title} ranking">${options.map(k=>`<option value="${k}">${choices[k][0]}</option>`).join('')}</select></header>${panels}</article>`;
  }
+ function individualPoints(d,matches){
+  const players=new Map();
+  for(const match of matches){
+   if(!match.player_points_recorded)continue;
+   for(const row of match.player_points||[]){
+    if(!row.display_name||row.benched)continue;
+    const key=JSON.stringify([row.team_id,row.display_name]);
+    const entry=players.get(key)||{name:row.display_name,team:row.team_id,points:0};
+    entry.points+=row.points;
+    if(matches.length===1)entry.dq=!!row.disqualified;
+    players.set(key,entry);
+   }
+  }
+  const sorted=[...players.values()].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+  if(!sorted.length)return '';
+  const teams=new Map(d.index.teams.map(t=>[t.id,t.name]));
+  let rank=0;
+  const rows=sorted.map((p,i)=>{
+   if(!i||p.points!==sorted[i-1].points)rank=i+1;
+   return `<tr><td>${rank}</td><th scope="row">${esc(p.name)}${p.dq?' <small class="matchday-dq">DQ</small>':''}</th><td>${esc(teams.get(p.team)||p.team)}</td><td><strong>${esc(p.points)}</strong></td></tr>`;
+  });
+  const table=items=>`<div class="season-table-wrap player-points-table"><table aria-label="Individual points"><thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Points</th></tr></thead><tbody>${items.join('')}</tbody></table></div>`;
+  const limit=matches.length===1?rows.length:5;
+  return `<section id="player-points" class="season-stat-panel"><header><h2>Individual Points</h2><p>${matches.length===1?'Points earned in this matchup.':'Total points earned across published matchups.'}</p></header>${table(rows.slice(0,limit))}${rows.length>limit?`<details><summary>Show remaining ${rows.length-limit} players</summary>${table(rows.slice(limit))}</details>`:''}</section>`;
+ }
  function stats(d){
   const s=d.stats?.statistics||{}, c=s.coverage||{}, draft=s.drafts;
   const teams=d.index.teams.map(t=>({...t,...record(d,t.id)})).sort((a,b)=>b.wins-a.wins||b.points-a.points||a.name.localeCompare(b.name));
@@ -133,7 +158,8 @@
    rankPanel('Fielded Lineups',s.fielded,'Active selections in submitted match lineups.','uma');
   const sum=rows=>(rows||[]).reduce((n,r)=>n+r.count,0);
   const metrics=`<div class="season-metrics">${metric(draft?.matches||0,'Completed Drafts')}${metric(sum(draft?.umas.picks),'Uma Picks')}${metric(sum(draft?.tracks.scheduled),'Scheduled Races')}${metric(c.reported_races||0,'Recorded Races')}</div>`;
-  const nav='<nav class="season-stat-nav" aria-label="Statistics sections"><a href="#draft-stats">Drafts</a><a href="#standings">Team Standings</a>'+(raceRanks?'<a href="#race-stats">Race Statistics</a>':'')+(c.builds?'<a href="#build-stats">Build Statistics</a>':'')+'</nav>';
+  const individual=individualPoints(d,d.index.matches);
+  const nav='<nav class="season-stat-nav" aria-label="Statistics sections">'+(individual?'<a href="#player-points">Individual Points</a>':'')+'<a href="#standings">Team Standings</a><a href="#draft-stats">Drafts</a>'+(raceRanks?'<a href="#race-stats">Race Statistics</a>':'')+(c.builds?'<a href="#build-stats">Build Statistics</a>':'')+'</nav>';
   let drafts='<p class="season-no-data">Draft rankings will appear after a matchup’s draft is complete.</p>';
   if(draft?.matches){
    const umas=draftRanking('Uma Outfits',draft.umas,{
@@ -155,7 +181,7 @@
   const standings=`<section class="season-stat-panel" id="standings"><header><h2>Team Standings</h2></header>${played?table:'<p>Standings will appear after the first confirmed matchup.</p>'}</section>`;
   const racePanels=raceRanks?`<div class="season-stat-grid" id="race-stats">${raceRanks}</div>`:'';
   const builds=c.builds?`<section class="season-stat-panel" id="build-stats"><header><h2>Build Statistics</h2><p>Median base stats across ${c.builds} verified builds.</p></header><div class="season-build-stats">${[['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']].map(([k,n])=>`<div><span>${n}</span><strong>${s.distributions?.[k]?.n?Math.round(s.distributions[k].median):'—'}</strong></div>`).join('')}</div></section>`:'';
-  return head('Tournament Stats')+metrics+nav+`<section id="draft-stats">${drafts}</section>`+standings+racePanels+builds;
+  return head('Tournament Stats')+metrics+nav+individual+standings+`<section id="draft-stats">${drafts}</section>`+racePanels+builds;
  }
  function rules(d){return head('Tournament Rules','Draft format, build requirements and match scoring.')+`
   ${d.event.start_date?`<p class="season-home-description">Tournament starts <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>.</p>`:''}
@@ -287,7 +313,7 @@
   if(!m)return bracket(d);
   const view=d.params.get('view')==='draft'?'draft':'results';
   return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
-   (view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`);
+   (view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+individualPoints(d,[m])+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`);
  }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
  global.DDT2Views={views,record,lineup,match,esc};
