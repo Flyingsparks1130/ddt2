@@ -119,7 +119,7 @@
   const options=Object.keys(choices);
   const panels=options.map((key,i)=>{
    const rows=group?.[key]||[];
-   const renderRows=list=>list.map(row=>`<li><span>${esc(row.rank)}</span>${row.image?`<img src="${esc(row.image)}" alt="" width="42" height="42" loading="lazy">`:''}<div><strong>${esc(row.name)}</strong>${row.outfit?`<small>${esc(row.outfit)}</small>`:''}</div><b>${esc(row.count)}</b></li>`).join('');
+   const renderRows=list=>list.map(row=>`<li><span>${esc(row.rank)}</span>${row.image?`<img src="${esc(row.image)}" alt="" width="42" height="42" loading="lazy">`:''}<div><strong>${esc(row.outfit||row.name)}</strong>${row.outfit?`<small>${esc(row.name)}</small>`:''}</div><b>${esc(row.count)}</b></li>`).join('');
    return `<div data-ranking="${key}"${i?' hidden':''}><p class="ranking-note">${choices[key][1]}</p>${rows.length?`<ol class="draft-ranking-list">${renderRows(rows.slice(0,5))}</ol>${rows.length>5?`<details><summary>Show ${rows.length-5} more</summary><ol class="draft-ranking-list" start="6">${renderRows(rows.slice(5))}</ol></details>`:''}`:'<p>No entries in completed drafts.</p>'}</div>`;
   }).join('');
   return `<article class="season-stat-panel draft-ranking"><header><h2>${title}</h2><select data-ranking-select aria-label="${title} ranking">${options.map(k=>`<option value="${k}">${choices[k][0]}</option>`).join('')}</select></header>${panels}</article>`;
@@ -254,8 +254,8 @@
   const portrait=entry.portrait|| (Number.isInteger(entry.variant_id)?'assets/runners/'+entry.variant_id+'.webp':'');
   const art=portrait?`<img src="${esc(portrait)}" alt="">`:'';
   const card=global.UmaRaceArt?.resolve(entry);
-  const name=card?.outfit_name?card.character_name:entry.uma;
-  return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(name)}${card?.outfit_name?`<small class="draft-outfit">${esc(card.outfit_name)}</small>`:''}</span></li>`;
+  const name=entry.uma||card?.character_name;
+  return `<li class="draft-uma-tile${status?' is-out':''}"><div class="draft-portrait">${art}${status?`<span class="draft-stamp">${status}</span>`:''}</div><span class="draft-uma-name">${esc(card?.outfit_name||name)}${card?.outfit_name?`<small class="draft-outfit">${esc(name)}</small>`:''}</span></li>`;
  }
  function draftBoard(m,teamArtwork){
   const draft=m.draft||{},teams=(m.participants||[]).filter(Boolean);

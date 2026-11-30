@@ -15,7 +15,7 @@
  function figure(row){const a=resolve(row);return a?`<span class="uma-art" data-art-id="${esc(a.card_id)}"><img src="${BASE+esc(a.path)}" width="${a.width}" height="${a.height}" alt="${esc(a.character_name+' — '+a.outfit_name)}" loading="lazy" decoding="async"></span>`:`<span class="uma-art-placeholder" role="img" aria-label="${esc((row.uma||row.name||'Uma')+': exact outfit artwork unavailable')}">◇</span>`;}
  function attach(el){const im=el.querySelector('img');if(!im||im.dataset.observed)return;im.dataset.observed='true';const fail=()=>{el.classList.add('is-unavailable');el.setAttribute('aria-label','Exact outfit artwork unavailable');};im.addEventListener('error',fail,{once:true});if(im.complete&&!im.naturalWidth)fail();}
  const attachAll=()=>document.querySelectorAll('[data-art-id]').forEach(attach);
- function load(){if(!pending)pending=fetch('assets/uma-race-art-catalog.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Artwork catalog unavailable');return r.json();}).then(c=>{catalog=c;return c;}).catch(()=>catalog);return pending;}
+ function load(){if(!pending)pending=fetch('assets/uma-race-art-catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Artwork catalog unavailable');return r.json();}).then(c=>{catalog=c;return c;}).catch(()=>catalog);return pending;}
  global.UmaRaceArt={resolve,figure,load,attach,attachAll};
  if(typeof module!=='undefined'&&module.exports)module.exports=global.UmaRaceArt;
 })(typeof window!=='undefined'?window:globalThis);
