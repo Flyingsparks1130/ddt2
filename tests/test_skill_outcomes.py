@@ -34,6 +34,17 @@ class SkillOutcomeTests(unittest.TestCase):
         self.assertEqual(outcomes['200002']['status'], 'failed_condition')
         self.assertEqual(outcomes['200003']['status'], 'activated')
 
+    def test_evolved_concentration_verifies_the_recorded_start_delay(self):
+        for skill_id in (100201111, 102602211, 103102111, 104603111):
+            with self.subTest(skill_id=skill_id):
+                self.raw['raceHorse'][0]['responseHorseData']['skill_array'][1] = {'skill_id': skill_id}
+                self.replay['runners'][0]['start_delay_ms'] = 30.864162370562553
+                with patch('tournament_skills.metadata', return_value={
+                        **self.definitions, str(skill_id): {'activate_lot': 1}}):
+                    attach_skill_outcomes(self.raw, self.replay)
+                self.assertTrue(self.replay['skill_lottery']['verified'])
+                self.assertEqual(self.replay['runners'][0]['skill_outcomes']['200001']['status'], 'failed_wit')
+
     def test_missing_card_id_preserves_recorded_skills(self):
         self.raw['raceHorse'][0]['responseHorseData']['card_id'] = 0
         with patch('tournament_skills.metadata', return_value=self.definitions):

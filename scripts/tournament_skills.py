@@ -96,7 +96,9 @@ def attach_skill_outcomes(raw, replay):
     rng = DotNetRandom(i32(seed))
     samples = [rng.next() for _ in range(2500+len(horses)+1)]
     delays = {r['frame_index']: r['start_delay_ms']/1000 for r in replay['runners']}
-    modifiers = {200431: 4000, 200432: 9000, 200433: 15000}
+    # Unconditional self-targeted start-delay effects, including evolved Concentration.
+    modifiers = {200431: 4000, 200432: 9000, 200433: 15000,
+                 100201111: 4000, 102602211: 4000, 103102111: 4000, 104603111: 4000}
     base = None
     for candidate in range(total, 2501):
         match = True
