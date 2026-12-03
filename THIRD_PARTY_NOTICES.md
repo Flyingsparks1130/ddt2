@@ -37,3 +37,5 @@ Racing Spirit: Stamina (`210101`) grants speed with a self HP cost in the pinned
 Nakayama Festa's unique skill `100491` is absent from the pinned Hakuraku skill table. Its rarity (5), no-wit-check flag, and speed-effect category are corroborated by the same pinned alpha123 skill data linked above; its English label comes from that revision's `data/skillnames.json`. It uses the existing speed icon `20013` as a display fallback. No source icon ID, activation conditions, or effect calculations are imported. As a native unique it has no purchased SP cost.
 
 Support-card labels and the five podium card illustrations are from the same pinned Hakuraku revision, `public/assets/umamusume_cards/tex_support_card_{id}.webp`. The support ranking uses exact card IDs; limit-break levels are grouped.
+
+The evolved start-delay modifiers used to verify skill lotteries come from the self-targeted type-10 effects in the [pinned skill dataset](https://github.com/alpha123/uma-skill-tools/blob/8b3f5e27e939e77431679876403d3fb2f0709e2a/data/skill_data.json).

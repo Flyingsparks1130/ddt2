@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T17:31:59Z",
+  "generated_at": "2026-12-03T19:46:35Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -2803,7 +2803,37 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "2342de75068c73e5221735f298d3f64a4218838b676199d097b917f4a1a5e94f": {
+          "number": 1,
+          "data_file": "data/companion/replays/r2-m1/race-1-2342de75068c73e5221735f298d3f64a4218838b676199d097b917f4a1a5e94f.json"
+        },
+        "e711c870624837b612b9e18c0ac82c79aa7dde3886233305c9a36b03fe894510": {
+          "number": 2,
+          "data_file": "data/companion/replays/r2-m1/race-2-e711c870624837b612b9e18c0ac82c79aa7dde3886233305c9a36b03fe894510.json"
+        },
+        "95290b395649f21685f6d10a6119ec1ae968db6435414b40d2831e01857261ea": {
+          "number": 3,
+          "data_file": "data/companion/replays/r2-m1/race-3-95290b395649f21685f6d10a6119ec1ae968db6435414b40d2831e01857261ea.json"
+        },
+        "1f92c08a6b54a73b5b68fc00f282bbabc8faa8ce6dfd5197504c63cdb447c735": {
+          "number": 4,
+          "data_file": "data/companion/replays/r2-m1/race-4-1f92c08a6b54a73b5b68fc00f282bbabc8faa8ce6dfd5197504c63cdb447c735.json"
+        },
+        "0accb4f6bb49b1bbe328da6d1175cd282276cae49966a59ce97cc9bb2d8c0e41": {
+          "number": 5,
+          "data_file": "data/companion/replays/r2-m1/race-5-0accb4f6bb49b1bbe328da6d1175cd282276cae49966a59ce97cc9bb2d8c0e41.json"
+        },
+        "8913d438442d2e22c8577e75431e5337a8ff8ca6f83102a0f1c028ba45bb1c76": {
+          "number": 6,
+          "data_file": "data/companion/replays/r2-m1/race-6-8913d438442d2e22c8577e75431e5337a8ff8ca6f83102a0f1c028ba45bb1c76.json"
+        },
+        "c83f7b0888d479b114fc81b7dc101ba047e3852d13792e5034fa76a8d65c4ff4": {
+          "number": 7,
+          "data_file": "data/companion/replays/r2-m1/race-7-c83f7b0888d479b114fc81b7dc101ba047e3852d13792e5034fa76a8d65c4ff4.json"
+        }
+      }
     },
     {
       "id": "r2-m2",
@@ -3763,7 +3793,37 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "c605f17dfac954621068ed619813d562f944e7eaf9f19c3daae7cfa9d31d6646": {
+          "number": 1,
+          "data_file": "data/companion/replays/r2-m3/race-1-c605f17dfac954621068ed619813d562f944e7eaf9f19c3daae7cfa9d31d6646.json"
+        },
+        "e8d8f6944093eb0aa86c60587cc7671d47c0f98c695b8fb16663310704f346e7": {
+          "number": 2,
+          "data_file": "data/companion/replays/r2-m3/race-2-e8d8f6944093eb0aa86c60587cc7671d47c0f98c695b8fb16663310704f346e7.json"
+        },
+        "bc8d344474fcddc641ae557c272eafac26053f1f74f03b5ac8144980ce18c898": {
+          "number": 3,
+          "data_file": "data/companion/replays/r2-m3/race-3-bc8d344474fcddc641ae557c272eafac26053f1f74f03b5ac8144980ce18c898.json"
+        },
+        "745ca29a96d57f44243ea8e140c29d133d19aa07eb6feac130fc24ebbf16262c": {
+          "number": 4,
+          "data_file": "data/companion/replays/r2-m3/race-4-745ca29a96d57f44243ea8e140c29d133d19aa07eb6feac130fc24ebbf16262c.json"
+        },
+        "779052bacc3478a4a244d5abd0c99f779e964b2c9e31da11d803be820231ad65": {
+          "number": 5,
+          "data_file": "data/companion/replays/r2-m3/race-5-779052bacc3478a4a244d5abd0c99f779e964b2c9e31da11d803be820231ad65.json"
+        },
+        "5beb7179c69ace69a4c133230f92aa8f8d6589fb415ba8072f5b88d3df03881d": {
+          "number": 6,
+          "data_file": "data/companion/replays/r2-m3/race-6-5beb7179c69ace69a4c133230f92aa8f8d6589fb415ba8072f5b88d3df03881d.json"
+        },
+        "f3e4f3f930ad4fd7b0bd3742742b47cd1da035a3708c8e18a3cb04b295431903": {
+          "number": 7,
+          "data_file": "data/companion/replays/r2-m3/race-7-f3e4f3f930ad4fd7b0bd3742742b47cd1da035a3708c8e18a3cb04b295431903.json"
+        }
+      }
     },
     {
       "id": "r2-m4",
@@ -4230,7 +4290,29 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "dd010eb713ed9c1e69302148d4db5be27bf27bfaea9b642921ebbd40e966ba81": {
+          "number": 1,
+          "data_file": "data/companion/replays/r2-m4/race-1-dd010eb713ed9c1e69302148d4db5be27bf27bfaea9b642921ebbd40e966ba81.json"
+        },
+        "5796e811eb0d264cac9d4f37891718e238e35200feca7e07b1257d0d6c39dcd4": {
+          "number": 2,
+          "data_file": "data/companion/replays/r2-m4/race-2-5796e811eb0d264cac9d4f37891718e238e35200feca7e07b1257d0d6c39dcd4.json"
+        },
+        "71c7a81ceb8f8e4c4deef5a6c5aab3b5e041b8af9ca6669c365d8e1e246ab645": {
+          "number": 3,
+          "data_file": "data/companion/replays/r2-m4/race-3-71c7a81ceb8f8e4c4deef5a6c5aab3b5e041b8af9ca6669c365d8e1e246ab645.json"
+        },
+        "dd8b63f09e3f610a47cb987ec099a53241e39f0836ac09cb222e210414c3ff19": {
+          "number": 4,
+          "data_file": "data/companion/replays/r2-m4/race-4-dd8b63f09e3f610a47cb987ec099a53241e39f0836ac09cb222e210414c3ff19.json"
+        },
+        "9c16e36021d075771511197ade3728c6721b6772a22f2451f13eb550ded52436": {
+          "number": 5,
+          "data_file": "data/companion/replays/r2-m4/race-5-9c16e36021d075771511197ade3728c6721b6772a22f2451f13eb550ded52436.json"
+        }
+      }
     },
     {
       "id": "r3-m1",
