@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T04:07:22Z",
+  "generated_at": "2026-12-03T12:58:05Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -2431,12 +2431,12 @@
           }
         ],
         "final_tracks": [
-          "Hanshin (Inner) 2000 m · Turf · Right",
-          "Hakodate 2000 m · Turf · Right",
-          "Hanshin (Outer) 2600 m · Turf · Right",
-          "Kyoto (Outer) 2200 m · Turf · Right",
-          "Sapporo 2000 m · Turf · Right",
-          "Tokyo 2500 m · Turf · Left"
+          "Hanshin (Inner) 2000 m · Turf · Right · Fall · Cloudy · Firm",
+          "Hakodate 2000 m · Turf · Right · Summer · Sunny · Good",
+          "Hanshin (Outer) 2600 m · Turf · Right · Fall · Sunny · Good",
+          "Kyoto (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+          "Sapporo 2000 m · Turf · Right · Winter · Snowy · Soft",
+          "Tokyo 2500 m · Turf · Left · Winter · Snowy · Soft"
         ],
         "tiebreaker_track": "Chukyo 1400 m · Turf · Left · Spring · Rainy · Soft",
         "uma_pre_bans": [
@@ -3365,12 +3365,12 @@
           }
         ],
         "final_tracks": [
-          "Hanshin (Outer) 2400 m · Turf · Right",
-          "Tokyo 2300 m · Turf · Left",
-          "Nakayama (Outer) 1600 m · Turf · Right",
-          "Hanshin (Outer) 2600 m · Turf · Right",
-          "Hanshin (Inner) 2000 m · Turf · Right",
-          "Chukyo 2000 m · Turf · Left"
+          "Hanshin (Outer) 2400 m · Turf · Right · Fall · Cloudy · Good",
+          "Tokyo 2300 m · Turf · Left · Winter · Snowy · Good",
+          "Nakayama (Outer) 1600 m · Turf · Right · Summer · Cloudy · Good",
+          "Hanshin (Outer) 2600 m · Turf · Right · Summer · Rainy · Heavy",
+          "Hanshin (Inner) 2000 m · Turf · Right · Winter · Sunny · Good",
+          "Chukyo 2000 m · Turf · Left · Spring · Cloudy · Firm"
         ],
         "tiebreaker_track": "Chukyo 1800 m · Dirt · Left · Spring · Rainy · Heavy",
         "uma_pre_bans": [
@@ -3832,12 +3832,12 @@
           }
         ],
         "final_tracks": [
-          "Nakayama (Outer) 1600 m · Turf · Right",
-          "Nakayama (Inner) 2500 m · Turf · Right",
-          "Tokyo 2300 m · Turf · Left",
-          "Tokyo 2100 m · Dirt · Left",
-          "Kyoto (Inner) 1600 m · Turf · Right",
-          "Morioka 2000 m · Dirt · Left"
+          "Nakayama (Outer) 1600 m · Turf · Right · Summer · Rainy · Soft",
+          "Nakayama (Inner) 2500 m · Turf · Right · Spring · Sunny · Good",
+          "Tokyo 2300 m · Turf · Left · Spring · Rainy · Soft",
+          "Tokyo 2100 m · Dirt · Left · Fall · Sunny · Firm",
+          "Kyoto (Inner) 1600 m · Turf · Right · Winter · Sunny · Firm",
+          "Morioka 2000 m · Dirt · Left · Winter · Snowy · Good"
         ],
         "tiebreaker_track": "Niigata (Outer) 2000 m · Turf · Left · Spring · Rainy · Heavy",
         "uma_pre_bans": [

@@ -61,8 +61,11 @@ class UpcomingEventTests(unittest.TestCase):
                         seasons = ['Spring', 'Spring', 'Fall', 'Spring', 'Winter', 'Spring']
                         self.assertEqual([t.split(' · ')[3:] for t in draft['final_tracks']],
                                          [[season, 'Sunny', 'Firm'] for season in seasons])
-                    else:
-                        self.assertTrue(all(len(t.split(' · ')) == 3 for t in draft['final_tracks']))
+                    for track in draft['final_tracks']:
+                        course, surface, turn, season, weather, going = track.split(' · ')
+                        self.assertIn(season, ('Spring', 'Summer', 'Fall', 'Winter'))
+                        self.assertIn(weather, ('Sunny', 'Cloudy', 'Rainy', 'Snowy'))
+                        self.assertIn(going, ('Firm', 'Good', 'Soft', 'Heavy'))
                     vetoes = {v['track'] for v in draft['track_vetoes']}
                     picks = [v['track'] for v in draft['track_picks'] if v['track'] not in vetoes]
                     self.assertCountEqual(picks, [t.split(' · ')[0] for t in draft['final_tracks']])
