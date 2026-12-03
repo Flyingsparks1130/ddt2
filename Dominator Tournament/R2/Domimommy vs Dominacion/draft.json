@@ -47,12 +47,12 @@
     }
   ],
   "final_tracks": [
-    "Nakayama (Inner) 3600 m · Turf · Right",
-    "Kyoto (Inner) 2000 m · Turf · Right",
-    "Nakayama (Outer) 2200 m · Turf · Right",
-    "Niigata (Outer) 1800 m · Turf · Left",
-    "Nakayama (Inner) 2000 m · Turf · Right",
-    "Kyoto (Outer) 3000 m · Turf · Right"
+    "Nakayama (Inner) 3600 m · Turf · Right · Spring · Sunny · Firm",
+    "Kyoto (Inner) 2000 m · Turf · Right · Spring · Sunny · Firm",
+    "Nakayama (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+    "Niigata (Outer) 1800 m · Turf · Left · Spring · Sunny · Firm",
+    "Nakayama (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+    "Kyoto (Outer) 3000 m · Turf · Right · Spring · Sunny · Firm"
   ],
   "tiebreaker_track": "Nakayama (Inner) 2500 m · Turf · Right · Winter · Sunny · Firm",
   "uma_pre_bans": [
@@ -192,5 +192,7 @@
       "team_id": "dominacion",
       "uma": "Ballroom Seiun Sky"
     }
-  ]
+  ],
+  "external_match_id": "UUCMPD",
+  "notes": "Blessing: Godolphin Barb · Runaway banned"
 }
