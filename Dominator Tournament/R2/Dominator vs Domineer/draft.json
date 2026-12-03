@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r2-m4",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "dominator",
+      "track": "Nakayama (Outer) 1600 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Nakayama (Inner) 2500 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Tokyo 2300 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Tokyo 2100 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Kyoto (Inner) 1600 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Morioka 2000 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Chukyo 1200 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Hanshin (Outer) 2600 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominator",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "domineer",
+      "track": "Chukyo 1200 m"
+    }
+  ],
+  "final_tracks": [
+    "Nakayama (Outer) 1600 m · Turf · Right",
+    "Nakayama (Inner) 2500 m · Turf · Right",
+    "Tokyo 2300 m · Turf · Left",
+    "Tokyo 2100 m · Dirt · Left",
+    "Kyoto (Inner) 1600 m · Turf · Right",
+    "Morioka 2000 m · Dirt · Left"
+  ],
+  "tiebreaker_track": "Niigata (Outer) 2000 m · Turf · Left · Spring · Rainy · Heavy",
+  "uma_pre_bans": [
+    {
+      "team_id": "domineer",
+      "uma": "Smart Falcon"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Copano Rickey"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Inari One"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "dominator",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Gold City"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Fantasy El Condor Pasa"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Agnes Digital"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Festival Gold City"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Mayano Top Gun"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "domineer",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Oguri Cap"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "domineer",
+      "uma": "Halloween Agnes Digital"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "El Condor Pasa"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "domineer",
+      "uma": "Gold City"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Fantasy El Condor Pasa"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Agnes Digital"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Festival Gold City"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Mayano Top Gun"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "Halloween Agnes Digital"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "domineer",
+      "uma": "El Condor Pasa"
+    }
+  ]
+}

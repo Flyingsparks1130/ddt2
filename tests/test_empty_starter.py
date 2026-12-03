@@ -39,7 +39,12 @@ class UpcomingEventTests(unittest.TestCase):
         self.assertEqual([[s.get('team') or s['winner_of'] for s in m['sources']] for m in index['matches']], [['dominate', 'dominare'], ['domimommy', 'dominion'], ['dominante', 'domimoon'], ['dominium', 'domineer'], ['dominance', 'r1-m1'], ['r1-m2', 'dominacion'], ['dominant-h', 'r1-m3'], ['r1-m4', 'dominator'], ['r2-m1', 'r2-m2'], ['r2-m3', 'r2-m4'], ['r3-m1', 'r3-m2']])
         self.assertEqual(index['prize']['count'], 6)
         tiebreakers = {'r1-m1': 'Hakodate 2000 m', 'r1-m2': 'Tokyo 2100 m · Dirt',
-                       'r1-m3': 'Kyoto (Outer) 1400 m · Turf', 'r1-m4': 'Kyoto (Inner) 1400 m · Turf'}
+                       'r1-m3': 'Kyoto (Outer) 1400 m · Turf', 'r1-m4': 'Kyoto (Inner) 1400 m · Turf',
+                       'r2-m1': 'Chukyo 1400 m · Turf · Left · Spring · Rainy · Soft',
+                       'r2-m2': 'Nakayama (Inner) 2500 m · Turf · Right · Winter · Sunny · Firm',
+                       'r2-m3': 'Chukyo 1800 m · Dirt · Left · Spring · Rainy · Heavy',
+                       'r2-m4': 'Niigata (Outer) 2000 m · Turf · Left · Spring · Rainy · Heavy'}
+        published_slots = json.loads((ROOT / 'data/companion/bracket-slots.json').read_bytes())
         for match in index['matches']:
             for key in ('winner_id', 'scores', 'reported_results', 'races', 'lineup', 'player_points'):
                 self.assertFalse(match[key], (match['id'], key))
@@ -49,7 +54,13 @@ class UpcomingEventTests(unittest.TestCase):
                 self.assertEqual(len(draft['final_tracks']), 6)
                 self.assertTrue(draft['tiebreaker_track'].startswith(tiebreakers[match['id']]))
                 self.assertEqual(len(draft['track_vetoes']), 2)
-                for team in (p['id'] for p in match['participants']):
+                if match['round'] == 'R2':
+                    self.assertEqual(draft['tiebreaker_track'], tiebreakers[match['id']])
+                    self.assertTrue(all(len(t.split(' · ')) == 3 for t in draft['final_tracks']))
+                    vetoes = {v['track'] for v in draft['track_vetoes']}
+                    picks = [v['track'] for v in draft['track_picks'] if v['track'] not in vetoes]
+                    self.assertCountEqual(picks, [t.split(' · ')[0] for t in draft['final_tracks']])
+                for team in published_slots[match['id']]:
                     self.assertEqual(sum(p['team_id'] == team for p in draft['uma_pre_bans']), 2)
                     self.assertEqual(sum(p['team_id'] == team for p in draft['uma_selections']), 6)
             else:
@@ -62,7 +73,10 @@ class UpcomingEventTests(unittest.TestCase):
                           'R1/Dominate vs Dominare/draft.json', 'R1/Domimommy vs Dominion/match.json',
                           'R1/Domimommy vs Dominion/draft.json', 'R1/Dominante vs Domimoon/match.json',
                           'R1/Dominante vs Domimoon/draft.json', 'R1/Dominium vs Domineer/match.json',
-                          'R1/Dominium vs Domineer/draft.json'})
+                          'R1/Dominium vs Domineer/draft.json'} |
+                         {f'R2/{pair}/{file}.json' for file in ('draft', 'match')
+                          for pair in ('Dominate vs Dominance', 'Domimommy vs Dominacion',
+                                       'Domimoon vs Dominant H', 'Dominator vs Domineer')})
         self.assertEqual(list((ROOT / 'data/tournament-races').glob('*.json')), [])
         for name in ('bracket.json', 'drafts.json', 'index.json', 'match_scores.json', 'standings.json'):
             self.assertFalse((ROOT / 'data' / name).exists(), name)

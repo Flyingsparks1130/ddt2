@@ -346,5 +346,33 @@
   "Sakura Chiyono O": {
     "variant_id": 106901,
     "portrait": "assets/runners/106901.webp"
+  },
+  "Festival Gold City": {
+    "variant_id": 104002,
+    "portrait": "assets/runners/104002.webp"
+  },
+  "Mr. C.B.": {
+    "variant_id": 105701,
+    "portrait": "assets/runners/105701.webp"
+  },
+  "Summer Special Week": {
+    "variant_id": 100102,
+    "portrait": "assets/runners/100102.webp"
+  },
+  "Symboli Rudolf": {
+    "variant_id": 101701,
+    "portrait": "assets/runners/101701.webp"
+  },
+  "Tokai Teio": {
+    "variant_id": 100301,
+    "portrait": "assets/runners/100301.webp"
+  },
+  "Yaeno Muteki": {
+    "variant_id": 107201,
+    "portrait": "assets/runners/107201.webp"
+  },
+  "Zenno Rob Roy": {
+    "variant_id": 104701,
+    "portrait": "assets/runners/104701.webp"
   }
 }

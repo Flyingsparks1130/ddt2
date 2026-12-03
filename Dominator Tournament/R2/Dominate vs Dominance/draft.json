@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r2-m1",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "dominate",
+      "track": "Hanshin (Inner) 2000 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Hakodate 2000 m"
+    },
+    {
+      "team_id": "dominate",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Kyoto (Outer) 2200 m"
+    },
+    {
+      "team_id": "dominate",
+      "track": "Nakayama (Inner) 2500 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Tokyo 2500 m"
+    },
+    {
+      "team_id": "dominate",
+      "track": "Sapporo 2000 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Hanshin (Inner) 1400 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominate",
+      "track": "Hanshin (Inner) 1400 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Nakayama (Inner) 2500 m"
+    }
+  ],
+  "final_tracks": [
+    "Hanshin (Inner) 2000 m · Turf · Right",
+    "Hakodate 2000 m · Turf · Right",
+    "Hanshin (Outer) 2600 m · Turf · Right",
+    "Kyoto (Outer) 2200 m · Turf · Right",
+    "Sapporo 2000 m · Turf · Right",
+    "Tokyo 2500 m · Turf · Left"
+  ],
+  "tiebreaker_track": "Chukyo 1400 m · Turf · Left · Spring · Rainy · Soft",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominance",
+      "uma": "Seiun Sky"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Valentine Eishin Flash"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Cheerleader Nice Nature"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "dominate",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Air Groove"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Symboli Rudolf"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Zenno Rob Roy"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Blaze Narita Brian"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Oguri Cap"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominance",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Valentine Ines Fujin"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "dominance",
+      "uma": "Grass Wonder"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Gold Ship"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Eishin Flash"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominance",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Air Groove"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Symboli Rudolf"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Zenno Rob Roy"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Blaze Narita Brian"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Grass Wonder"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Gold Ship"
+    },
+    {
+      "team_id": "dominate",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Eishin Flash"
+    }
+  ]
+}
