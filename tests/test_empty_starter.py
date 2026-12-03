@@ -56,7 +56,13 @@ class UpcomingEventTests(unittest.TestCase):
                 self.assertEqual(len(draft['track_vetoes']), 2)
                 if match['round'] == 'R2':
                     self.assertEqual(draft['tiebreaker_track'], tiebreakers[match['id']])
-                    self.assertTrue(all(len(t.split(' · ')) == 3 for t in draft['final_tracks']))
+                    if match['id'] == 'r2-m2':
+                        self.assertEqual(draft['external_match_id'], 'UUCMPD')
+                        seasons = ['Spring', 'Spring', 'Fall', 'Spring', 'Winter', 'Spring']
+                        self.assertEqual([t.split(' · ')[3:] for t in draft['final_tracks']],
+                                         [[season, 'Sunny', 'Firm'] for season in seasons])
+                    else:
+                        self.assertTrue(all(len(t.split(' · ')) == 3 for t in draft['final_tracks']))
                     vetoes = {v['track'] for v in draft['track_vetoes']}
                     picks = [v['track'] for v in draft['track_picks'] if v['track'] not in vetoes]
                     self.assertCountEqual(picks, [t.split(' · ')[0] for t in draft['final_tracks']])

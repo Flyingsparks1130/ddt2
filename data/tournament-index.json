@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T02:44:26Z",
+  "generated_at": "2026-12-03T04:07:22Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -2898,12 +2898,12 @@
           }
         ],
         "final_tracks": [
-          "Nakayama (Inner) 3600 m · Turf · Right",
-          "Kyoto (Inner) 2000 m · Turf · Right",
-          "Nakayama (Outer) 2200 m · Turf · Right",
-          "Niigata (Outer) 1800 m · Turf · Left",
-          "Nakayama (Inner) 2000 m · Turf · Right",
-          "Kyoto (Outer) 3000 m · Turf · Right"
+          "Nakayama (Inner) 3600 m · Turf · Right · Spring · Sunny · Firm",
+          "Kyoto (Inner) 2000 m · Turf · Right · Spring · Sunny · Firm",
+          "Nakayama (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+          "Niigata (Outer) 1800 m · Turf · Left · Spring · Sunny · Firm",
+          "Nakayama (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+          "Kyoto (Outer) 3000 m · Turf · Right · Spring · Sunny · Firm"
         ],
         "tiebreaker_track": "Nakayama (Inner) 2500 m · Turf · Right · Winter · Sunny · Firm",
         "uma_pre_bans": [
@@ -3047,8 +3047,8 @@
         ],
         "training_start": null,
         "training_deadline": null,
-        "notes": "",
-        "external_match_id": null,
+        "notes": "Blessing: Godolphin Barb · Runaway banned",
+        "external_match_id": "UUCMPD",
         "roster": []
       },
       "draft_path": "Dominator Tournament/R2/Domimommy vs Dominacion/draft.json",

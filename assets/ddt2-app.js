@@ -337,7 +337,10 @@
   const m=d.index.matches.find(m=>m.id===d.params.get('match'));
   if(!m)return bracket(d);
   const view=d.params.get('view')==='draft'?'draft':'results';
-  return head('Match Details',`${esc(matchLabel(m.id))} · ${status(m,d.event.round_schedule,view)}`)+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
+  const details=[esc(matchLabel(m.id)),status(m,d.event.round_schedule,view)];
+  if(m.draft?.external_match_id)details.push('Match ID '+esc(m.draft.external_match_id));
+  if(m.draft?.notes)details.push(esc(m.draft.notes));
+  return head('Match Details',details.join(' · '))+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
    (view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+individualPoints(d,[m])+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`);
  }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
