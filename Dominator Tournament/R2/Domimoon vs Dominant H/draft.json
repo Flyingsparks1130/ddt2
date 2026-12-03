@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r2-m3",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "domimoon",
+      "track": "Hanshin (Outer) 2400 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Tokyo 2300 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Nakayama (Outer) 1600 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Tokyo 2500 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Hanshin (Inner) 2000 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "domimoon",
+      "track": "Sapporo 1500 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Chukyo 2000 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "domimoon",
+      "track": "Tokyo 2500 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Sapporo 1500 m"
+    }
+  ],
+  "final_tracks": [
+    "Hanshin (Outer) 2400 m · Turf · Right",
+    "Tokyo 2300 m · Turf · Left",
+    "Nakayama (Outer) 1600 m · Turf · Right",
+    "Hanshin (Outer) 2600 m · Turf · Right",
+    "Hanshin (Inner) 2000 m · Turf · Right",
+    "Chukyo 2000 m · Turf · Left"
+  ],
+  "tiebreaker_track": "Chukyo 1800 m · Dirt · Left · Spring · Rainy · Heavy",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Tokai Teio"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Seiun Sky"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Christmas Oguri Cap"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "domimoon",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Mr. C.B."
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Valentine Eishin Flash"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Yaeno Muteki"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Camping Taiki Shuttle"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Mejiro Palmer"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Kitasan Black"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Daitaku Helios"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "domimoon",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Mr. C.B."
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Valentine Eishin Flash"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Yaeno Muteki"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Kitasan Black"
+    },
+    {
+      "team_id": "domimoon",
+      "uma": "Nakayama Festa"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Daitaku Helios"
+    }
+  ]
+}

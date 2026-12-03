@@ -304,6 +304,28 @@ def match_folders(root: Path, config: dict, matches: list[dict]):
             yield possible[0], folder
 
 
+def draft_match(root: Path, match: dict, config: dict) -> dict:
+    """Use the published feeder winner when its result was imported by the Helper."""
+    if all(match['participants']):
+        return match
+    source = root / 'data' / 'companion' / 'approved-results.json'
+    if not source.exists():
+        return match
+    teams = {team['id']: team for team in config['teams']}
+    rounds = {m['id']: m['round'] for m in config['matches']}
+    finals = {m['siteMatchId']: m for m in (read_json(source).get('series') or {}).get('matches', [])
+              if m.get('status') == 'confirmed' and m.get('winnerId')}
+    participants = list(match['participants'])
+    for side, slot in enumerate(match['sources']):
+        parent = slot.get('winner_of')
+        final = finals.get(parent)
+        if participants[side] is None and final and final.get('siteRoundId') == rounds[parent]:
+            winner = final['winnerId']
+            if winner in {team['id'] for team in final['teams']}:
+                participants[side] = teams.get(winner)
+    return {**match, 'participants': participants}
+
+
 def build(root: Path, write=True) -> dict:
     root = root.resolve()
     config, control = load_setup(root)
@@ -321,7 +343,7 @@ def build(root: Path, write=True) -> dict:
             if m['draft_path']:
                 raise TournamentError(f"Multiple draft.json files for {m['id']}; keep one draft per matchup.")
             try:
-                m['draft'] = normalize_draft(read_json(draft_path), m)
+                m['draft'] = normalize_draft(read_json(draft_path), draft_match(root, m, config))
             except ValueError as exc:
                 raise TournamentError(f'{draft_path.relative_to(root)}: {exc}') from exc
             m['draft_path'] = draft_path.relative_to(root).as_posix()
@@ -552,6 +574,8 @@ def save_draft(root: Path, payload: dict) -> dict:
         raise TournamentError('Provide an audit reason (3–500 characters).')
     current = build(root, write=False)
     match = next((m for m in current['index']['matches'] if m['id'] == payload.get('match_id')), None)
+    if match:
+        match = draft_match(root, match, config)
     if not match or not all(match['participants']):
         raise TournamentError('Choose a match with two known opponents before saving its draft.')
     try:

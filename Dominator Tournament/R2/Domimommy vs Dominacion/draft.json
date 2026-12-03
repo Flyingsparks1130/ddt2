@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r2-m2",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "domimommy",
+      "track": "Nakayama (Inner) 3600 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Kyoto (Inner) 2000 m"
+    },
+    {
+      "team_id": "domimommy",
+      "track": "Nakayama (Outer) 2200 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Niigata (Outer) 1800 m"
+    },
+    {
+      "team_id": "domimommy",
+      "track": "Nakayama (Inner) 2000 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Kyoto (Outer) 3000 m"
+    },
+    {
+      "team_id": "domimommy",
+      "track": "Niigata 1800 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Hakodate 1800 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "domimommy",
+      "track": "Hakodate 1800 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Niigata 1800 m"
+    }
+  ],
+  "final_tracks": [
+    "Nakayama (Inner) 3600 m · Turf · Right",
+    "Kyoto (Inner) 2000 m · Turf · Right",
+    "Nakayama (Outer) 2200 m · Turf · Right",
+    "Niigata (Outer) 1800 m · Turf · Left",
+    "Nakayama (Inner) 2000 m · Turf · Right",
+    "Kyoto (Outer) 3000 m · Turf · Right"
+  ],
+  "tiebreaker_track": "Nakayama (Inner) 2500 m · Turf · Right · Winter · Sunny · Firm",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominacion",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Narita Taishin"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "domimommy",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Summer Special Week"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "New Year Satono Diamond"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Halloween Rice Shower"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Mr. C.B."
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Cheerleader Nice Nature"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominacion",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Summer Special Week"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "dominacion",
+      "uma": "Sakura Chiyono O"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Tokai Teio"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Symboli Rudolf"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Ballroom Seiun Sky"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominacion",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "New Year Satono Diamond"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Halloween Rice Shower"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Mr. C.B."
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Christmas Daiwa Scarlet"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Cheerleader Nice Nature"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Sakura Chiyono O"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Tokai Teio"
+    },
+    {
+      "team_id": "domimommy",
+      "uma": "Symboli Rudolf"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Ballroom Seiun Sky"
+    }
+  ]
+}
