@@ -47,12 +47,12 @@
     }
   ],
   "final_tracks": [
-    "Hanshin (Inner) 2000 m · Turf · Right",
-    "Hakodate 2000 m · Turf · Right",
-    "Hanshin (Outer) 2600 m · Turf · Right",
-    "Kyoto (Outer) 2200 m · Turf · Right",
-    "Sapporo 2000 m · Turf · Right",
-    "Tokyo 2500 m · Turf · Left"
+    "Hanshin (Inner) 2000 m · Turf · Right · Fall · Cloudy · Firm",
+    "Hakodate 2000 m · Turf · Right · Summer · Sunny · Good",
+    "Hanshin (Outer) 2600 m · Turf · Right · Fall · Sunny · Good",
+    "Kyoto (Outer) 2200 m · Turf · Right · Fall · Sunny · Firm",
+    "Sapporo 2000 m · Turf · Right · Winter · Snowy · Soft",
+    "Tokyo 2500 m · Turf · Left · Winter · Snowy · Soft"
   ],
   "tiebreaker_track": "Chukyo 1400 m · Turf · Left · Spring · Rainy · Soft",
   "uma_pre_bans": [
