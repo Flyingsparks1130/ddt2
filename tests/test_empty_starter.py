@@ -59,8 +59,7 @@ class UpcomingEventTests(unittest.TestCase):
                     self.assertEqual(draft['tiebreaker_track'], tiebreakers[match['id']])
                     self.assertEqual(len(draft['uma_bans']), 2)
                     self.assertEqual(len(draft['roster']), 0)
-                else:
-                    self.assertEqual(len(draft['track_vetoes']), 2)
+                self.assertEqual(len(draft['track_vetoes']), 2)
                 if match['round'] == 'R2':
                     self.assertEqual(draft['tiebreaker_track'], tiebreakers[match['id']])
                     if match['id'] == 'r2-m2':
@@ -73,6 +72,7 @@ class UpcomingEventTests(unittest.TestCase):
                         self.assertIn(season, ('Spring', 'Summer', 'Fall', 'Winter'))
                         self.assertIn(weather, ('Sunny', 'Cloudy', 'Rainy', 'Snowy'))
                         self.assertIn(going, ('Firm', 'Good', 'Soft', 'Heavy'))
+                if match['round'] in ('R2', 'R3'):
                     vetoes = {v['track'] for v in draft['track_vetoes']}
                     picks = [v['track'] for v in draft['track_picks'] if v['track'] not in vetoes]
                     self.assertCountEqual(picks, [t.split(' · ')[0] for t in draft['final_tracks']])
