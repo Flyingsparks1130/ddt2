@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T19:46:35Z",
+  "generated_at": "2026-12-04T17:25:36Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -4337,9 +4337,111 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r3-m1",
+        "status": "locked",
+        "track_pool": [],
+        "track_picks": [],
+        "track_vetoes": [],
+        "final_tracks": [
+          "Niigata (Outer) 2000 m · Turf · Left · Summer · Sunny · Firm",
+          "Tokyo 2100 m · Dirt · Left · Fall · Sunny · Firm",
+          "Hanshin 1800 m · Dirt · Right · Summer · Sunny · Firm",
+          "Morioka 2000 m · Dirt · Left · Spring · Sunny · Firm",
+          "Tokyo 2000 m · Turf · Left · Fall · Sunny · Firm",
+          "Hanshin 1400 m · Dirt · Right · Spring · Sunny · Firm"
+        ],
+        "tiebreaker_track": "Niigata (Inner) 1400 m · Turf · Left · Winter · Sunny · Firm",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominance",
+            "uma": "New Year Haru Urara"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Halloween Agnes Digital"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Copano Rickey"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Camping Taiki Shuttle"
+          }
+        ],
+        "uma_picks": [],
+        "uma_bans": [
+          {
+            "team_id": "dominacion",
+            "uma": "Agnes Digital"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Christmas Oguri Cap"
+          }
+        ],
+        "uma_additions": [],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominance",
+            "uma": "Maruzensky"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Taiki Shuttle"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Yamanin Zephyr"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Fantasy El Condor Pasa"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Wonder Acute"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Shinko Windy"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Gold City"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Halloween Rice Shower"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Sakura Chiyono O"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "Blessing: Godolphin Barb",
+        "external_match_id": "EA9635",
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R3/Dominance vs Dominacion/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -4350,12 +4452,123 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominance",
+            "uma": "New Year Haru Urara",
+            "variant_id": 105202,
+            "portrait": "assets/runners/105202.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Halloween Agnes Digital",
+            "variant_id": 101902,
+            "portrait": "assets/runners/101902.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Copano Rickey",
+            "variant_id": 109801,
+            "portrait": "assets/runners/109801.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Camping Taiki Shuttle",
+            "variant_id": 101002,
+            "portrait": "assets/runners/101002.webp"
+          }
+        ],
         "uma_picks": [],
-        "uma_bans": [],
+        "uma_bans": [
+          {
+            "team_id": "dominacion",
+            "uma": "Agnes Digital",
+            "variant_id": 101901,
+            "portrait": "assets/runners/101901.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          }
+        ],
         "uma_additions": [],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominance",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Taiki Shuttle",
+            "variant_id": 101001,
+            "portrait": "assets/runners/101001.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Yamanin Zephyr",
+            "variant_id": 107801,
+            "portrait": "assets/runners/107801.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Fantasy El Condor Pasa",
+            "variant_id": 101402,
+            "portrait": "assets/runners/101402.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Wonder Acute",
+            "variant_id": 110001,
+            "portrait": "assets/runners/110001.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Shinko Windy",
+            "variant_id": 104301,
+            "portrait": "assets/runners/104301.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Gold City",
+            "variant_id": 104001,
+            "portrait": "assets/runners/104001.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Halloween Rice Shower",
+            "variant_id": 103002,
+            "portrait": "assets/runners/103002.webp"
+          },
+          {
+            "team_id": "dominacion",
+            "uma": "Sakura Chiyono O",
+            "variant_id": 106901,
+            "portrait": "assets/runners/106901.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",
@@ -4385,9 +4598,111 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r3-m2",
+        "status": "locked",
+        "track_pool": [],
+        "track_picks": [],
+        "track_vetoes": [],
+        "final_tracks": [
+          "Tokyo 1400 m · Turf · Left · Summer · Sunny · Firm",
+          "Nakayama (Outer) 1600 m · Turf · Right · Winter · Snowy · Soft",
+          "Tokyo 1600 m · Turf · Left · Spring · Sunny · Firm",
+          "Nakayama (Inner) 2500 m · Turf · Right · Spring · Cloudy · Firm",
+          "Niigata (Outer) 1600 m · Turf · Left · Summer · Sunny · Good",
+          "Tokyo 2400 m · Turf · Left · Winter · Snowy · Soft"
+        ],
+        "tiebreaker_track": "Kawasaki 1600 m · Dirt · Left · Winter · Sunny · Good",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominator",
+            "uma": "Mejiro Palmer"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "King Halo (Cheerleader)"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Silence Suzuka"
+          }
+        ],
+        "uma_picks": [],
+        "uma_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Camping Taiki Shuttle"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Oguri Cap"
+          }
+        ],
+        "uma_additions": [],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominator",
+            "uma": "Seeking the Pearl"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Nishino Flower"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Bamboo Memory"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Aston Machan"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Curren Chan"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Sakura Bakushin O"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Narita Taishin"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Mr. C.B."
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "Blessing: Darley Arabian",
+        "external_match_id": "VMRFCS",
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R3/Dominator vs Dominant H/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -4398,12 +4713,123 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominator",
+            "uma": "Mejiro Palmer",
+            "variant_id": 106401,
+            "portrait": "assets/runners/106401.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "King Halo (Cheerleader)",
+            "variant_id": 106102,
+            "portrait": "assets/runners/106102.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Silence Suzuka",
+            "variant_id": 100201,
+            "portrait": "assets/runners/100201.webp"
+          }
+        ],
         "uma_picks": [],
-        "uma_bans": [],
+        "uma_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Camping Taiki Shuttle",
+            "variant_id": 101002,
+            "portrait": "assets/runners/101002.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          }
+        ],
         "uma_additions": [],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominator",
+            "uma": "Seeking the Pearl",
+            "variant_id": 104201,
+            "portrait": "assets/runners/104201.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Nishino Flower",
+            "variant_id": 105101,
+            "portrait": "assets/runners/105101.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Bamboo Memory",
+            "variant_id": 105301,
+            "portrait": "assets/runners/105301.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Aston Machan",
+            "variant_id": 108701,
+            "portrait": "assets/runners/108701.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Curren Chan",
+            "variant_id": 103801,
+            "portrait": "assets/runners/103801.webp"
+          },
+          {
+            "team_id": "dominator",
+            "uma": "Sakura Bakushin O",
+            "variant_id": 104101,
+            "portrait": "assets/runners/104101.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Narita Taishin",
+            "variant_id": 105001,
+            "portrait": "assets/runners/105001.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Mr. C.B.",
+            "variant_id": 105701,
+            "portrait": "assets/runners/105701.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",

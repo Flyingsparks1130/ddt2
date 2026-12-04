@@ -374,5 +374,33 @@
   "Zenno Rob Roy": {
     "variant_id": 104701,
     "portrait": "assets/runners/104701.webp"
+  },
+  "New Year Haru Urara": {
+    "variant_id": 105202,
+    "portrait": "assets/runners/105202.webp"
+  },
+  "Yamanin Zephyr": {
+    "variant_id": 107801,
+    "portrait": "assets/runners/107801.webp"
+  },
+  "Wonder Acute": {
+    "variant_id": 110001,
+    "portrait": "assets/runners/110001.webp"
+  },
+  "Shinko Windy": {
+    "variant_id": 104301,
+    "portrait": "assets/runners/104301.webp"
+  },
+  "Seeking the Pearl": {
+    "variant_id": 104201,
+    "portrait": "assets/runners/104201.webp"
+  },
+  "Curren Chan": {
+    "variant_id": 103801,
+    "portrait": "assets/runners/103801.webp"
+  },
+  "Sakura Bakushin O": {
+    "variant_id": 104101,
+    "portrait": "assets/runners/104101.webp"
   }
 }

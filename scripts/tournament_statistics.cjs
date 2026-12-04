@@ -14,9 +14,9 @@ function distribution(values,width=100){
 function draftStatistics(matches,portraits,cards=[]){
  const locked=matches.map(m=>m.draft).filter(d=>d?.status==='locked');
  const outfits=new Map(cards.map(c=>[String(c.card_id),c]));
- function umaRanking(fields){
+ function umaRanking(entries){
   const counts=new Map(),labels=new Map();
-  for(const d of locked)for(const field of fields)for(const pick of d[field]||[]){
+  for(const d of locked)for(const pick of entries(d)){
    const portrait=portraits[pick.uma],id=String(portrait?.variant_id||pick.uma),card=outfits.get(id);
    add(counts,id);
    if(!labels.has(id))labels.set(id,{name:card?.character_name||pick.uma,outfit:card?.outfit_name||'',image:portrait?.portrait||null});
@@ -44,7 +44,10 @@ function draftStatistics(matches,portraits,cards=[]){
   countCourse('reserve',d.tiebreaker_track);
  }
  return {matches:locked.length,distances,
-  umas:{picks:umaRanking(['uma_picks','uma_additions']),eligible:umaRanking(['uma_selections']),prebans:umaRanking(['uma_pre_bans']),vetoes:umaRanking(['uma_bans'])},
+  umas:{picks:umaRanking(d=>d.uma_picks?.length || d.uma_additions?.length
+    ? [...(d.uma_picks||[]),...(d.uma_additions||[])]
+    : [...(d.uma_selections||[]),...(d.uma_bans||[])]),
+   eligible:umaRanking(d=>d.uma_selections||[]),prebans:umaRanking(d=>d.uma_pre_bans||[]),vetoes:umaRanking(d=>d.uma_bans||[])},
   tracks:Object.fromEntries(Object.entries(tracks).map(([k,v])=>[k,ranking(v)]))};
 }
 function compute(index,docs,catalogues={}){
