@@ -90,5 +90,49 @@
       "team_id": "dominacion",
       "uma": "Sakura Chiyono O"
     }
+  ],
+  "track_picks": [
+    {
+      "team_id": "dominance",
+      "track": "Nakayama (Outer) 1600 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Tokyo 2100 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Niigata (Outer) 2000 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Morioka 2000 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Hanshin 1800 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Hanshin 1400 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Tokyo 2000 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Hanshin (Inner) 3000 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominance",
+      "track": "Hanshin (Inner) 3000 m"
+    },
+    {
+      "team_id": "dominacion",
+      "track": "Nakayama (Outer) 1600 m"
+    }
   ]
 }

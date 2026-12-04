@@ -90,5 +90,49 @@
       "team_id": "dominant-h",
       "uma": "Mr. C.B."
     }
+  ],
+  "track_picks": [
+    {
+      "team_id": "dominator",
+      "track": "Tokyo 1400 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Nakayama (Outer) 1600 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Chukyo 1200 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Tokyo 1600 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Nakayama (Inner) 2500 m"
+    },
+    {
+      "team_id": "dominator",
+      "track": "Niigata (Outer) 1600 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Tokyo 2400 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominator",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Chukyo 1200 m"
+    }
   ]
 }

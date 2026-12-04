@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T17:25:36Z",
+  "generated_at": "2026-12-04T17:59:13Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -4342,8 +4342,50 @@
         "match_id": "r3-m1",
         "status": "locked",
         "track_pool": [],
-        "track_picks": [],
-        "track_vetoes": [],
+        "track_picks": [
+          {
+            "team_id": "dominance",
+            "track": "Nakayama (Outer) 1600 m"
+          },
+          {
+            "team_id": "dominacion",
+            "track": "Tokyo 2100 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Niigata (Outer) 2000 m"
+          },
+          {
+            "team_id": "dominacion",
+            "track": "Morioka 2000 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Hanshin 1800 m"
+          },
+          {
+            "team_id": "dominacion",
+            "track": "Hanshin 1400 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Tokyo 2000 m"
+          },
+          {
+            "team_id": "dominacion",
+            "track": "Hanshin (Inner) 3000 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "dominance",
+            "track": "Hanshin (Inner) 3000 m"
+          },
+          {
+            "team_id": "dominacion",
+            "track": "Nakayama (Outer) 1600 m"
+          }
+        ],
         "final_tracks": [
           "Niigata (Outer) 2000 m · Turf · Left · Summer · Sunny · Firm",
           "Tokyo 2100 m · Dirt · Left · Fall · Sunny · Firm",
@@ -4603,8 +4645,50 @@
         "match_id": "r3-m2",
         "status": "locked",
         "track_pool": [],
-        "track_picks": [],
-        "track_vetoes": [],
+        "track_picks": [
+          {
+            "team_id": "dominator",
+            "track": "Tokyo 1400 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Nakayama (Outer) 1600 m"
+          },
+          {
+            "team_id": "dominator",
+            "track": "Chukyo 1200 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Hanshin (Outer) 2600 m"
+          },
+          {
+            "team_id": "dominator",
+            "track": "Tokyo 1600 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Nakayama (Inner) 2500 m"
+          },
+          {
+            "team_id": "dominator",
+            "track": "Niigata (Outer) 1600 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Tokyo 2400 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "dominator",
+            "track": "Hanshin (Outer) 2600 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Chukyo 1200 m"
+          }
+        ],
         "final_tracks": [
           "Tokyo 1400 m · Turf · Left · Summer · Sunny · Firm",
           "Nakayama (Outer) 1600 m · Turf · Right · Winter · Snowy · Soft",
