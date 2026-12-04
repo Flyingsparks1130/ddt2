@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "match_id": "r3-m1",
+  "status": "locked",
+  "external_match_id": "EA9635",
+  "notes": "Blessing: Godolphin Barb",
+  "final_tracks": [
+    "Niigata (Outer) 2000 m · Turf · Left · Summer · Sunny · Firm",
+    "Tokyo 2100 m · Dirt · Left · Fall · Sunny · Firm",
+    "Hanshin 1800 m · Dirt · Right · Summer · Sunny · Firm",
+    "Morioka 2000 m · Dirt · Left · Spring · Sunny · Firm",
+    "Tokyo 2000 m · Turf · Left · Fall · Sunny · Firm",
+    "Hanshin 1400 m · Dirt · Right · Spring · Sunny · Firm"
+  ],
+  "tiebreaker_track": "Niigata (Inner) 1400 m · Turf · Left · Winter · Sunny · Firm",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominance",
+      "uma": "New Year Haru Urara"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Halloween Agnes Digital"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Copano Rickey"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Camping Taiki Shuttle"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominacion",
+      "uma": "Agnes Digital"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Christmas Oguri Cap"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominance",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Taiki Shuttle"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Yamanin Zephyr"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Fantasy El Condor Pasa"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Wonder Acute"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Shinko Windy"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Gold City"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Halloween Rice Shower"
+    },
+    {
+      "team_id": "dominacion",
+      "uma": "Sakura Chiyono O"
+    }
+  ]
+}

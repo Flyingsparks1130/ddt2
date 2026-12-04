@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "match_id": "r3-m2",
+  "status": "locked",
+  "external_match_id": "VMRFCS",
+  "notes": "Blessing: Darley Arabian",
+  "final_tracks": [
+    "Tokyo 1400 m · Turf · Left · Summer · Sunny · Firm",
+    "Nakayama (Outer) 1600 m · Turf · Right · Winter · Snowy · Soft",
+    "Tokyo 1600 m · Turf · Left · Spring · Sunny · Firm",
+    "Nakayama (Inner) 2500 m · Turf · Right · Spring · Cloudy · Firm",
+    "Niigata (Outer) 1600 m · Turf · Left · Summer · Sunny · Good",
+    "Tokyo 2400 m · Turf · Left · Winter · Snowy · Soft"
+  ],
+  "tiebreaker_track": "Kawasaki 1600 m · Dirt · Left · Winter · Sunny · Good",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominator",
+      "uma": "Mejiro Palmer"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "King Halo (Cheerleader)"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Silence Suzuka"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Camping Taiki Shuttle"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Oguri Cap"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominator",
+      "uma": "Seeking the Pearl"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Nishino Flower"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Bamboo Memory"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Aston Machan"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Curren Chan"
+    },
+    {
+      "team_id": "dominator",
+      "uma": "Sakura Bakushin O"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Narita Taishin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Mr. C.B."
+    }
+  ]
+}
