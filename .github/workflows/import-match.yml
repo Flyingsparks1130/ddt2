@@ -1,11 +1,8 @@
 name: Import approved match
 on:
-  workflow_dispatch:
-    inputs:
-      filename:
-        description: Filename of the Helper ZIP uploaded to the imports folder
-        required: true
-        type: string
+  push:
+    branches: [main]
+    paths: ['imports/*.[zZ][iI][pP]']
 permissions:
   contents: write
   actions: write
@@ -20,11 +17,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
       - name: Read the approved match ZIP
         env:
-          FILENAME: ${{ inputs.filename }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        shell: bash
         run: |
-          python scripts/import_match_zip.py "$FILENAME"
+          git diff --no-renames --name-only --diff-filter=AM -z "$BEFORE" "$AFTER" -- imports/ > "$RUNNER_TEMP/import-paths"
+          while IFS= read -r -d '' path; do
+            if [[ "$path" =~ ^imports/[^/]+\.[zZ][iI][pP]$ ]]; then
+              python scripts/import_match_zip.py "${path#imports/}"
+            fi
+          done < "$RUNNER_TEMP/import-paths"
       - name: Validate site
         run: |
           node scripts/companion_bridge.cjs check
