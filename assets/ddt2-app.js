@@ -28,8 +28,45 @@
  const matchURL=(m,view='results')=>`archive.html?${new URLSearchParams({round:m.round,match:m.id,view})}`;
  const lineup=m=>(m.lineup?.length?m.lineup:m.draft_lineup?.length?m.draft_lineup:m.draft?.roster||[]).filter(p=>!p.benched);
  function art(row){return global.UmaRaceArt?global.UmaRaceArt.figure(row):'<span class="uma-art-placeholder" aria-label="Character artwork unavailable">◇</span>';}
- function match(m,view,teamArtwork,roundSchedule){return `<a class="season-match" data-match-id="${esc(m.id)}" href="${esc(matchURL(m,view))}"><div class="season-match-meta"><span>${esc(matchLabel(m.id))}</span><span class="match-status">${status(m,roundSchedule,view)}</span></div><div class="season-match-sides">${(m.participants||[]).map((team,i)=>`<section data-club-id="${esc(team?.id)}" class="${Matchday.outcome(m,team)}"><span class="season-team-label">${team?Matchday.teamCrest(team.id,teamArtwork):''}${esc(team?.name||(m.sources?.[i]?.winner_of?'Winner of '+matchLabel(m.sources[i].winner_of):'To be confirmed'))}${Matchday.winMark(Matchday.outcome(m,team))}</span>${team && m.scores?.[team.id]!=null && (m.winner_id || m.status==='in_progress' || Object.values(m.scores).some(Number))?`<strong class="season-score">${esc(m.scores[team.id])}</strong>`:''}</section>`).join('<span class="season-vs">VS</span>')}</div><div class="season-match-bottom">${view==='draft'?'Match Draft':'Match Details'} <span>↗</span></div></a>`;}
- function home(d){const prize=d.event.prize;return `<section class="season-home-hero"><div class="season-home-copy"><p class="season-eyebrow">Dominator Network</p><div class="season-title-art" aria-label="DDT2">DDT<span>2</span></div><h1 tabindex="-1">Who Will Dominate?</h1><p class="season-home-description">${d.event.start_date?`Starts <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>`:"Dominator Draft Tournament 2"}</p><div class="season-home-actions"><a class="season-button" href="bracket.html">Tournament Bracket <span>↗</span></a><a class="season-text-link" href="teams.html">Participating Teams <span>→</span></a></div></div></section>${Matchday.hub(d)}${Guide.invitation()}<section class="season-section"><div class="season-section-top"><h2>Tournament</h2></div><div class="season-entry-grid">${[['bracket','Tournament Bracket','Round structure, matchups and official results.'],['clubs','Participating Teams','Team rosters, selected Umas and submitted builds.'],['stats','Tournament Stats','Team standings, race performance and draft statistics.']].map(([key,title,copy])=>`<a class="season-entry" href="${key==='clubs'?'teams':key}.html">${icon(key)}<h3>${title}</h3><p>${copy}</p><b aria-hidden="true">↗</b></a>`).join('')}</div></section><section class="season-announcements"><div><h2>Announcements</h2><p>${d.event.start_date?`DDT2 begins <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>. Match times will be announced here.`:"Team registration and the match schedule will be announced here."}</p></div><div class="season-prize"><strong>${prize.count}</strong><div><h3>Discord Nitro Prizes</h3><p>Prize allocation will be announced with the tournament rules.</p></div></div></section>`;}
+ function match(m,view,teamArtwork,roundSchedule,finalists=[]){return `<a class="season-match${m.round==='R4'&&m.participants?.every(t=>t?.id)?' gf-match':''}" data-match-id="${esc(m.id)}" href="${esc(matchURL(m,view))}"><div class="season-match-meta"><span>${esc(matchLabel(m.id))}</span><span class="match-status">${status(m,roundSchedule,view)}</span></div><div class="season-match-sides">${(m.participants||[]).map((team,i)=>`<section data-club-id="${esc(team?.id)}" class="${Matchday.outcome(m,team)}${finalists.includes(team?.id)?' gf-path':''}"><span class="season-team-label">${team?Matchday.teamCrest(team.id,teamArtwork):''}${esc(team?.name||(m.sources?.[i]?.winner_of?'Winner of '+matchLabel(m.sources[i].winner_of):'To be confirmed'))}${Matchday.winMark(Matchday.outcome(m,team))}</span>${team && m.scores?.[team.id]!=null && (m.winner_id || m.status==='in_progress' || Object.values(m.scores).some(Number))?`<strong class="season-score">${esc(m.scores[team.id])}</strong>`:''}</section>`).join('<span class="season-vs">VS</span>')}</div><div class="season-match-bottom">${view==='draft'?'Match Draft':'Match Details'} <span>↗</span></div></a>`;}
+
+ const finalistArt={111501:'orfevre',106401:'mejiro-palmer'};
+ const finalCrown='<svg class="gf-crown" aria-hidden="true" viewBox="0 0 64 46" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l16 11L32 4l11 19 16-11-8 25H13zM14 42h36"/><path d="m28 25 4-6 4 6-4 6z"/></svg>';
+ function championship(index){
+  return index.matches.find(m=>m.round==='R4' && m.participants?.length===2 && m.participants.every(t=>t?.id));
+ }
+ function finalPoster(d,m,onHome){
+  const dates=d.event.round_schedule?.[m.round]||{};
+  const winner=m.participants.find(t=>t.id===m.winner_id);
+  const scored=winner||m.status==='in_progress'||Object.values(m.scores||{}).some(Number);
+  const sides=m.participants.map((t,i)=>{
+   const artName=finalistArt[d.event.team_artwork?.[t.id]?.card];
+   const portrait=artName?`<img class="gf-art" src="assets/ddt2/${artName}.webp" alt="" fetchpriority="high">`:Matchday.teamCrest(t.id,d.event.team_artwork);
+   return `<div class="gf-side gf-side-${i} ${Matchday.outcome(m,t)}">${portrait}<div class="gf-name"><a href="team.html?id=${encodeURIComponent(t.id)}">${esc(t.name)}</a>${scored&&m.scores?.[t.id]!=null?`<b>${esc(m.scores[t.id])}</b>`:''}</div></div>`;
+  });
+  const when=[['draft','Draft'],['races','Races']].filter(([k])=>dates[k]).map(([k,label])=>`<span>${label} <time datetime="${esc(dates[k])}">${shortDate.format(new Date(dates[k]))}</time></span>`).join('');
+  return `<section class="gf-poster" aria-label="Grand Final matchup"><div class="gf-stage">${sides[0]}<div class="gf-title">${finalCrown}<p>Dominator Draft Tournament 2</p><h1 tabindex="-1">Grand <em>Final</em></h1>${winner?`<strong class="gf-champion">Champion · ${esc(winner.name)}</strong>`:'<span class="gf-vs" aria-label="versus">VS</span>'}</div>${sides[1]}</div><div class="gf-bar"><div class="gf-dates">${when}</div>${onHome?`<a class="season-button" href="${esc(matchURL(m))}">View Grand Final <span aria-hidden="true">↗</span></a>`:'<a class="season-text-link" href="bracket.html#draw-R4">Tournament Bracket ↗</a>'}</div></section>`;
+ }
+ function finalRoad(d,m){
+  const names={R2:'Quarterfinal',R3:'Semifinal'};
+  const teams=m.participants.map(t=>{
+   const wins=d.index.matches.filter(r=>names[r.round]&&r.winner_id===t.id).sort((a,b)=>a.round.localeCompare(b.round));
+   const links=wins.map(r=>{
+    const opponent=r.participants.find(o=>o&&o.id!==t.id);
+    if(!opponent)return '';
+    const score=r.scores?.[t.id]!=null&&r.scores?.[opponent.id]!=null?`${r.scores[t.id]}–${r.scores[opponent.id]}`:'Win';
+    return `<a href="${esc(matchURL(r))}"><small>${names[r.round]}</small><span>vs ${esc(opponent.name)}</span><b>${esc(score)}</b><i aria-hidden="true">↗</i></a>`;
+   }).join('');
+   return links?`<article><h3>${Matchday.teamCrest(t.id,d.event.team_artwork)}${esc(t.name)}</h3>${links}</article>`:'';
+  }).join('');
+  return teams?`<section class="gf-road"><header><h2>Road to the Final</h2><a class="season-text-link" href="bracket.html">Full bracket ↗</a></header><div>${teams}</div></section>`:'';
+ }
+
+
+ function home(d){
+  const final=championship(d.index);
+  if(final)return finalPoster(d,final,true)+finalRoad(d,final)+Matchday.hub(d)+Guide.invitation();
+  const prize=d.event.prize;return `<section class="season-home-hero"><div class="season-home-copy"><p class="season-eyebrow">Dominator Network</p><div class="season-title-art" aria-label="DDT2">DDT<span>2</span></div><h1 tabindex="-1">Who Will Dominate?</h1><p class="season-home-description">${d.event.start_date?`Starts <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>`:"Dominator Draft Tournament 2"}</p><div class="season-home-actions"><a class="season-button" href="bracket.html">Tournament Bracket <span>↗</span></a><a class="season-text-link" href="teams.html">Participating Teams <span>→</span></a></div></div></section>${Matchday.hub(d)}${Guide.invitation()}<section class="season-section"><div class="season-section-top"><h2>Tournament</h2></div><div class="season-entry-grid">${[['bracket','Tournament Bracket','Round structure, matchups and official results.'],['clubs','Participating Teams','Team rosters, selected Umas and submitted builds.'],['stats','Tournament Stats','Team standings, race performance and draft statistics.']].map(([key,title,copy])=>`<a class="season-entry" href="${key==='clubs'?'teams':key}.html">${icon(key)}<h3>${title}</h3><p>${copy}</p><b aria-hidden="true">↗</b></a>`).join('')}</div></section><section class="season-announcements"><div><h2>Announcements</h2><p>${d.event.start_date?`DDT2 begins <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>. Match times will be announced here.`:"Team registration and the match schedule will be announced here."}</p></div><div class="season-prize"><strong>${prize.count}</strong><div><h3>Discord Nitro Prizes</h3><p>Prize allocation will be announced with the tournament rules.</p></div></div></section>`;}
  function bracket(d) {
   const {rounds, matches, teams} = d.index;
   const heading = head('Tournament Bracket',
@@ -38,12 +75,13 @@
    state('bracket', 'Bracket Not Confirmed', 'The draw, rounds and matchups have not been announced.') +
    '</div>';
   const titles = {R1:'Round 1', R2:'Round 2 / Quarterfinals', R3:'Semifinals', R4:'Grand Final'};
-  const shortcuts = rounds.map(r => `<a href="#draw-${esc(r.id)}">${esc(r.name || r.id)}</a>`).join('');
+  const finalists=championship(d.index)?.participants.map(t=>t.id)||[];
+  const shortcuts = rounds.map(r => `<a href="#draw-${esc(r.id)}" class="${r.id==='R4'&&finalists.length?'gf-jump':''}">${esc(r.name || r.id)}</a>`).join('');
   const columns = rounds.map(r => {
    const fixtures = matches.filter(m => m.round === r.id);
    return `<section class="season-bracket-round" id="draw-${esc(r.id)}">
     <header><h2>${esc(titles[r.id] || r.name || r.id)}</h2></header>
-    <div class="draw-fixtures">${fixtures.map(m => match(m,undefined,d.event.team_artwork,d.event.round_schedule)).join('') || '<p>No matches scheduled.</p>'}</div>
+    <div class="draw-fixtures">${fixtures.map(m => match(m,undefined,d.event.team_artwork,d.event.round_schedule,finalists)).join('') || '<p>No matches scheduled.</p>'}</div>
    </section>`;
   }).join('');
   return heading + `<div class="draw-toolbar">${Matchday.bracketTools(d)}<a class="season-text-link" href="tracks.html">Matches ↗</a></div>
@@ -58,7 +96,9 @@
  function matches(d){
   const view=d.params.get('view')==='draft'?'draft':'results';
   const tabs=matchTabs(view,'tracks.html','tracks.html?view=draft');
-  const cards=d.index.matches.map(m=>match(m,view,d.event.team_artwork,d.event.round_schedule));
+  const final=championship(d.index);
+  const fixtures=final?[final,...d.index.matches.filter(m=>m!==final)]:d.index.matches;
+  const cards=fixtures.map(m=>match(m,view,d.event.team_artwork,d.event.round_schedule));
   return head('Matches')+tabs+(cards.length?`<div class="season-match-grid">${cards.join('')}</div>`:'<p class="season-no-data">No matches announced.</p>');
  }
  function members(d,id){return d.index.team_rosters?.[id]?.members||d.index.club_rosters?.[id]?.members||[];}
@@ -340,7 +380,11 @@
   const details=[esc(matchLabel(m.id)),status(m,d.event.round_schedule,view)];
   if(m.draft?.external_match_id)details.push('Match ID '+esc(m.draft.external_match_id));
   if(m.draft?.notes)details.push(esc(m.draft.notes));
-  return head('Match Details',details.join(' · '))+matchTabs(view,matchURL(m),matchURL(m,'draft'))+Matchday.entrance(d,m)+
+  const final=m===championship(d.index);
+  const title=final?finalPoster(d,m,false)+(details.length>2?'<p>'+details.slice(2).join(' · ')+'</p>':''):head('Match Details',details.join(' · '));
+  const panels=title+matchTabs(view,matchURL(m),matchURL(m,'draft'))+(final?'':Matchday.entrance(d,m));
+  if(final)return panels+(view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+individualPoints(d,[m])+(lineup(m).length?`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`:''))+finalRoad(d,m);
+  return panels+
    (view==='draft'?draftBoard(m,d.event.team_artwork):results(m)+individualPoints(d,[m])+`<section class="season-section"><h2>Lineups</h2>${Matchday.lineups(d,m)}</section>`);
  }
  const views={home,bracket,tracks:matches,clubs,club,stats,rules,archive};
