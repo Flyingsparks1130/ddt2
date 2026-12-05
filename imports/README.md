@@ -1,1 +1,1 @@
-Upload the original Helper match ZIP here. In Actions, open **Import approved match**, choose **Run workflow**, and enter its filename including .zip.
+Open [Upload files](https://github.com/Flyingsparks1130/ddt2/upload/main/imports), choose the original Helper match ZIP, and commit it to main as the repository owner. The upload starts **Import approved match** automatically. Check its progress in [Actions](https://github.com/Flyingsparks1130/ddt2/actions/workflows/import-match.yml).
