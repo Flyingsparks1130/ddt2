@@ -195,3 +195,20 @@ console.log('DDT2 views: twelve full team rosters, confirmed bracket and pending
  assert.equal(document.body.dataset.section,'rules');assert.equal(location.hash,'#draft-process');
  console.log('Navigation: same-page anchors, direct section links, cross-page section links and reduced motion passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const participants=[{id:'dominance',name:'Dominance'},{id:'dominant-h',name:'Dominant H'}];
+ const final={...data.index.matches.find(m=>m.round==='R4'),participants,status:'ready',scores:null};
+ const page={...data,index:{...data.index,matches:[...data.index.matches.filter(m=>m.round!=='R4'),final]}};
+ const poster=UI.views.home(page);
+ assert.match(poster,/View Grand Final/);
+ assert.match(poster,/orfevre.webp/);
+ assert.match(poster,/mejiro-palmer.webp/);
+ assert.doesNotMatch(poster,/Champion ·/);
+ assert.match(UI.views.tracks(page),/data-match-id="r4-m1"[\s\S]*data-match-id="r1-m1"/);
+ final.scores={dominance:25,'dominant-h':17};
+ assert.doesNotMatch(UI.views.home(page),/Champion ·/);
+ final.winner_id='dominance';
+ assert.match(UI.views.home(page),/Champion · Dominance/);
+ assert.match(UI.views.home(page),/gf-side-1 result-loser/);
+}

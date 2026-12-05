@@ -407,3 +407,50 @@ img.team-crest.profile-uma-icon {
 .profile-points tbody tr:last-child :is(th,td){border-bottom:0}
 .profile-points .matchday-dq{text-decoration:none;font-size:11px}
 @media(max-width:600px){#player-points .player-points-table table{min-width:0}#player-points .player-points-table :is(th,td){padding:9px 4px}}
+
+/* Grand Final match poster and the two qualifying paths. */
+body:has(.gf-poster) .season-scene {display:none}
+.gf-poster {margin:22px 0 24px;border:1px solid #ae8754;background:#24151f;color:#fff3df;isolation:isolate}
+.gf-stage {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr;height:clamp(350px,33vw,460px);background:radial-gradient(ellipse at 16% 12%,#af5140,transparent 46%),radial-gradient(ellipse at 92% 10%,#665181,transparent 46%),linear-gradient(112deg,#501e28,#24131e 46%,#211728 61%,#3d304d)}
+.gf-stage::before {content:"";position:absolute;inset:-26% -6%;z-index:-1;transform:rotate(-14deg);background:repeating-radial-gradient(ellipse at 50% 115%,transparent 0 59px,#efd3a323 60px 61px,transparent 62px 78px);pointer-events:none}
+.gf-stage::after {content:"";position:absolute;inset:9px;border:1px solid #f7dcaa55;z-index:2;pointer-events:none}
+.gf-title {z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;color:#ffebbc}
+.gf-title p,.gf-vs,.gf-dates span,.gf-road small {text-transform:uppercase;letter-spacing:.13em;font:bold 11px/1.4 Arial,sans-serif}
+.gf-title p {letter-spacing:.18em;margin:14px 0 10px}
+.gf-crown {width:54px;height:40px;color:#ffda84;filter:drop-shadow(0 2px 8px #32191f)}
+.gf-title h1 {font:700 clamp(72px,7.7vw,116px)/.79 var(--display);letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 5px 18px #29101d66}
+.gf-title h1 em {display:block;font-style:normal;color:#edc375}
+.gf-vs,.gf-champion {display:flex;gap:10px;align-items:center;margin-top:24px;color:#f9d995}
+.gf-vs::before,.gf-vs::after {content:"";width:26px;border-top:1px solid #cba769}
+.gf-side {position:relative;min-width:0;isolation:isolate;overflow:hidden}
+.gf-side::after {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#21111de8,transparent 32%);pointer-events:none}
+.gf-art {z-index:-2;position:absolute;left:50%;top:-6%;transform:translateX(-50%);height:162%;width:auto;max-width:none;filter:drop-shadow(5px 8px 8px #23131d66)}
+.gf-name {position:absolute;bottom:22px;inset-inline:3px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font:700 clamp(26px,3.7vw,62px)/1 var(--display);text-shadow:0 2px 6px #210e1a}
+.gf-name a:hover {text-decoration:underline}.gf-name b,.gf-champion {color:#ffdc86}
+.gf-side.result-loser .gf-art {filter:grayscale(1);opacity:.68}
+.gf-bar,.gf-road header {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gf-bar {padding:13px 26px;border-top:1px solid #a08255;background:#22171e}
+.gf-dates {display:flex;gap:26px}.gf-dates span {color:#d1b7a3}.gf-dates time {color:#fff0ce;font:700 22px/1.2 var(--display);text-transform:none;letter-spacing:0;margin-left:5px}
+.gf-bar .season-button {min-height:44px;padding:8px 20px}
+.gf-road {margin:28px 0}.gf-road header {margin-bottom:12px}.gf-road h2 {font:700 clamp(28px,3vw,42px)/1 var(--display)}
+.gf-road>div {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gf-road article {background:#231b22;border:1px solid var(--line);border-top:2px solid #cb9d72;padding:12px 20px}.gf-road article+article {border-top-color:#b29ac1}
+.gf-road h3 {display:flex;align-items:center;gap:8px;font:700 24px/1.2 var(--display);margin-bottom:7px}.gf-road .team-crest {width:30px;height:30px;object-fit:contain}
+.gf-road article a {display:grid;grid-template-columns:100px 1fr auto auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0;color:#f3e9df}
+.gf-road small {font-size:10px;color:#d5b998}.gf-road b {color:#f8d69b}.gf-road i {color:#d6b779;font-style:normal}.gf-road a:hover span {text-decoration:underline}
+.season-match.gf-match {border-color:#d7ac67;background:linear-gradient(115deg,#352229,#483240)}
+.gf-match .season-match-meta>span:first-child::before,.gf-jump::before {content:"♛";color:#f8d68e;margin-right:.45em}
+.draw-fixtures .gf-path {box-shadow:inset 3px 0 #dfb66d}
+.season-match-grid>.gf-match:first-child {grid-column:1/-1}
+@media(max-width:700px){
+ .gf-poster {margin:12px 0 18px}
+ .gf-stage {grid-template:108px 215px / 1fr 1fr;height:auto}
+ .gf-title {grid-area:1/1/2/3;justify-content:end;padding-bottom:6px}
+ .gf-title h1 {font-size:clamp(42px,12vw,72px);line-height:.95}.gf-title h1 em {display:inline}
+ .gf-title p {font-size:8px;margin:5px 0 4px}.gf-crown {height:22px;width:34px}
+ .gf-vs {position:absolute;top:200px;left:50%;transform:translateX(-50%);margin:0;font-size:10px;gap:0;background:#291c25;border:1px solid #977952;border-radius:50%;width:29px;height:29px;justify-content:center}.gf-vs::before,.gf-vs::after {display:none}
+ .gf-champion {font-size:11px;margin:4px 0 0}.gf-side-0 {grid-area:2/1}.gf-side-1 {grid-area:2/2}.gf-name {font-size:clamp(24px,6.8vw,38px);bottom:14px}
+ .gf-bar {padding:12px;flex-wrap:wrap;justify-content:center;gap:10px}.gf-dates {justify-content:center;gap:18px}.gf-dates span {font-size:10px}.gf-dates time {font-size:19px}
+ .gf-bar .season-button {width:100%;justify-content:center}.gf-road>div {grid-template-columns:1fr;gap:10px}
+ .gf-road {margin:22px 0}.gf-road article {padding:10px 13px}.gf-road article a {grid-template-columns:90px 1fr auto auto;gap:5px}
+}
