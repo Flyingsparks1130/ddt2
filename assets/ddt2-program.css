@@ -178,6 +178,36 @@ body[data-section=club] .matchday-club-toolbar { padding-bottom: 16px; margin-bo
 .season-heading h1 .team-crest { display: inline-block; }
 .season-match-grid .season-vs { top: 50%; transform: translate(-50%,-50%); font-size: 14px; }
 .season-match-grid .season-match-sides > section:last-child { padding-left: 22px; }
+
+/* Fit the matchup to its card, including cards beside the player points table. */
+.season-match-grid .season-match {
+  container: fixture / inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.season-match-grid .season-match-bottom { margin-top: auto; }
+@container fixture (max-width: 460px) {
+  .season-match-grid .season-match-sides { display: block; }
+  .season-match-grid .season-match-sides > section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
+  }
+  .season-match-grid .season-match-sides > section:last-child {
+    padding-left: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .season-match-grid .season-team-label {
+    overflow-wrap: normal;
+    font-size: 21px;
+  }
+  .season-match-grid .season-score { font-size: 28px; font-variant-numeric: tabular-nums; }
+  .season-match-grid .season-vs { display: none; }
+}
 @media (max-width: 600px) {
   .matchday-contender,.matchday-contender > div { min-width: 0; max-width: 100%; }
   .matchday-contender a,.matchday-contender > div > span { overflow-wrap: anywhere; font-size: clamp(18px,5.5vw,27px); }
