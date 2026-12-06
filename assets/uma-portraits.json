@@ -402,5 +402,9 @@
   "Sakura Bakushin O": {
     "variant_id": 104101,
     "portrait": "assets/runners/104101.webp"
+  },
+  "Tosen Jordan": {
+    "variant_id": 104801,
+    "portrait": "assets/runners/104801.webp"
   }
 }

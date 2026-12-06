@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_id": "r4-m1",
+  "status": "locked",
+  "track_picks": [
+    {
+      "team_id": "dominance",
+      "track": "Hanshin (Inner) 2000 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Tokyo 2500 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Kyoto (Outer) 2200 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Tokyo 2300 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Hanshin (Outer) 2600 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Hanshin (Outer) 2400 m"
+    },
+    {
+      "team_id": "dominance",
+      "track": "Hanshin (Inner) 1400 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Nakayama (Inner) 2500 m"
+    }
+  ],
+  "track_vetoes": [
+    {
+      "team_id": "dominance",
+      "track": "Tokyo 2500 m"
+    },
+    {
+      "team_id": "dominant-h",
+      "track": "Hanshin (Inner) 1400 m"
+    }
+  ],
+  "final_tracks": [
+    "Hanshin (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+    "Tokyo 2300 m · Turf · Left · Summer · Sunny · Firm",
+    "Kyoto (Outer) 2200 m · Turf · Right · Summer · Sunny · Firm",
+    "Hanshin (Outer) 2400 m · Turf · Right · Winter · Sunny · Firm",
+    "Hanshin (Outer) 2600 m · Turf · Right · Summer · Sunny · Firm",
+    "Nakayama (Inner) 2500 m · Turf · Right · Summer · Sunny · Firm"
+  ],
+  "tiebreaker_track": "Sapporo 1200 m · Turf · Right · Summer · Sunny · Firm",
+  "uma_pre_bans": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Christmas Oguri Cap"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "New Year Kitasan Black"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Grass Wonder"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Mejiro Palmer"
+    }
+  ],
+  "uma_picks": [
+    {
+      "team_id": "dominance",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Tosen Jordan"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Silence Suzuka"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Eishin Flash"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Halloween Meisho Doto"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Seiun Sky"
+    }
+  ],
+  "uma_bans": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Halloween Meisho Doto"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Silence Suzuka"
+    }
+  ],
+  "uma_additions": [
+    {
+      "team_id": "dominant-h",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Summer Special Week"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Mayano Top Gun"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "New Year T.M. Opera O"
+    }
+  ],
+  "uma_selections": [
+    {
+      "team_id": "dominance",
+      "uma": "Valentine Ines Fujin"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Maruzensky"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Valentine Mihono Bourbon"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Oguri Cap"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Tosen Jordan"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Summer Maruzensky"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Eishin Flash"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Seiun Sky"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "Daitaku Helios"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Summer Special Week"
+    },
+    {
+      "team_id": "dominance",
+      "uma": "Mayano Top Gun"
+    },
+    {
+      "team_id": "dominant-h",
+      "uma": "New Year T.M. Opera O"
+    }
+  ]
+}

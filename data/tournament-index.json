@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T17:59:13Z",
+  "generated_at": "2026-12-06T19:07:27Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -4615,7 +4615,37 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "f9029d952c5ae48c7bc92d6e1ad62095d7862db7d9ecfc934e415382a3db254b": {
+          "number": 1,
+          "data_file": "data/companion/replays/r3-m1/race-1-f9029d952c5ae48c7bc92d6e1ad62095d7862db7d9ecfc934e415382a3db254b.json"
+        },
+        "247283c43494664dc3dec1325397169649fe8e7af2433952ab6f759a6fa340dd": {
+          "number": 2,
+          "data_file": "data/companion/replays/r3-m1/race-2-247283c43494664dc3dec1325397169649fe8e7af2433952ab6f759a6fa340dd.json"
+        },
+        "4914296c1362ba1b33dcf367873d20f6135a23784e576de0f781c409ba84d46e": {
+          "number": 3,
+          "data_file": "data/companion/replays/r3-m1/race-3-4914296c1362ba1b33dcf367873d20f6135a23784e576de0f781c409ba84d46e.json"
+        },
+        "20bb4fec239e062345f2c876ee0bd541e39bf2af1fb126396f3be67f40f66334": {
+          "number": 4,
+          "data_file": "data/companion/replays/r3-m1/race-4-20bb4fec239e062345f2c876ee0bd541e39bf2af1fb126396f3be67f40f66334.json"
+        },
+        "35ffeca952abda6883142146f721b1b104003c5108223f80bf40f76c9754910b": {
+          "number": 5,
+          "data_file": "data/companion/replays/r3-m1/race-5-35ffeca952abda6883142146f721b1b104003c5108223f80bf40f76c9754910b.json"
+        },
+        "ad95987ed576265be6708cfa087798714fd1bdf5a81efe45b9d9c9a6bf59a999": {
+          "number": 6,
+          "data_file": "data/companion/replays/r3-m1/race-6-ad95987ed576265be6708cfa087798714fd1bdf5a81efe45b9d9c9a6bf59a999.json"
+        },
+        "2f1a8d50bbc2e042b7aa00ce6fd48e85883dffd0ba079f716ecc2c5ce7ee1125": {
+          "number": 7,
+          "data_file": "data/companion/replays/r3-m1/race-7-2f1a8d50bbc2e042b7aa00ce6fd48e85883dffd0ba079f716ecc2c5ce7ee1125.json"
+        }
+      }
     },
     {
       "id": "r3-m2",
@@ -4918,7 +4948,29 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "e57183ba16c2b763aabec2a156085ef9d45f0ed405b61c53aae011beb431693d": {
+          "number": 1,
+          "data_file": "data/companion/replays/r3-m2/race-1-e57183ba16c2b763aabec2a156085ef9d45f0ed405b61c53aae011beb431693d.json"
+        },
+        "66d5dc7cf547eb5d27492774a0881ccd1518b1e91e6e7d23d88b73d0a780f89d": {
+          "number": 2,
+          "data_file": "data/companion/replays/r3-m2/race-2-66d5dc7cf547eb5d27492774a0881ccd1518b1e91e6e7d23d88b73d0a780f89d.json"
+        },
+        "dcee5d43ea74bbdc38f8a3e6d2e977659551486ac60d6cb582bed2e5de267685": {
+          "number": 3,
+          "data_file": "data/companion/replays/r3-m2/race-3-dcee5d43ea74bbdc38f8a3e6d2e977659551486ac60d6cb582bed2e5de267685.json"
+        },
+        "e2376a91950f2c799228fb69dbcaae9af7342dd840e2e39718f4d1523dad592b": {
+          "number": 4,
+          "data_file": "data/companion/replays/r3-m2/race-4-e2376a91950f2c799228fb69dbcaae9af7342dd840e2e39718f4d1523dad592b.json"
+        },
+        "e8568b4f0317ec8d8f42c3d906971bc7281272325d9e8b99a275174705b08456": {
+          "number": 5,
+          "data_file": "data/companion/replays/r3-m2/race-5-e8568b4f0317ec8d8f42c3d906971bc7281272325d9e8b99a275174705b08456.json"
+        }
+      }
     },
     {
       "id": "r4-m1",
@@ -4943,9 +4995,211 @@
       "decision_reason": null,
       "source": "race_files",
       "races": [],
-      "draft": null,
-      "draft_path": null,
-      "draft_has_content": false,
+      "draft": {
+        "schema_version": 1,
+        "match_id": "r4-m1",
+        "status": "locked",
+        "track_pool": [],
+        "track_picks": [
+          {
+            "team_id": "dominance",
+            "track": "Hanshin (Inner) 2000 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Tokyo 2500 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Kyoto (Outer) 2200 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Tokyo 2300 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Hanshin (Outer) 2600 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Hanshin (Outer) 2400 m"
+          },
+          {
+            "team_id": "dominance",
+            "track": "Hanshin (Inner) 1400 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Nakayama (Inner) 2500 m"
+          }
+        ],
+        "track_vetoes": [
+          {
+            "team_id": "dominance",
+            "track": "Tokyo 2500 m"
+          },
+          {
+            "team_id": "dominant-h",
+            "track": "Hanshin (Inner) 1400 m"
+          }
+        ],
+        "final_tracks": [
+          "Hanshin (Inner) 2000 m · Turf · Right · Winter · Sunny · Firm",
+          "Tokyo 2300 m · Turf · Left · Summer · Sunny · Firm",
+          "Kyoto (Outer) 2200 m · Turf · Right · Summer · Sunny · Firm",
+          "Hanshin (Outer) 2400 m · Turf · Right · Winter · Sunny · Firm",
+          "Hanshin (Outer) 2600 m · Turf · Right · Summer · Sunny · Firm",
+          "Nakayama (Inner) 2500 m · Turf · Right · Summer · Sunny · Firm"
+        ],
+        "tiebreaker_track": "Sapporo 1200 m · Turf · Right · Summer · Sunny · Firm",
+        "uma_pre_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Christmas Oguri Cap"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "New Year Kitasan Black"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Grass Wonder"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mejiro Palmer"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominance",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Maruzensky"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Tosen Jordan"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Silence Suzuka"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Eishin Flash"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Seiun Sky"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Halloween Meisho Doto"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Silence Suzuka"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Summer Special Week"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mayano Top Gun"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "New Year T.M. Opera O"
+          }
+        ],
+        "benched_umas": [],
+        "uma_selections": [
+          {
+            "team_id": "dominance",
+            "uma": "Valentine Ines Fujin"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Maruzensky"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Oguri Cap"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Tosen Jordan"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Eishin Flash"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Seiun Sky"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Summer Special Week"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mayano Top Gun"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "New Year T.M. Opera O"
+          }
+        ],
+        "training_start": null,
+        "training_deadline": null,
+        "notes": "",
+        "external_match_id": null,
+        "roster": []
+      },
+      "draft_path": "Dominator Tournament/R4/Dominance vs Dominant H/draft.json",
+      "draft_has_content": true,
       "reported_results": null,
       "report_path": null,
       "computed_scores": null,
@@ -4956,12 +5210,209 @@
       "target_reached": [],
       "draft_lineup": [],
       "draft_uma_actions": {
-        "uma_pre_bans": [],
-        "uma_picks": [],
-        "uma_bans": [],
-        "uma_additions": [],
+        "uma_pre_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Christmas Oguri Cap",
+            "variant_id": 100602,
+            "portrait": "assets/runners/100602.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "New Year Kitasan Black",
+            "variant_id": 106802,
+            "portrait": "assets/runners/106802.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Grass Wonder",
+            "variant_id": 101101,
+            "portrait": "assets/runners/101101.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mejiro Palmer",
+            "variant_id": 106401,
+            "portrait": "assets/runners/106401.webp"
+          }
+        ],
+        "uma_picks": [
+          {
+            "team_id": "dominance",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Tosen Jordan",
+            "variant_id": 104801,
+            "portrait": "assets/runners/104801.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Silence Suzuka",
+            "variant_id": 100201,
+            "portrait": "assets/runners/100201.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Eishin Flash",
+            "variant_id": 103701,
+            "portrait": "assets/runners/103701.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Halloween Meisho Doto",
+            "variant_id": 105802,
+            "portrait": "assets/runners/105802.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          }
+        ],
+        "uma_bans": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Halloween Meisho Doto",
+            "variant_id": 105802,
+            "portrait": "assets/runners/105802.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Silence Suzuka",
+            "variant_id": 100201,
+            "portrait": "assets/runners/100201.webp"
+          }
+        ],
+        "uma_additions": [
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Summer Special Week",
+            "variant_id": 100102,
+            "portrait": "assets/runners/100102.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mayano Top Gun",
+            "variant_id": 102401,
+            "portrait": "assets/runners/102401.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "New Year T.M. Opera O",
+            "variant_id": 101502,
+            "portrait": "assets/runners/101502.webp"
+          }
+        ],
         "benched_umas": [],
-        "uma_selections": []
+        "uma_selections": [
+          {
+            "team_id": "dominance",
+            "uma": "Valentine Ines Fujin",
+            "variant_id": 103102,
+            "portrait": "assets/runners/103102.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Maruzensky",
+            "variant_id": 100401,
+            "portrait": "assets/runners/100401.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Valentine Mihono Bourbon",
+            "variant_id": 102602,
+            "portrait": "assets/runners/102602.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Oguri Cap",
+            "variant_id": 100601,
+            "portrait": "assets/runners/100601.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Tosen Jordan",
+            "variant_id": 104801,
+            "portrait": "assets/runners/104801.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Summer Maruzensky",
+            "variant_id": 100402,
+            "portrait": "assets/runners/100402.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Eishin Flash",
+            "variant_id": 103701,
+            "portrait": "assets/runners/103701.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Seiun Sky",
+            "variant_id": 102001,
+            "portrait": "assets/runners/102001.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "Daitaku Helios",
+            "variant_id": 106501,
+            "portrait": "assets/runners/106501.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Summer Special Week",
+            "variant_id": 100102,
+            "portrait": "assets/runners/100102.webp"
+          },
+          {
+            "team_id": "dominance",
+            "uma": "Mayano Top Gun",
+            "variant_id": 102401,
+            "portrait": "assets/runners/102401.webp"
+          },
+          {
+            "team_id": "dominant-h",
+            "uma": "New Year T.M. Opera O",
+            "variant_id": 101502,
+            "portrait": "assets/runners/101502.webp"
+          }
+        ]
       },
       "lineup": [],
       "lineup_source": "draft",
