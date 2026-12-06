@@ -83,3 +83,13 @@ for(let i=0;i<bubbles.length;i++){
 }
 assert(races>0,'No real replay data was tested');
 console.log(`Playback, phase summaries, skill popup timing and layout passed for ${races} races.`);
+{
+ const replay={distance_m:1000,runners:[{entry_id:'a',frame_index:1},{entry_id:'b',frame_index:0}],frames:[
+  {t:0,r:[[0],[0]]},{t:10,r:[[500],[400]]},{t:20,r:[[850],[920]]},{t:30,r:[[1000],[1120]]}
+ ]};
+ const moments=context.RaceReplay.raceMoments({replay});
+ assert.deepEqual(Array.from(moments,m=>m.entry),['b','a','a']);
+ assert.equal(moments[0].time,8);
+ assert.equal(moments[2].time,24);
+ assert.equal(context.RaceReplay.raceMoments({replay:{...replay,frames:replay.frames.slice(0,2)}}).length,1);
+}
