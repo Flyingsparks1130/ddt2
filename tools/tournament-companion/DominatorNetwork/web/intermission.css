@@ -42,3 +42,47 @@ body.match-decided:not(.scoreboard) .team-heading{height:116px}
 .player-card .dq-badge{position:absolute;z-index:3;top:49px;left:0;right:0;text-align:center;
  padding:6px 2px;background:#301317ed;color:#ff8a96;border-block:1px solid #a24050;
  font:700 19px/1.15 DDTDisplay;letter-spacing:1px;text-transform:uppercase}
+/* The Grand Final poster's copper and violet sides share a gold finish line. */
+:root {
+ --gf-gold:#ffdb91; --gf-copper:#ffab7c; --gf-violet:#d4b7ff;
+ --gf-arcs:repeating-radial-gradient(ellipse at 49% 144%,transparent 0 88px,#f8daaa1c 89px 91px,transparent 92px 122px);
+}
+#canvas {
+ isolation:isolate;
+ background:var(--gf-arcs),radial-gradient(ellipse at 3% 0%,#a64e3a,transparent 52%),
+   radial-gradient(ellipse at 98% 2%,#70578c,transparent 50%),linear-gradient(112deg,#562433,#271622 48%,#3b2d4c);
+}
+#canvas::before {
+ inset:12px;z-index:-1;border:1px solid #eccb9069;background:none;
+ box-shadow:0 -12px 0 -8px #edc375;
+}
+.broadcast-header {border-bottom:2px solid #f1c98770}
+.brand span,.round-meta span {color:#ffe4b6}
+.brand img {filter:drop-shadow(0 2px 9px #773c23)}
+.round-meta b {color:#fff0d0}
+.team {--side-line:var(--gf-copper);--side-surface:#783b3c}
+.team:last-child {--side-line:var(--gf-violet);--side-surface:#5c4978}
+.team:not(.match-loser) .team-heading {
+ border-color:var(--side-line);
+ background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--side-surface) 65%,transparent));
+}
+.team:not(.match-loser) .player-card:not(.disqualified) {
+ background:radial-gradient(ellipse at 60% 24%,var(--side-surface),transparent 73%),#261b2a;
+ border-color:var(--side-line);
+}
+.team.match-winner .team-heading {border-color:var(--gf-gold)}
+.team-heading .team-points {padding-right:16px}
+.team-points b,.versus b,#match-winner {color:var(--gf-gold)}
+.team-points span,.lineup-caption,.podium-caption span,.finish-uma {color:#e1cbd3}
+#series-table th {color:#f1d9c2}
+#series-table tbody tr:first-child td {background:#4c2933}
+#series-table tbody tr:last-child td {background:#392d49}
+#series-table tbody tr:first-child .team-cell {border-left-color:var(--gf-copper)}
+#series-table tbody tr:last-child .team-cell {border-left-color:var(--gf-violet)}
+#series-table .score-total {background:#523e38!important;color:#ffe1a5}
+.score-cell.unplayed .score-value {color:#a68d9f}
+.score-cell.current::after {background:var(--gf-gold)}
+.finisher {background:linear-gradient(112deg,#563140,#33283f);border-top-color:#f0c575}
+.finisher:nth-child(2) {border-top-color:#d4b7ff}.finisher:nth-child(3) {border-top-color:#ec9978}
+footer {border-color:#d4ac795c;color:#ead6da}
+.live-mark {background:var(--gf-gold)}
