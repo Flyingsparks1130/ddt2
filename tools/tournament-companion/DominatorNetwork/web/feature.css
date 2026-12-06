@@ -38,3 +38,15 @@
 .running-style{border-left:1px solid #5d434c;padding-left:17px;margin-left:6px}
 .running-style:first-child{border:0;padding:0;margin:0}
 .running-style strong{text-transform:capitalize}
+#content .finishers thead {background:#291b2bcc}
+#content .finishers th {color:#f9e2bd}
+#content .finishers tbody tr {background:#231927ad}
+#content .finishers tbody tr:nth-child(odd) {background:#39263cbf}
+#content .finishers tbody tr:first-child {color:#ffe2a1;background:linear-gradient(100deg,#733e3d,#42304b)}
+#content .finishers tbody tr:first-child td:first-child {box-shadow:inset 4px 0 var(--gf-gold)}
+.finishers td:last-child {color:var(--gf-gold);font-weight:700}
+#content .profile>img {background:radial-gradient(ellipse at 50% 55%,#a76b705e,transparent 66%)}
+.stat-values>div {border-top:2px solid var(--accent);background:#271e2fdb}
+.skills .skill {background:linear-gradient(105deg,#40283b,#2a2233);border-left:2px solid #ba95cc}
+.build-summary {background:#302036b5;border-block:1px solid #d0ae8077;padding:5px 14px}
+.build-summary strong {color:var(--gf-gold)}

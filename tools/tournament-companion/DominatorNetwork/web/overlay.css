@@ -93,3 +93,16 @@ header h1{height:auto;line-height:1.03;margin:0;width:72%;font-size:21px}
 #live{left:auto;right:12px;bottom:8px;background:#201119;padding:2px 4px}
 .race-line{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px}
 .race-line span+span{border-left:1px solid #8a6575;padding-left:9px}.race-conditions{display:flex;gap:8px}
+/* Keep the game visible outside the live standings panel. */
+#panel {border-color:#b4937d;border-top-color:#f4d38b}
+#panel header {background:radial-gradient(ellipse at 10% 0%,#b45744,transparent 70%),linear-gradient(105deg,#5d2934,#765a91)}
+#panel .header-shade {background:repeating-radial-gradient(ellipse at 48% 170%,transparent 0 35px,#ffdfab21 36px 37px,transparent 38px 53px),linear-gradient(90deg,#442032c9,transparent 90%)}
+#panel .eyebrow,#panel #remaining {color:#ffe0a4}
+#panel .race-info {background:#352437;border-color:#a17d7d}
+#panel .columns {background:#453047;color:#ffe2ba}
+#panel .runner {background:linear-gradient(100deg,#392636,#2a2233)}
+#panel .runner[data-place="3"] {background:linear-gradient(100deg,#5c3943,#342938)}
+#panel .runner[data-place="2"] {background:linear-gradient(100deg,#584367,#342d43)}
+#panel .runner[data-place="1"] {background:linear-gradient(100deg,#84483f,#523447)}
+#panel .runner[data-place="1"] .rank {color:#ffe6a7;border-color:#f0cb85}
+#panel .progress i {background:linear-gradient(90deg,#ffad87,#dcc1ff,#ffe1a3)}

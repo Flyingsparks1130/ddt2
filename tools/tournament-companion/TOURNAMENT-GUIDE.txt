@@ -1,4 +1,4 @@
-DDT2 Helper 0.6.14
+DDT2 Helper 0.6.15
 Commentator's race-day guide
 
 START THE MATCHUP

@@ -1,11 +1,11 @@
-DOMINATOR TOURNAMENT COMPANION 0.6.14 — WINDOWS x64
+DOMINATOR TOURNAMENT COMPANION 0.6.15 — WINDOWS x64
 
 For Steam Umamusume with a Hachimi build supporting plugin API v3 and
 hachimi_register_present_callback. horseACT remains a separate prerequisite
 for automatic race JSON capture. Neither dependency is bundled or modified.
 
 INSTALL / UPDATE
-1. Obtain Dominator-Tournament-0.6.14-win64.zip privately from the organizer.
+1. Obtain Dominator-Tournament-0.6.15-win64.zip privately from the organizer.
    Extract it outside your game folder. Public installer downloads are withdrawn.
 2. Save your Race Desk edits, finish any race or cancel capture, and close Umamusume.
 3. Run Install.cmd. Paste Steam > Umamusume > Manage > Browse local files.
@@ -40,7 +40,7 @@ Race: http://127.0.0.1:27840/overlay                 440 x 1080
 Matchup: http://127.0.0.1:27840/matchup              1920 x 1080
 Series score: http://127.0.0.1:27840/scoreboard      1920 x 1080
 Add ?demo=1 for clearly labelled samples without a race. Demo data cannot
-enter scoring. The original race overlay design is retained. It shows its
+enter scoring. The OBS scenes use the Grand Final colors. It shows its
 waiting frame while the game bridge is connected. For a sharper race source,
 use /overlay?renderScale=2 at 880 x 2160 and scale to 50% in OBS.
 The OBS eye button or broadcast Show overlay control hides the race source.
