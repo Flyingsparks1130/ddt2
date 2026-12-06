@@ -22,6 +22,26 @@
   return data.results.map(r=>{const frame=data.replay.runners.find(x=>x.entry_id===r.entry_id);return {...r,frame,state:s.rows[frame.frame_index],finished:s.time>=r.raw_seconds}})
    .sort((a,b)=>a.finished&&b.finished?a.place-b.place:a.finished?-1:b.finished?1:b.state[0]-a.state[0]||a.gate-b.gate);
  }
+ function raceMoments(data){
+  const {frames,runners,distance_m}=data.replay;
+  const moments=[];
+  for(const left of [600,200,0]){
+   const target=distance_m-left;
+   if(target<=0)continue;
+   let first=null;
+   for(let i=1;i<frames.length&&!first;i++){
+    const a=frames[i-1],b=frames[i];
+    for(const runner of runners){
+     const from=a.r[runner.frame_index][0],to=b.r[runner.frame_index][0];
+     if(from>=target||to<target||to<=from)continue;
+     const time=a.t+(b.t-a.t)*(target-from)/(to-from);
+     if(!first||time<first.time)first={time,entry:runner.entry_id};
+    }
+   }
+   if(first)moments.push({...first,label:left?'Final '+left+' m':'Finish line'});
+  }
+  return moments;
+ }
  function recentSkills(replay,time){return replay.events.filter(e=>e.type===3&&e.params.length>1&&e.t<=time&&time-e.t<2)}
  // Retain each row and animate from its current visual position to its new rank.
  // Measuring before cancellation also makes interrupted overtakes continuous.
@@ -88,9 +108,19 @@
    const points=Number.isFinite(r.points)?(r.points>0?'+'+r.points:String(r.points)):'—';
    return `<tr>${td('Place',`<b class="rp-place">${r.disqualified_entry?'DQ':esc(r.place)}</b>`)}${td('Runner',runner(r))}${td('Time',esc(r.raw_display))}${td('Points',`<strong class="rp-earned">${points}${data.scoring_verified?'':'*'}</strong>`)}</tr>`;
   }).join('');
-  const results=`<section class="rp-summary" id="race-results"><div class="dt-caption"><h2>Race Results</h2><span class="dt-small">Select a runner for details</span></div><table class="rp-table rp-results-table"><colgroup><col style="width:10%"><col style="width:57%"><col style="width:18%"><col style="width:15%"></colgroup><thead><tr><th>Place</th><th>Umamusume / Player</th><th>Time</th><th>Race Points</th></tr></thead><tbody>${resultRows}</tbody></table></section>`;
-  host.innerHTML=replay?`<nav class="rp-sections" aria-label="Race sections"><a href="#playback">Replay</a><a href="#race-results">Results &amp; Points</a><a href="#live-positions">Live Positions</a></nav>
-   <section class="rp-playback" id="playback"><div class="dt-caption"><h2>Race Replay</h2><strong class="rp-distance-left" data-distance-left></strong><button class="dt-button rp-expand" data-fullscreen>Full screen</button></div>
+  const totals=new Map();
+  if(data.scoring_verified && data.results.every(r=>r.team_id&&Number.isFinite(r.points))){
+   for(const r of data.results)totals.set(r.team_id,(totals.get(r.team_id)||0)+r.points);
+  }
+  const racePoints=totals.size?`<div class="rp-team-points"><span>Points this race</span>${[...totals].map(([id,pts])=>`<strong>${esc(teamName(id))} <b>+${pts}</b></strong>`).join('')}</div>`:'';
+  const moments=replay?raceMoments(data):[];
+  const highlights=moments.length?`<section class="rp-moments" id="race-moments"><div class="dt-caption"><h2>Race Moments</h2></div><div>${moments.map((moment,i)=>{
+   const r=data.results.find(r=>r.entry_id===moment.entry);
+   return `<button type="button" data-moment="${i}"><strong>${moment.label}</strong><span>${esc(r.uma)} · ${esc(clean(r.owner))}</span><b>▶ ${clock(moment.time)}</b></button>`;
+  }).join('')}</div></section>`:'';
+  const results=`<section class="rp-summary" id="race-results"><div class="dt-caption"><h2>Race Results</h2><span class="dt-small">Select a runner for details</span></div>${racePoints}<table class="rp-table rp-results-table"><colgroup><col style="width:10%"><col style="width:57%"><col style="width:18%"><col style="width:15%"></colgroup><thead><tr><th>Place</th><th>Umamusume / Player</th><th>Time</th><th>Race Points</th></tr></thead><tbody>${resultRows}</tbody></table></section>`;
+  host.innerHTML=replay?`<nav class="rp-sections" aria-label="Race sections"><a href="#race-results">Results &amp; Points</a><a href="#playback">Replay</a>${highlights?'<a href="#race-moments">Race Moments</a>':''}</nav>
+   ${results}<section class="rp-playback" id="playback"><div class="dt-caption"><h2>Race Replay</h2><strong class="rp-distance-left" data-distance-left></strong><button class="dt-button rp-expand" data-fullscreen>Full screen</button></div>
     <div class="rp-course"><div data-progress></div><span>Start</span><span>${replay.distance_m} m · finish</span></div>
     <div class="rp-race-stage ${data.course?.surface==='Dirt'?'is-dirt':''}">
     <div class="rp-track"><svg data-track viewBox="0 0 1120 420" role="img" aria-label="Race positions"><title>Race Replay</title><defs>${data.results.map(r=>`<clipPath id="rp-clip-${r.gate}"><circle cx="0" cy="0" r="18"/></clipPath>`).join('')}</defs><rect class="rp-course-bed" x="52" y="30" width="1020" height="345"/><path class="rp-course-stripes" fill="#ffffff" opacity=".035" d="M52 30h102v345H52z M256 30h102v345H256z M460 30h102v345H460z M664 30h102v345H664z M868 30h102v345H868z"/><path class="rp-rails" d="M52 30H1072 M52 375H1072"/><path class="rp-lanes" d="M52 116H1072 M52 202H1072 M52 289H1072"/><g data-grid></g><g data-markers>${data.results.map(r=>`<g data-marker="${esc(r.entry_id)}" tabindex="0" role="button" aria-label="Highlight ${esc(r.uma)} ${esc(clean(r.owner))}"><title>${esc(r.uma)} · ${esc(clean(r.owner))}</title><circle r="21" fill="#24212b" stroke="${colors[(r.gate-1)%colors.length]}" stroke-width="3"/>${labels.portraits[r.variant_id]?`<image href="${esc(labels.portraits[r.variant_id])}" x="-18" y="-18" width="36" height="36" clip-path="url(#rp-clip-${r.gate})"/>`:`<text y="6" text-anchor="middle" fill="#fff" font-size="18">${esc(r.gate)}</text>`}<text y="34" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">#${r.gate}</text></g>`).join('')}</g><g data-popups></g><text x="4" y="30" fill="#b9b6c1" font-size="13">Outer</text><text x="4" y="375" fill="#b9b6c1" font-size="13">Inner</text></svg></div>
@@ -104,21 +134,20 @@
     <div class="rp-scrubber"><input data-time type="range" min="0" max="${replay.duration_s}" step="0.001" value="0" aria-label="Race playback time"><output data-clock></output></div><p class="rp-frame" data-frame></p>
     <section class="rp-telemetry" aria-label="Runner telemetry">
      <div class="rp-telemetry-head"><div><h3 data-focus-name></h3><span data-focus-owner></span></div>
-      <div class="rp-readouts"><span>Speed <b data-focus-speed></b></span><span>HP <b data-focus-hp></b></span><span>To leader <b data-focus-gap></b></span></div></div>
+      <div class="rp-readouts"><span>Speed <b data-focus-speed></b></span><span>HP <b data-focus-hp></b></span><span>To leader <b data-focus-gap></b></span><span>Lane <b data-focus-lane></b></span><span>Blocked by <b data-focus-blocker></b></span></div></div>
      <svg data-telemetry-chart viewBox="0 0 1000 90" preserveAspectRatio="none" role="img" aria-label="Speed and remaining HP over race time">
       <path d="M0 23H1000 M0 45H1000 M0 67H1000" stroke="#48404a" fill="none"/><path class="rp-speed-trace" data-speed-trace/><path class="rp-hp-trace" data-hp-trace/><line data-cursor x1="0" x2="0" y1="0" y2="90" stroke="#fff"/></svg>
      <div class="rp-chart-axis"><span>0:00</span><span>${clock(replay.duration_s)}</span></div>
      <label class="rp-event-filter">Skill activations <select data-event><option value="">Jump to a skill</option></select></label>
     </section>
    </section>
-   ${results}<section class="rp-live" id="live-positions"><div class="dt-caption"><h2>Live Positioning</h2><span class="dt-small" data-live-time></span></div><table class="rp-table"><thead><tr>${['Position','Runner','Distance','Gap','Speed','HP','Lane','Blocked By','Recent Skill'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody data-live></tbody></table></section>
+   ${highlights}
   `:`${results}<section class="dt-empty"><h2>Replay Unavailable</h2><p>This file has no supported replay data.</p></section>`;
   if(data.review_reasons?.length)host.insertAdjacentHTML('afterbegin','<div class="dt-notice">Team assignments need review. Points are provisional.</div>');
   function seek(value){if(!replay)return;pause();time=Math.max(0,Math.min(replay.duration_s,value));render()}
   host.addEventListener('click',e=>{const button=e.target.closest('[data-inspect]');if(!button)return;pause();const r=data.results.find(r=>r.entry_id===button.dataset.inspect);if(r)RunnerAnalysis.open({data,runner:r,labels,teamName,sample,seek})});
   if(!replay)return cleanup;
   const q=s=>host.querySelector(s),byIndex=new Map(replay.runners.map(m=>[m.frame_index,data.results.find(r=>r.entry_id===m.entry_id)]));
-  const live=q('[data-live]'),liveRows=new Map();
   const order=q('[data-order]'),badges=new Map();
   const ownerLabel=r=>r.disqualified_entry?clean(r.owner)+' · DQ':clean(r.owner);
   for(const r of data.results){
@@ -151,6 +180,8 @@
    q('[data-focus-speed]').textContent=fmt(r.state[2],1)+' m/s';
    q('[data-focus-hp]').textContent=r.frame.hp_start>0?fmt(100*r.state[3]/r.frame.hp_start,0)+'%':'—';
    q('[data-focus-gap]').textContent=fmt(Math.max(0,leader-Math.min(r.state[0],replay.distance_m)),1)+' m';
+   q('[data-focus-lane]').textContent=fmt(r.state[1]*100,0)+'%';
+   q('[data-focus-blocker]').textContent=r.state[5]>=0?'#'+(byIndex.get(r.state[5])?.gate??'?'):'—';
    const x=1000*time/replay.duration_s;cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
   }
   events.onchange=()=>{if(events.value!==''){const t=Number(events.value);selected=chartRunner;q('[data-runner]').value=selected;events.value='';seek(t)}};
@@ -162,13 +193,13 @@
    try{if(document.fullscreenElement===panel)await document.exitFullscreen();else await panel.requestFullscreen()}
    catch{expand.hidden=true}
   };
-  for(const r of data.results){
-   const row=document.createElement('tr');row.dataset.entry=r.entry_id;
-   row.innerHTML=['Position','Runner','Distance','Gap','Speed','HP','Lane','Blocked By','Recent Skill'].map(label=>td(label,label==='Runner'?runner(r):'')).join('');
-   liveRows.set(r.entry_id,row);
-  }
   const reduced=global.matchMedia?.('(prefers-reduced-motion: reduce)');
-  positions=positionList(live,liveRows,()=>reduced?.matches||false);
+  positions=positionList(order,new Map([...badges].map(([id,b])=>[id,b.button])),()=>reduced?.matches||false);
+  for(const button of host.querySelectorAll('[data-moment]'))button.onclick=()=>{
+   const moment=moments[Number(button.dataset.moment)];
+   selected=moment.entry;q('[data-runner]').value=selected;
+   seek(moment.time);play();q('[data-play]').focus({preventScroll:true});panel.scrollIntoView({block:'start'});
+  };
   const laneMax=replay.frames.reduce((max,f)=>f.r.reduce((m,h)=>Math.max(m,h[1]),max),.6)+.08;
   const markers=[...host.querySelectorAll('[data-marker]')];
   function render(){
@@ -187,25 +218,22 @@
    q('[data-popups]').innerHTML=placeBubbles(bubbles,obstacles).map(b=>`<g class="rp-skill-popup"><line x1="${b.ax}" y1="${b.ay}" x2="${b.x+b.w/2}" y2="${b.y+b.h/2}"/><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5"/>${b.lines.map((line,i)=>`<text x="${b.x+11}" y="${b.y+22+i*21}">${esc(Array.from(line).length>38?Array.from(line).slice(0,37).join('')+'…':line)}</text>`).join('')}</g>`).join('');
    for(const [i,r] of ordered.entries()){
     const badge=badges.get(r.entry_id);
-    badge.button.style.order=i;
     badge.button.setAttribute('aria-pressed',String(selected===r.entry_id));
     badge.rank.textContent=time===0?'—':String(i+1);
     badge.gap.textContent=time===0?'—':r.finished?'Finish':i===0?'Lead':fmt(Math.max(0,leader-r.state[0]),1)+' m';
     badge.hp.textContent=r.frame.hp_start>0?fmt(100*r.state[3]/r.frame.hp_start,0)+'% HP':'';
-    const row=liveRows.get(r.entry_id),skills=skillsFor(r.frame.frame_index).join(', ')||'—';
-    row.classList.toggle('rp-selected',selected===r.entry_id);
-    const values=[`<b class="rp-place">${time===0?'—':i+1}</b>${r.finished?'<small>Finished</small>':''}`,null,`${fmt(Math.min(r.state[0],replay.distance_m))} m`,`${fmt(Math.max(0,leader-Math.min(r.state[0],replay.distance_m)))} m`,`${fmt(r.state[2],2)} m/s`,`${fmt(r.state[3],0)}<small>${fmt(100*r.state[3]/r.frame.hp_start)}%</small>`,`${fmt(r.state[1]*100)}%`,r.state[5]>=0?'#'+esc(byIndex.get(r.state[5])?.gate??'?'):'—',`<span class="rp-recent-skills" title="${esc(skills)}">${esc(skills)}</span>`];
-    values.forEach((value,k)=>{if(value!==null&&row.children[k]._value!==value){row.children[k].innerHTML=value;row.children[k]._value=value}});
+
    }
    positions.update(ordered.map(r=>r.entry_id),playing);
    showTelemetry(ordered.find(r=>r.entry_id===selected)||ordered[0],leader);
    q('[data-distance-left]').textContent=Math.round(replay.distance_m-leader).toLocaleString()+' m to finish';
    q('[data-progress]').style.width=100*leader/replay.distance_m+'%';q('[data-time]').value=time;
    q('[data-clock]').textContent=clock(time)+' / '+clock(replay.duration_s);
-   q('[data-frame]').textContent=`Frame ${s.index+1} / ${replay.frame_count}`;q('[data-live-time]').textContent=fmt(time,2)+' s';
+   q('[data-frame]').textContent=`Frame ${s.index+1} / ${replay.frame_count}`;
   }
   function tick(now){if(!playing||destroyed)return;time=Math.min(replay.duration_s,time+(now-last)/1000*speed);last=now;render();if(time>=replay.duration_s)pause();else raf=requestAnimationFrame(tick)}
-  q('[data-play]').onclick=()=>{if(playing){pause();return}if(time>=replay.duration_s){time=0;render()}playing=true;last=performance.now();q('[data-play]').textContent='Pause';raf=requestAnimationFrame(tick)};
+  function play(){playing=true;last=performance.now();q('[data-play]').textContent='Pause';raf=requestAnimationFrame(tick)}
+  q('[data-play]').onclick=()=>{if(playing){pause();return}if(time>=replay.duration_s){time=0;render()}play()};
   q('[data-time]').oninput=e=>seek(Number(e.target.value));
   q('[data-back]').onclick=()=>{const i=sample(replay,time).index;seek(replay.frames[Math.max(0,i-(Math.abs(time-replay.frames[i].t)<1e-6?1:0))].t)};
   q('[data-next]').onclick=()=>seek(replay.frames[Math.min(replay.frame_count-1,sample(replay,time).index+1)].t);
@@ -214,5 +242,5 @@
   for(const marker of markers){const select=()=>focusRunner(selected===marker.dataset.marker?'':marker.dataset.marker);marker.onclick=select;marker.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}}}
   document.addEventListener('visibilitychange',visibility);render();return cleanup;
  }
- global.RaceReplay={mount,sample,orderRows,recentSkills,placeBubbles,startStatus,positionList};
+ global.RaceReplay={mount,sample,orderRows,raceMoments,recentSkills,placeBubbles,startStatus,positionList};
 })(typeof window==='undefined'?globalThis:window);

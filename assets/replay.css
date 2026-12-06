@@ -1,6 +1,6 @@
 /* Race workspace and runner dialog share the Dominator palette. */
 body .dt-main.rp-page{max-width:1720px}
-.rp-summary,.rp-playback,.rp-live{margin:28px 0;min-width:0}
+.rp-summary,.rp-playback{margin:28px 0;min-width:0}
 .rp-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface,#19181d);text-align:left}
 .rp-table th{font-size:13px;color:var(--muted);letter-spacing:.03em;background:#24212b;border-bottom:2px solid #60404d;padding:14px 8px;white-space:normal;overflow-wrap:anywhere}
 .rp-table td{font-size:14px;line-height:1.45;padding:14px 8px;vertical-align:middle;border-bottom:1px solid #38343e;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -25,7 +25,6 @@ body .dt-main.rp-page{max-width:1720px}
 .rp-track svg{display:block;width:100%;height:auto}.rp-track [data-marker]{cursor:pointer;outline:none}.rp-track [data-marker]:focus circle{stroke:#fff}
 .rp-skill-popup{pointer-events:none}.rp-skill-popup line{stroke:#d890a0;stroke-width:1;opacity:.7}.rp-skill-popup rect{fill:#271b23;stroke:#ed8799;stroke-width:1.5}.rp-skill-popup text{fill:#fff3f5;font:14px Arial,sans-serif}
 .rp-scrubber{display:flex;align-items:center;gap:16px;margin-top:18px}.rp-scrubber input{flex:1;min-width:100px;accent-color:var(--red-bright);min-height:32px;cursor:pointer}.rp-scrubber output{font:700 14px Arial,sans-serif;min-width:160px;text-align:right;font-variant-numeric:tabular-nums}.rp-frame{font-size:12px;color:var(--muted);margin:5px 0 0}
-.rp-live .rp-selected{background:#392631!important}.rp-live th:nth-child(1){width:7%}.rp-live th:nth-child(2){width:24%}.rp-live th:last-child{width:18%}
 .dt-race-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}.dt-race-nav a{display:flex;flex-direction:column;gap:3px;padding:10px 14px;background:#19181d;border:1px solid #37343b;border-radius:6px;flex:1 1 170px;color:var(--text);font-size:14px}.dt-race-nav small{color:var(--muted);font-size:12px}.dt-race-nav a[aria-current="page"]{background:#29181e;border-color:#ed6679}.dt-race-nav a:hover{border-color:#ed6679}
 .ra-dialog{width:calc(100vw - 40px);max-width:1460px;max-height:92vh;margin:auto;padding:0;border:1px solid #60505b;border-radius:10px;background:#151419;color:#f5f3f0;box-shadow:0 24px 100px #0008;font:14px/1.5 Arial,Helvetica,sans-serif}
 .ra-dialog[open]{display:flex;flex-direction:column}.ra-dialog::backdrop{background:#07070acf;backdrop-filter:blur(4px)}
@@ -44,18 +43,6 @@ body .dt-main.rp-page{max-width:1720px}
 .rp-summary .rp-late-start{color:#f3a0b1;font-weight:700}
 .rp-summary .rp-normal-start{color:#bcb8c5}
 
-/* Keyed live cards overlap vertically during overtakes, without lateral motion. */
-.rp-live .rp-table,.rp-live .rp-table thead,.rp-live .rp-table tbody{display:block;width:100%}
-.rp-live .rp-table tbody{isolation:isolate}
-.rp-live .rp-table tr{display:grid;grid-template-columns:55px minmax(170px,2.8fr) repeat(6,minmax(44px,.9fr)) minmax(120px,1.8fr);align-items:center;width:100%;position:relative;z-index:2;background:#19181f}
-.rp-live .rp-table tbody tr{height:104px;border:1px solid #39313f;border-radius:8px;margin:7px 0;box-shadow:0 3px 10px #0003}
-.rp-live .rp-table tbody tr:nth-child(even){background:#211d27}
-.rp-live .rp-table td{border:0;padding:10px 8px;min-width:0;font-size:12px}
-.rp-live .rp-table th{width:auto;padding:12px 8px;font-size:11px;height:100%;display:flex;align-items:center}
-.rp-live .rp-runner strong,.rp-live .rp-runner span span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.rp-live .rp-runner strong{font-size:13px}.rp-live .rp-runner span span{font-size:11px}
-.rp-recent-skills{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:11px;color:#cfbdce}
-.rp-live .rp-place{font-size:26px}.rp-live .rp-selected{border-color:#ef8ca1!important}
 /* Five native stat icons and a pearl overflow segment beginning at 1200. */
 .ra-layout{grid-template-columns:350px minmax(0,1fr)}
 .ra-stat-scale{display:flex;justify-content:space-between;color:#a99baa;font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px}
@@ -79,8 +66,7 @@ body .dt-main.rp-page{max-width:1720px}
 .ra-failure-x{color:#db667b;font-size:22px;font-weight:400;flex-shrink:0;margin-left:auto;line-height:1}
 .ra-skill-group+.ra-skill-group{margin-top:28px}.ra-skill-group .ra-section-title h3{font-size:11px}
 @media(max-width:1100px) and (min-width:901px){.ra-layout{grid-template-columns:315px minmax(0,1fr)}.ra-sidebar{padding:16px}.ra-stats>div{grid-template-columns:78px minmax(25px,1fr) 32px 32px;gap:6px}}
-@media(max-width:900px){.rp-live .rp-table thead{display:none}.rp-live .rp-table tbody tr{height:244px;padding:8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:64px 80px 80px;gap:0;margin:9px 0;align-items:start}.rp-live .rp-table td{width:auto;padding:6px;line-height:1.4;font-size:12px}.rp-live .rp-table td[data-label="Runner"]{grid-column:1/-1;grid-row:1}.rp-live .rp-table td::before{font-size:10px;margin-bottom:3px}.rp-live .rp-table td[data-label="Runner"]::before{display:none}.rp-live .rp-runner strong{font-size:15px}.rp-live .rp-runner span span{font-size:12px}.rp-live .rp-recent-skills{-webkit-line-clamp:3;font-size:10px}.ra-layout{display:block}.ra-stats>div{grid-template-columns:88px minmax(30px,1fr) 40px 40px}}
-@media(prefers-reduced-motion:reduce){.rp-live .rp-table tbody tr{animation:none!important;transition:none!important}}
+@media(max-width:900px){.ra-layout{display:block}.ra-stats>div{grid-template-columns:88px minmax(30px,1fr) 40px 40px}}
 /* Build information in the runner sidebar. */
 .ra-training{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-block:1px solid #604253;margin:12px 0}.ra-training span{font-size:11px;color:#c6aebd}.ra-training strong{display:block;font-size:24px;color:#f2d48e;margin-top:5px}.ra-rank{font-size:25px;color:#e9bcff}.ra-aptitudes{display:block!important}.ra-aptitude-row{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ra-aptitude-row>small{width:100%;color:#bba6b4}.ra-aptitude-row span{text-transform:capitalize;font-size:10px;display:flex;gap:9px;padding:5px;border:1px solid #604253}.ra-aptitude-row b[data-grade="S"]{color:#ffb1cc}.ra-aptitude-row b[data-grade="A"]{color:#f6d582}.ra-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ra-support-grid figure{margin:0;min-width:0}.ra-support-grid img{display:block;width:100%;height:auto;border-radius:6px}.ra-support-grid figcaption{text-align:center;color:#f2ca79;font-size:12px}.ra-support-grid small{display:block;font-size:10px;color:#cbb6c2}.ra-supports h3{font-size:12px;color:#efa3b9}
 
@@ -88,7 +74,7 @@ body .dt-main.rp-page{max-width:1720px}
 .rp-sections{display:flex;gap:1.25rem;flex-wrap:wrap;border-bottom:1px solid #543943}
 .rp-sections a{display:inline-flex;align-items:center;min-height:44px;color:#e9d6c3;font-weight:600;text-decoration:none}
 .rp-sections a:hover,.rp-sections a:focus-visible{color:#ffe0a1;text-decoration:underline}
-.rp-page :is(.rp-playback,.rp-summary,.rp-live){scroll-margin-top:100px}
+.rp-page :is(.rp-playback,.rp-summary,.rp-moments){scroll-margin-top:100px}
 .rp-page .rp-playback{border-top:3px solid #cb526e;background:linear-gradient(155deg,#30202a,#19171d 60%);box-shadow:0 10px 32px #0002}
 .rp-summary .rp-earned{color:#f4d299;font-size:1.15em;font-variant-numeric:tabular-nums}
 .rp-results-table th:last-child,.rp-results-table td:last-child{text-align:right}
@@ -156,3 +142,11 @@ body .dt-main.rp-page{max-width:1720px}
 .rp-playback:fullscreen{overflow:auto;box-sizing:border-box;max-width:none;width:100%;height:100%;margin:0;background:#18161c}
 .rp-order-meta{text-align:right;white-space:nowrap}.rp-order-meta b,.rp-order-meta small{display:block}
 .rp-order-hp{color:#a4d4ae;font-size:10px}
+.rp-team-points {display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:12px}
+.rp-team-points>span {color:#cfbcc6}.rp-team-points b {color:#f4d299;margin-left:4px}
+.rp-moments {margin:24px 0;scroll-margin-top:100px}
+.rp-moments>div:last-child {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px}
+.rp-moments button {padding:14px 16px;display:grid;gap:4px;text-align:left;background:#272029;color:#fff2e5;border:1px solid #644751;border-radius:6px;cursor:pointer;font:inherit}
+.rp-moments button:hover,.rp-moments button:focus-visible {border-color:#efcc85}
+.rp-moments button span {color:#ddcbd2}.rp-moments button b {color:#f4d299;font-variant-numeric:tabular-nums}
+.rp-readouts,.rp-telemetry-head {flex-wrap:wrap}
