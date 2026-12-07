@@ -65,6 +65,19 @@
 
  function home(d){
   const final=championship(d.index);
+  if(final?.winner_id==='dominant-h' && final.status==='complete'){
+   const winners=final.lineup.filter(p=>p.team_id===final.winner_id).map(p=>p.display_name);
+   const poster='assets/ddt2/dominant-h-champions';
+   const scored=rankPlayers(d.index.matches);
+   const leaders=scored.filter(p=>p.points===scored[0]?.points);
+   const mvp=leaders.map(p=>{
+    const team=d.index.teams.find(t=>t.id===p.team);
+    const runner=final.lineup.find(r=>r.team_id===p.team&&r.display_name===p.name);
+    const stream=p.name==='Iviers'&&p.team==='dominance'&&p.points===28;
+    return `<article class="champ-mvp"><header><p>Tournament MVP</p><h2>${esc(p.name)}</h2><span>${esc(team?.name)}</span></header>${runner?.card_id?`<img src="${Number(runner.card_id)===102401?'assets/ddt2/mayano-top-gun.webp':'assets/runners/'+Number(runner.card_id)+'.webp'}" alt="" class="mvp-art">`:''}<div class="champ-mvp-total"><strong>${esc(p.points)}</strong><span>Tournament points</span></div><div class="champ-links">${stream?'<a href="assets/ddt2/iviers-tournament-mvp.webp">Open MVP poster ↗</a>':''}<a href="stats.html#player-points">Individual points →</a></div></article>`;
+   }).join('');
+   return `<section class="champ-edition" aria-label="Tournament champions and MVP"><div class="champ-team"><h1 class="champ-sr" tabindex="-1">Dominant H · Tournament Champions</h1><a href="${poster}.webp" aria-label="Open Dominant H championship poster"><picture><source media="(max-width:650px)" srcset="${poster}-mobile.webp"><img src="${poster}.webp" width="1920" height="1080" fetchpriority="high" alt="Dominant H won the Grand Final 25–24 over Dominance. Champions: ${esc(winners.join(', '))}."></picture></a><div class="champ-links"><a href="${matchURL(final)}">Grand Final results &amp; replays →</a><a href="team.html?id=dominant-h">Meet the champions ↗</a></div></div>${mvp}</section>`+Matchday.hub(d)+Guide.invitation();
+  }
   if(final)return finalPoster(d,final,true)+finalRoad(d,final)+Matchday.hub(d)+Guide.invitation();
   const prize=d.event.prize;return `<section class="season-home-hero"><div class="season-home-copy"><p class="season-eyebrow">Dominator Network</p><div class="season-title-art" aria-label="DDT2">DDT<span>2</span></div><h1 tabindex="-1">Who Will Dominate?</h1><p class="season-home-description">${d.event.start_date?`Starts <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>`:"Dominator Draft Tournament 2"}</p><div class="season-home-actions"><a class="season-button" href="bracket.html">Tournament Bracket <span>↗</span></a><a class="season-text-link" href="teams.html">Participating Teams <span>→</span></a></div></div></section>${Matchday.hub(d)}${Guide.invitation()}<section class="season-section"><div class="season-section-top"><h2>Tournament</h2></div><div class="season-entry-grid">${[['bracket','Tournament Bracket','Round structure, matchups and official results.'],['clubs','Participating Teams','Team rosters, selected Umas and submitted builds.'],['stats','Tournament Stats','Team standings, race performance and draft statistics.']].map(([key,title,copy])=>`<a class="season-entry" href="${key==='clubs'?'teams':key}.html">${icon(key)}<h3>${title}</h3><p>${copy}</p><b aria-hidden="true">↗</b></a>`).join('')}</div></section><section class="season-announcements"><div><h2>Announcements</h2><p>${d.event.start_date?`DDT2 begins <time datetime="${esc(d.event.start_date)}">${startDate(d.event)}</time>. Match times will be announced here.`:"Team registration and the match schedule will be announced here."}</p></div><div class="season-prize"><strong>${prize.count}</strong><div><h3>Discord Nitro Prizes</h3><p>Prize allocation will be announced with the tournament rules.</p></div></div></section>`;}
  function bracket(d) {
@@ -189,7 +202,7 @@
   }).join('');
   return `<article class="season-stat-panel draft-ranking"><header><h2>${title}</h2><select data-ranking-select aria-label="${title} ranking">${options.map(k=>`<option value="${k}">${choices[k][0]}</option>`).join('')}</select></header>${panels}</article>`;
  }
- function individualPoints(d,matches){
+ function rankPlayers(matches){
   const players=new Map();
   for(const match of matches){
    if(!match.player_points_recorded)continue;
@@ -202,7 +215,10 @@
     players.set(key,entry);
    }
   }
-  const sorted=[...players.values()].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+  return [...players.values()].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+ }
+ function individualPoints(d,matches){
+  const sorted=rankPlayers(matches);
   if(!sorted.length)return '';
   const teams=new Map(d.index.teams.map(t=>[t.id,t.name]));
   let rank=0;
