@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T19:07:27Z",
+  "generated_at": "2026-12-07T17:15:44Z",
   "id": "ddt2",
   "name": "DDT2 · Dominator Draft Tournament",
   "published": true,
@@ -5417,7 +5417,37 @@
       "lineup": [],
       "lineup_source": "draft",
       "player_points": [],
-      "player_points_recorded": false
+      "player_points_recorded": false,
+      "helper_replays": {
+        "8ce2682bee25643d8953b6aff58f1b3b63912edc8d53bc40959d7e31b265c844": {
+          "number": 1,
+          "data_file": "data/companion/replays/r4-m1/race-1-8ce2682bee25643d8953b6aff58f1b3b63912edc8d53bc40959d7e31b265c844.json"
+        },
+        "55ad283cbcfd3fc7e4bab7bd89753b7ab329daafd1ebbbe7b6f6b1231473ac8e": {
+          "number": 2,
+          "data_file": "data/companion/replays/r4-m1/race-2-55ad283cbcfd3fc7e4bab7bd89753b7ab329daafd1ebbbe7b6f6b1231473ac8e.json"
+        },
+        "4a819c47842e33946aeb8f27c4411cf436b432106249e4bf98724dc9c3157545": {
+          "number": 3,
+          "data_file": "data/companion/replays/r4-m1/race-3-4a819c47842e33946aeb8f27c4411cf436b432106249e4bf98724dc9c3157545.json"
+        },
+        "0eeca36878fb0a1fc3fcdf245467b531c3c264a106e11bcaf0dbe202714d45ad": {
+          "number": 4,
+          "data_file": "data/companion/replays/r4-m1/race-4-0eeca36878fb0a1fc3fcdf245467b531c3c264a106e11bcaf0dbe202714d45ad.json"
+        },
+        "12ae6bc27dd845b7d276ce14647fe71e6454496b9e273205a3e9e1171addaf2e": {
+          "number": 5,
+          "data_file": "data/companion/replays/r4-m1/race-5-12ae6bc27dd845b7d276ce14647fe71e6454496b9e273205a3e9e1171addaf2e.json"
+        },
+        "cca4b3c9c0bce284b0d1346a048d1563759915073d177981ba1623a356875568": {
+          "number": 6,
+          "data_file": "data/companion/replays/r4-m1/race-6-cca4b3c9c0bce284b0d1346a048d1563759915073d177981ba1623a356875568.json"
+        },
+        "e2915867dd59ee903d265f79ce1b1ffdd41565e14919ef06a30c1788e7f08d62": {
+          "number": 7,
+          "data_file": "data/companion/replays/r4-m1/race-7-e2915867dd59ee903d265f79ce1b1ffdd41565e14919ef06a30c1788e7f08d62.json"
+        }
+      }
     }
   ],
   "warnings": [],

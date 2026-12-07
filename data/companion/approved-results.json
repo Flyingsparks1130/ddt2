@@ -12227,6 +12227,1455 @@
       "approvedAt": "2026-12-05T17:31:10.780Z",
       "operator": "Ghostie",
       "fingerprint": "e8568b4f0317ec8d8f42c3d906971bc7281272325d9e8b99a275174705b08456"
+    },
+    {
+      "raceId": "507335e8-d448-468c-bc84-a53c88aa14e5",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-1",
+        "number": 1
+      },
+      "track": {
+        "id": 10009,
+        "name": "Hanshin",
+        "distance": 2000,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 4
+      },
+      "rows": [
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 1,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 94.78531646728516,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 4
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 2,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 94.79119873046875,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 2
+        },
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 3,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 94.80304718017578,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 1
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 4,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 94.87068176269531,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 5,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 95.23612213134766,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 6,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 95.34810638427734,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 7,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 95.5008316040039,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 8,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 95.59956359863281,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 9,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 95.66390228271484,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 10,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 95.72268676757812,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:21:59.374Z",
+      "operator": "Bean",
+      "fingerprint": "8ce2682bee25643d8953b6aff58f1b3b63912edc8d53bc40959d7e31b265c844"
+    },
+    {
+      "raceId": "573cd296-2fe3-46dc-b962-391c81dead45",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-2",
+        "number": 2
+      },
+      "track": {
+        "id": 10006,
+        "name": "Tokyo",
+        "distance": 2300,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 2
+      },
+      "rows": [
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 1,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 109.71063995361328,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 4
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 2,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 110.0398941040039,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 2
+        },
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 3,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 110.34275817871094,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 1
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 4,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 110.36619567871094,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 5,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 110.98304748535156,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 6,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 111.0183334350586,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 7,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 111.02218627929688,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 8,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 111.27814483642578,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 9,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 111.33399200439453,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 10,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 111.56656646728516,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:26:34.255Z",
+      "operator": "Bean",
+      "fingerprint": "55ad283cbcfd3fc7e4bab7bd89753b7ab329daafd1ebbbe7b6f6b1231473ac8e"
+    },
+    {
+      "raceId": "8e6d6f7c-d08c-4780-8bba-2f47a6d62601",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-3",
+        "number": 3
+      },
+      "track": {
+        "id": 10008,
+        "name": "Kyoto",
+        "distance": 2200,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 2
+      },
+      "rows": [
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 1,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 104.92108154296875,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 4
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 2,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 105.15713500976562,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 2
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 3,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 105.35833740234375,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 1
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 4,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 105.38652801513672,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 5,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 105.48389434814453,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 6,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 105.54010009765625,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 7,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 105.63560485839844,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 8,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 105.70841217041016,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 9,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 105.82501220703125,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 10,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 106.0404281616211,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:32:24.200Z",
+      "operator": "Bean",
+      "fingerprint": "4a819c47842e33946aeb8f27c4411cf436b432106249e4bf98724dc9c3157545"
+    },
+    {
+      "raceId": "ab3833ac-968c-4146-8ff2-362d70690022",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-4",
+        "number": 4
+      },
+      "track": {
+        "id": 10009,
+        "name": "Hanshin",
+        "distance": 2400,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 4
+      },
+      "rows": [
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 1,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 115.42361450195312,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 4
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 2,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 115.42842102050781,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 2
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 3,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 115.60807037353516,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 1
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 4,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 115.77467346191406,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 5,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 116.00184631347656,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 6,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 116.03562927246094,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 7,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 116.30775451660156,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 8,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 116.53012084960938,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 9,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 116.71484375,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 10,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 116.9401626586914,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:38:45.738Z",
+      "operator": "Bean",
+      "fingerprint": "0eeca36878fb0a1fc3fcdf245467b531c3c264a106e11bcaf0dbe202714d45ad"
+    },
+    {
+      "raceId": "0a7c1096-ec90-4fa8-9408-eb783b302863",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-5",
+        "number": 5
+      },
+      "track": {
+        "id": 10009,
+        "name": "Hanshin",
+        "distance": 2600,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 2
+      },
+      "rows": [
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 1,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 126.49072265625,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 4
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 2,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 126.55791473388672,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 2
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 3,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 126.62919616699219,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 1
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 4,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 126.94898223876953,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 5,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 126.96324157714844,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 6,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 127.23238372802734,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 7,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 127.2481918334961,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 8,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 127.66935729980469,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 9,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 127.67701721191406,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 10,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 127.82330322265625,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:45:22.688Z",
+      "operator": "Bean",
+      "fingerprint": "12ae6bc27dd845b7d276ce14647fe71e6454496b9e273205a3e9e1171addaf2e"
+    },
+    {
+      "raceId": "56b27b89-8d08-4458-89ae-d8b9849a80c8",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-6",
+        "number": 6
+      },
+      "track": {
+        "id": 10005,
+        "name": "Nakayama",
+        "distance": 2500,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 2
+      },
+      "rows": [
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 1,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 120.69386291503906,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 4
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 2,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 120.91976928710938,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 2
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 3,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 121.25633239746094,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 1
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 4,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 121.3841552734375,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 5,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 121.5101547241211,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 6,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 121.6915054321289,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 7,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 121.7998046875,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 8,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 121.82102966308594,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 9,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 121.9159164428711,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 10,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 122.37493133544922,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:50:40.835Z",
+      "operator": "Bean",
+      "fingerprint": "cca4b3c9c0bce284b0d1346a048d1563759915073d177981ba1623a356875568"
+    },
+    {
+      "raceId": "e9285554-5826-460f-b427-89bc33db8b89",
+      "match": {
+        "id": "ddt2-r4-m1",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final"
+      },
+      "heat": {
+        "id": "ddt2-r4-m1-race-7",
+        "number": 7
+      },
+      "track": {
+        "id": 10001,
+        "name": "Sapporo",
+        "distance": 1200,
+        "surface": 1,
+        "going": 1,
+        "weather": 1,
+        "season": 2
+      },
+      "rows": [
+        {
+          "index": 3,
+          "gate": 4,
+          "post": 4,
+          "rank": 1,
+          "name": "Mayano Top Gun",
+          "card": 102401,
+          "trainer": "Iviers",
+          "owner": "Iviers",
+          "style": 3,
+          "finishTime": 55.87606430053711,
+          "playerId": "ddt2-1622b2b4392d4aa73fac",
+          "playerName": "Iviers",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 4
+        },
+        {
+          "index": 7,
+          "gate": 8,
+          "post": 7,
+          "rank": 2,
+          "name": "Mihono Bourbon",
+          "card": 102602,
+          "trainer": "JeryDream",
+          "owner": "JeryDream",
+          "style": 1,
+          "finishTime": 55.99043655395508,
+          "playerId": "ddt2-0cc068728e0dd231d9e3",
+          "playerName": "JeryDream",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 2
+        },
+        {
+          "index": 4,
+          "gate": 5,
+          "post": 5,
+          "rank": 3,
+          "name": "Oguri Cap",
+          "card": 100601,
+          "trainer": "Raykini",
+          "owner": "Raykini",
+          "style": 3,
+          "finishTime": 56.077632904052734,
+          "playerId": "ddt2-d1185dc3a3791f6b5b3b",
+          "playerName": "Raykini",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 1
+        },
+        {
+          "index": 1,
+          "gate": 2,
+          "post": 2,
+          "rank": 4,
+          "name": "Maruzensky",
+          "card": 100401,
+          "trainer": "Kitasan",
+          "owner": "Kitasan",
+          "style": 1,
+          "finishTime": 56.495357513427734,
+          "playerId": "ddt2-0a88f887926b7ea270fb",
+          "playerName": "Kitasan",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 6,
+          "gate": 7,
+          "post": 7,
+          "rank": 5,
+          "name": "Daitaku Helios",
+          "card": 106501,
+          "trainer": "Reece",
+          "owner": "Reece",
+          "style": 1,
+          "finishTime": 56.77647399902344,
+          "playerId": "ddt2-f802ab1f7ba334c9f2e9",
+          "playerName": "Reeces Puffs",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 2,
+          "gate": 3,
+          "post": 3,
+          "rank": 6,
+          "name": "Special Week",
+          "card": 100102,
+          "trainer": "Essential",
+          "owner": "Essential",
+          "style": 3,
+          "finishTime": 57.623748779296875,
+          "playerId": "ddt2-f7ec70f65d771a2dcca8",
+          "playerName": "Essential",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 8,
+          "gate": 9,
+          "post": 8,
+          "rank": 7,
+          "name": "Tosen Jordan",
+          "card": 104801,
+          "trainer": "WCH",
+          "owner": "WCH",
+          "style": 2,
+          "finishTime": 57.6600341796875,
+          "playerId": "ddt2-38ef20227b726003da37",
+          "playerName": "WCH",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 0,
+          "gate": 1,
+          "post": 1,
+          "rank": 8,
+          "name": "Ines Fujin",
+          "card": 103102,
+          "trainer": "Fabino",
+          "owner": "Fabino",
+          "style": 1,
+          "finishTime": 58.25143814086914,
+          "playerId": "ddt2-bf478890f1b12da2c949",
+          "playerName": "Fabino",
+          "team": "Dominance",
+          "teamId": "dominance",
+          "points": 0
+        },
+        {
+          "index": 9,
+          "gate": 10,
+          "post": 8,
+          "rank": 9,
+          "name": "T.M. Opera O",
+          "card": 101502,
+          "trainer": "Flyingsparkz",
+          "owner": "Flyingsparkz",
+          "style": 1,
+          "finishTime": 58.49469757080078,
+          "playerId": "ddt2-76759992401f1fbc76fe",
+          "playerName": "Flyingsparkz",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        },
+        {
+          "index": 5,
+          "gate": 6,
+          "post": 6,
+          "rank": 10,
+          "name": "Seiun Sky",
+          "card": 102001,
+          "trainer": "Fizzle",
+          "owner": "Fizzle",
+          "style": 1,
+          "finishTime": 58.56536865234375,
+          "playerId": "ddt2-651993d0b23d57c3f07f",
+          "playerName": "Fizzle",
+          "team": "Dominant H",
+          "teamId": "dominant-h",
+          "points": 0
+        }
+      ],
+      "rules": {
+        "points": [
+          4,
+          2,
+          1
+        ],
+        "tiebreak": "shared",
+        "aggregation": "sum",
+        "unlistedPlaces": 0
+      },
+      "approvedAt": "2026-12-07T16:57:18.598Z",
+      "operator": "Bean",
+      "fingerprint": "e2915867dd59ee903d265f79ce1b1ffdd41565e14919ef06a30c1788e7f08d62"
     }
   ],
   "standings": {
@@ -12234,19 +13683,19 @@
       {
         "id": "ddt2-1622b2b4392d4aa73fac",
         "name": "Iviers",
-        "points": 24,
-        "entries": 14,
+        "points": 28,
+        "entries": 21,
         "finishes": [
-          5,
+          6,
           2,
           0,
           2,
           0,
+          3,
           2,
+          4,
           1,
-          2,
-          0,
-          0,
+          1,
           0,
           0,
           0,
@@ -12271,6 +13720,47 @@
           0
         ],
         "rank": 1
+      },
+      {
+        "id": "ddt2-f7ec70f65d771a2dcca8",
+        "name": "Essential",
+        "points": 21,
+        "entries": 21,
+        "finishes": [
+          4,
+          2,
+          1,
+          1,
+          3,
+          4,
+          3,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
       },
       {
         "id": "ddt2-e52f65f74b279104b409",
@@ -12311,24 +13801,24 @@
           0,
           0
         ],
-        "rank": 2
+        "rank": 3
       },
       {
-        "id": "ddt2-f7ec70f65d771a2dcca8",
-        "name": "Essential",
-        "points": 16,
-        "entries": 14,
+        "id": "ddt2-bf478890f1b12da2c949",
+        "name": "Fabino",
+        "points": 18,
+        "entries": 21,
         "finishes": [
+          2,
+          4,
+          2,
+          1,
+          4,
+          2,
           3,
           2,
-          0,
           0,
           1,
-          3,
-          2,
-          0,
-          0,
-          3,
           0,
           0,
           0,
@@ -12352,7 +13842,89 @@
           0,
           0
         ],
-        "rank": 3
+        "rank": 4
+      },
+      {
+        "id": "ddt2-f802ab1f7ba334c9f2e9",
+        "name": "Reeces Puffs",
+        "points": 17,
+        "entries": 19,
+        "finishes": [
+          3,
+          0,
+          5,
+          0,
+          7,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 5
+      },
+      {
+        "id": "ddt2-76759992401f1fbc76fe",
+        "name": "Flyingsparkz",
+        "points": 16,
+        "entries": 19,
+        "finishes": [
+          1,
+          6,
+          0,
+          0,
+          0,
+          2,
+          1,
+          2,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 6
       },
       {
         "id": "ddt2-618a3d5fc4ebbc45804e",
@@ -12393,7 +13965,130 @@
           0,
           0
         ],
-        "rank": 3
+        "rank": 6
+      },
+      {
+        "id": "ddt2-651993d0b23d57c3f07f",
+        "name": "Fizzle",
+        "points": 15,
+        "entries": 19,
+        "finishes": [
+          3,
+          1,
+          1,
+          8,
+          1,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 8
+      },
+      {
+        "id": "ddt2-0a88f887926b7ea270fb",
+        "name": "Kitasan",
+        "points": 15,
+        "entries": 19,
+        "finishes": [
+          3,
+          1,
+          1,
+          6,
+          2,
+          0,
+          0,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 8
+      },
+      {
+        "id": "ddt2-0cc068728e0dd231d9e3",
+        "name": "JeryDream",
+        "points": 14,
+        "entries": 19,
+        "finishes": [
+          2,
+          1,
+          4,
+          0,
+          0,
+          1,
+          2,
+          0,
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 10
       },
       {
         "id": "ddt2-47b0c2931d2b136a2288",
@@ -12434,7 +14129,7 @@
           0,
           0
         ],
-        "rank": 5
+        "rank": 10
       },
       {
         "id": "ddt2-851600275a78adc6225a",
@@ -12475,89 +14170,7 @@
           0,
           0
         ],
-        "rank": 6
-      },
-      {
-        "id": "ddt2-76759992401f1fbc76fe",
-        "name": "Flyingsparkz",
-        "points": 12,
-        "entries": 12,
-        "finishes": [
-          1,
-          4,
-          0,
-          0,
-          0,
-          2,
-          1,
-          1,
-          2,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 7
-      },
-      {
-        "id": "ddt2-0a88f887926b7ea270fb",
-        "name": "Kitasan",
-        "points": 12,
-        "entries": 12,
-        "finishes": [
-          3,
-          0,
-          0,
-          3,
-          1,
-          0,
-          0,
-          3,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 7
+        "rank": 12
       },
       {
         "id": "ddt2-2c93016beaef3044c6c0",
@@ -12598,7 +14211,7 @@
           0,
           0
         ],
-        "rank": 7
+        "rank": 13
       },
       {
         "id": "ddt2-7df2067715d71d026746",
@@ -12639,7 +14252,7 @@
           0,
           0
         ],
-        "rank": 7
+        "rank": 13
       },
       {
         "id": "ddt2-7fb8623aa60aeef39fc6",
@@ -12680,48 +14293,7 @@
           0,
           0
         ],
-        "rank": 11
-      },
-      {
-        "id": "ddt2-651993d0b23d57c3f07f",
-        "name": "Fizzle",
-        "points": 11,
-        "entries": 12,
-        "finishes": [
-          2,
-          1,
-          1,
-          5,
-          1,
-          0,
-          1,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 11
+        "rank": 15
       },
       {
         "id": "ddt2-9edaa0c5b701caa7ddb0",
@@ -12762,7 +14334,7 @@
           0,
           0
         ],
-        "rank": 11
+        "rank": 15
       },
       {
         "id": "ddt2-41faa40950e3d9f4b225",
@@ -12803,7 +14375,7 @@
           0,
           0
         ],
-        "rank": 11
+        "rank": 15
       },
       {
         "id": "ddt2-01a869b7809a8c914ad0",
@@ -12844,48 +14416,7 @@
           0,
           0
         ],
-        "rank": 11
-      },
-      {
-        "id": "ddt2-f802ab1f7ba334c9f2e9",
-        "name": "Reeces Puffs",
-        "points": 11,
-        "entries": 12,
-        "finishes": [
-          2,
-          0,
-          3,
-          0,
-          5,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 11
+        "rank": 15
       },
       {
         "id": "ddt2-c02e858ab02d40e94c1c",
@@ -12926,7 +14457,7 @@
           0,
           0
         ],
-        "rank": 11
+        "rank": 15
       },
       {
         "id": "ddt2-50556d53d3bd5a19ce4d",
@@ -12967,7 +14498,7 @@
           0,
           0
         ],
-        "rank": 18
+        "rank": 20
       },
       {
         "id": "ddt2-524eef85bd8a883ef772",
@@ -13008,7 +14539,7 @@
           0,
           0
         ],
-        "rank": 18
+        "rank": 20
       },
       {
         "id": "ddt2-b6af81ab6915df763e6a",
@@ -13049,7 +14580,7 @@
           0,
           0
         ],
-        "rank": 18
+        "rank": 20
       },
       {
         "id": "ddt2-4f5576f398596b2c46b0",
@@ -13090,7 +14621,7 @@
           0,
           0
         ],
-        "rank": 18
+        "rank": 20
       },
       {
         "id": "ddt2-d45b3fea72bb0ec31bb2",
@@ -13131,7 +14662,7 @@
           0,
           0
         ],
-        "rank": 22
+        "rank": 24
       },
       {
         "id": "ddt2-e1e33c865faea34c4a43",
@@ -13172,7 +14703,7 @@
           0,
           0
         ],
-        "rank": 22
+        "rank": 24
       },
       {
         "id": "ddt2-13785fdcd8f5df3d8d10",
@@ -13213,7 +14744,7 @@
           0,
           0
         ],
-        "rank": 22
+        "rank": 24
       },
       {
         "id": "ddt2-200eb3c1547a480102a8",
@@ -13254,48 +14785,7 @@
           0,
           0
         ],
-        "rank": 25
-      },
-      {
-        "id": "ddt2-bf478890f1b12da2c949",
-        "name": "Fabino",
-        "points": 8,
-        "entries": 14,
-        "finishes": [
-          1,
-          1,
-          2,
-          1,
-          4,
-          0,
-          3,
-          1,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 25
+        "rank": 27
       },
       {
         "id": "ddt2-2d98473e69f4837d96aa",
@@ -13336,7 +14826,48 @@
           0,
           0
         ],
-        "rank": 25
+        "rank": 27
+      },
+      {
+        "id": "ddt2-d1185dc3a3791f6b5b3b",
+        "name": "Raykini",
+        "points": 8,
+        "entries": 21,
+        "finishes": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          4,
+          3,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 27
       },
       {
         "id": "ddt2-0763b5c79619aad0b345",
@@ -13377,7 +14908,7 @@
           0,
           0
         ],
-        "rank": 28
+        "rank": 30
       },
       {
         "id": "ddt2-ea7460c22fa8211eceea",
@@ -13418,7 +14949,7 @@
           0,
           0
         ],
-        "rank": 28
+        "rank": 30
       },
       {
         "id": "ddt2-596e9c93fba9b03c0f66",
@@ -13459,7 +14990,7 @@
           0,
           0
         ],
-        "rank": 30
+        "rank": 32
       },
       {
         "id": "ddt2-a1205c6f6b906f0c3f48",
@@ -13500,48 +15031,7 @@
           0,
           0
         ],
-        "rank": 30
-      },
-      {
-        "id": "ddt2-0cc068728e0dd231d9e3",
-        "name": "JeryDream",
-        "points": 6,
-        "entries": 12,
-        "finishes": [
-          1,
-          0,
-          2,
-          0,
-          0,
-          1,
-          1,
-          0,
-          2,
-          5,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 30
+        "rank": 32
       },
       {
         "id": "ddt2-63503fe82de384c96b41",
@@ -13582,7 +15072,7 @@
           0,
           0
         ],
-        "rank": 33
+        "rank": 34
       },
       {
         "id": "ddt2-bd0ab91f877ca06172e6",
@@ -13623,7 +15113,7 @@
           0,
           0
         ],
-        "rank": 33
+        "rank": 34
       },
       {
         "id": "ddt2-6e2dc177b4b14e6b6c08",
@@ -13664,24 +15154,24 @@
           0,
           0
         ],
-        "rank": 33
+        "rank": 34
       },
       {
         "id": "ddt2-38ef20227b726003da37",
         "name": "WCH",
         "points": 5,
-        "entries": 14,
+        "entries": 21,
         "finishes": [
           0,
           2,
           1,
           3,
-          1,
-          0,
-          1,
+          3,
           2,
+          2,
+          3,
           4,
-          0,
+          1,
           0,
           0,
           0,
@@ -13705,7 +15195,7 @@
           0,
           0
         ],
-        "rank": 33
+        "rank": 34
       },
       {
         "id": "ddt2-20f5f0d9e787789f8124",
@@ -13746,7 +15236,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-19f0b05369f3d3879aee",
@@ -13787,7 +15277,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-689a9f4467d1801b469a",
@@ -13828,7 +15318,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-e2ef8d12791b955a4d37",
@@ -13869,7 +15359,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-6f8dc928ee31c5868704",
@@ -13910,7 +15400,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-3dad5f5279199a3ee74c",
@@ -13951,7 +15441,7 @@
           0,
           0
         ],
-        "rank": 37
+        "rank": 38
       },
       {
         "id": "ddt2-7f7ef215a03990005ec3",
@@ -13992,48 +15482,7 @@
           0,
           0
         ],
-        "rank": 43
-      },
-      {
-        "id": "ddt2-d1185dc3a3791f6b5b3b",
-        "name": "Raykini",
-        "points": 3,
-        "entries": 14,
-        "finishes": [
-          0,
-          1,
-          1,
-          1,
-          2,
-          2,
-          2,
-          2,
-          2,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "rank": 43
+        "rank": 44
       },
       {
         "id": "ddt2-b5daf5167ff4c0e10308",
@@ -14074,7 +15523,7 @@
           0,
           0
         ],
-        "rank": 43
+        "rank": 44
       },
       {
         "id": "ddt2-8321fe1f5274b2f95a33",
@@ -14696,19 +16145,19 @@
       {
         "id": "Dominance",
         "name": "Dominance",
-        "points": 56,
-        "entries": 70,
+        "points": 80,
+        "entries": 105,
         "finishes": [
-          9,
-          8,
-          4,
-          7,
-          8,
-          7,
-          9,
-          7,
+          13,
+          11,
           6,
-          5,
+          8,
+          12,
+          13,
+          14,
+          12,
+          7,
+          9,
           0,
           0,
           0,
@@ -14737,19 +16186,19 @@
       {
         "id": "Dominant H",
         "name": "Dominant H",
-        "points": 52,
-        "entries": 60,
+        "points": 77,
+        "entries": 95,
         "finishes": [
+          12,
           9,
+          11,
+          14,
+          10,
           5,
           6,
-          8,
-          7,
-          4,
-          4,
-          4,
           6,
-          7,
+          12,
+          10,
           0,
           0,
           0,
@@ -32921,8 +34370,1827 @@
             ]
           }
         }
+      },
+      {
+        "id": "ddt2-r4-m1",
+        "siteMatchId": "r4-m1",
+        "siteRoundId": "R4",
+        "name": "Dominance vs Dominant H",
+        "round": "Grand Final",
+        "stage": "Grand Final",
+        "teams": [
+          {
+            "id": "dominance",
+            "name": "Dominance",
+            "players": [
+              {
+                "id": "ddt2-f7ec70f65d771a2dcca8",
+                "name": "Essential",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-38ef20227b726003da37",
+                "name": "WCH",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-bf478890f1b12da2c949",
+                "name": "Fabino",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-1622b2b4392d4aa73fac",
+                "name": "Iviers",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-d1185dc3a3791f6b5b3b",
+                "name": "Raykini",
+                "gameName": ""
+              }
+            ],
+            "points": 24
+          },
+          {
+            "id": "dominant-h",
+            "name": "Dominant H",
+            "players": [
+              {
+                "id": "ddt2-651993d0b23d57c3f07f",
+                "name": "Fizzle",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-76759992401f1fbc76fe",
+                "name": "Flyingsparkz",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-f802ab1f7ba334c9f2e9",
+                "name": "Reeces Puffs",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-0cc068728e0dd231d9e3",
+                "name": "JeryDream",
+                "gameName": ""
+              },
+              {
+                "id": "ddt2-0a88f887926b7ea270fb",
+                "name": "Kitasan",
+                "gameName": ""
+              }
+            ],
+            "points": 25
+          }
+        ],
+        "automaticScores": {
+          "dominance": 24,
+          "dominant-h": 25
+        },
+        "races": [
+          {
+            "id": "507335e8-d448-468c-bc84-a53c88aa14e5",
+            "heatId": "ddt2-r4-m1-race-1",
+            "number": 1,
+            "manual": false
+          },
+          {
+            "id": "573cd296-2fe3-46dc-b962-391c81dead45",
+            "heatId": "ddt2-r4-m1-race-2",
+            "number": 2,
+            "manual": false
+          },
+          {
+            "id": "8e6d6f7c-d08c-4780-8bba-2f47a6d62601",
+            "heatId": "ddt2-r4-m1-race-3",
+            "number": 3,
+            "manual": false
+          },
+          {
+            "id": "ab3833ac-968c-4146-8ff2-362d70690022",
+            "heatId": "ddt2-r4-m1-race-4",
+            "number": 4,
+            "manual": false
+          },
+          {
+            "id": "0a7c1096-ec90-4fa8-9408-eb783b302863",
+            "heatId": "ddt2-r4-m1-race-5",
+            "number": 5,
+            "manual": false
+          },
+          {
+            "id": "56b27b89-8d08-4458-89ae-d8b9849a80c8",
+            "heatId": "ddt2-r4-m1-race-6",
+            "number": 6,
+            "manual": false
+          },
+          {
+            "id": "e9285554-5826-460f-b427-89bc33db8b89",
+            "heatId": "ddt2-r4-m1-race-7",
+            "number": 7,
+            "manual": false
+          }
+        ],
+        "raceCount": 7,
+        "target": 25,
+        "standardRaces": 6,
+        "maxRaces": 7,
+        "scoreKey": "{\"scores\":[[\"dominance\",24],[\"dominant-h\",25]],\"races\":[\"507335e8-d448-468c-bc84-a53c88aa14e5\",\"573cd296-2fe3-46dc-b962-391c81dead45\",\"8e6d6f7c-d08c-4780-8bba-2f47a6d62601\",\"ab3833ac-968c-4146-8ff2-362d70690022\",\"0a7c1096-ec90-4fa8-9408-eb783b302863\",\"56b27b89-8d08-4458-89ae-d8b9849a80c8\",\"e9285554-5826-460f-b427-89bc33db8b89\"],\"manual\":null}",
+        "status": "confirmed",
+        "leaderId": "dominant-h",
+        "consecutive": true,
+        "winnerId": "dominant-h",
+        "manualOverride": null,
+        "decision": {
+          "id": "4d580706-8e42-4949-9c06-e759c309b3f6",
+          "matchId": "ddt2-r4-m1",
+          "kind": "outcome",
+          "status": "approved",
+          "reason": "Matchup finalized",
+          "createdAt": "2026-12-07T17:01:39.818Z",
+          "baseKey": "{\"scores\":[[\"dominance\",24],[\"dominant-h\",25]],\"races\":[\"507335e8-d448-468c-bc84-a53c88aa14e5\",\"573cd296-2fe3-46dc-b962-391c81dead45\",\"8e6d6f7c-d08c-4780-8bba-2f47a6d62601\",\"ab3833ac-968c-4146-8ff2-362d70690022\",\"0a7c1096-ec90-4fa8-9408-eb783b302863\",\"56b27b89-8d08-4458-89ae-d8b9849a80c8\",\"e9285554-5826-460f-b427-89bc33db8b89\"],\"manual\":null}",
+          "winnerId": "dominant-h",
+          "scoreKey": "{\"scores\":[[\"dominance\",24],[\"dominant-h\",25]],\"races\":[\"507335e8-d448-468c-bc84-a53c88aa14e5\",\"573cd296-2fe3-46dc-b962-391c81dead45\",\"8e6d6f7c-d08c-4780-8bba-2f47a6d62601\",\"ab3833ac-968c-4146-8ff2-362d70690022\",\"0a7c1096-ec90-4fa8-9408-eb783b302863\",\"56b27b89-8d08-4458-89ae-d8b9849a80c8\",\"e9285554-5826-460f-b427-89bc33db8b89\"],\"manual\":null}",
+          "approval": {
+            "operator": "Bean",
+            "at": "2026-12-07T17:01:44.475Z"
+          }
+        },
+        "canRace": false,
+        "builds": {
+          "ddt2-d1185dc3a3791f6b5b3b": {
+            "stats": {
+              "Speed": 1231,
+              "Stamina": 941,
+              "Power": 1234,
+              "Guts": 598,
+              "Wit": 872
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "B",
+              "Sprint": "A",
+              "Mile": "A",
+              "Medium": "A",
+              "Long": "A",
+              "Front": "F",
+              "Pace": "A",
+              "Late": "A",
+              "End": "D"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30101
+              },
+              {
+                "id": 30054
+              },
+              {
+                "id": 10060
+              },
+              {
+                "id": 30123
+              }
+            ],
+            "skills": [
+              {
+                "id": 100061,
+                "name": "Triumphant Pulse",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200461,
+                "name": "It's On!",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200601,
+                "name": "On Your Left!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200612,
+                "name": "Outer Swell",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200722,
+                "name": "Up-Tempo",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201112,
+                "name": "Medium Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201392,
+                "name": "Late Surger Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201422,
+                "name": "A Small Breather",
+                "level": null,
+                "icon": 20021,
+                "rarity": 1
+              },
+              {
+                "id": 201641,
+                "name": "Lone Wolf",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 201702,
+                "name": "All I've Got",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202471,
+                "name": "Hot Pursuit",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 202531,
+                "name": "Superb Gait",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              }
+            ]
+          },
+          "ddt2-bf478890f1b12da2c949": {
+            "stats": {
+              "Speed": 1295,
+              "Stamina": 923,
+              "Power": 1082,
+              "Guts": 638,
+              "Wit": 1159
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "G",
+              "Sprint": "G",
+              "Mile": "A",
+              "Medium": "A",
+              "Long": "A",
+              "Front": "S",
+              "Pace": "C",
+              "Late": "G",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30016
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30052
+              },
+              {
+                "id": 30066
+              },
+              {
+                "id": 30134
+              }
+            ],
+            "skills": [
+              {
+                "id": 110311,
+                "name": "Fresh☆Parlor",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200182,
+                "name": "Summer Runner ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200351,
+                "name": "Swinging Maestro",
+                "level": null,
+                "icon": 20022,
+                "rarity": 2
+              },
+              {
+                "id": 200362,
+                "name": "Straightaway Adept",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200452,
+                "name": "Prudent Positioning",
+                "level": null,
+                "icon": 20051,
+                "rarity": 1
+              },
+              {
+                "id": 200531,
+                "name": "Taking the Lead",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 201242,
+                "name": "Front Runner Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201252,
+                "name": "Front Runner Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201262,
+                "name": "Dodging Danger",
+                "level": null,
+                "icon": 20051,
+                "rarity": 1
+              },
+              {
+                "id": 201271,
+                "name": "Top Runner",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 201522,
+                "name": "Front Runner Savvy ○",
+                "level": null,
+                "icon": 10051,
+                "rarity": 1
+              },
+              {
+                "id": 201601,
+                "name": "Groundwork",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201661,
+                "name": "Playtime's Over!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210052,
+                "name": "Ignited Spirit WIT",
+                "level": null,
+                "icon": 20131,
+                "rarity": 1
+              },
+              {
+                "id": 900201,
+                "name": "Angling and Scheming",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 103102111,
+                "name": "Perfect ♪ Order Up!",
+                "level": null,
+                "icon": 20066,
+                "rarity": 6
+              }
+            ]
+          },
+          "ddt2-0cc068728e0dd231d9e3": {
+            "stats": {
+              "Speed": 1300,
+              "Stamina": 983,
+              "Power": 1173,
+              "Guts": 614,
+              "Wit": 1086
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "G",
+              "Sprint": "A",
+              "Mile": "A",
+              "Medium": "A",
+              "Long": "S",
+              "Front": "A",
+              "Pace": "E",
+              "Late": "G",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30010
+              },
+              {
+                "id": 30016
+              },
+              {
+                "id": 20050
+              },
+              {
+                "id": 30036
+              },
+              {
+                "id": 30107
+              }
+            ],
+            "skills": [
+              {
+                "id": 110261,
+                "name": "Operation Cacao",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200152,
+                "name": "Firm Conditions ○",
+                "level": null,
+                "icon": 10031,
+                "rarity": 1
+              },
+              {
+                "id": 200182,
+                "name": "Summer Runner ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200532,
+                "name": "Early Lead",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201242,
+                "name": "Front Runner Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201271,
+                "name": "Top Runner",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 201522,
+                "name": "Front Runner Savvy ○",
+                "level": null,
+                "icon": 10051,
+                "rarity": 1
+              },
+              {
+                "id": 201601,
+                "name": "Groundwork",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201611,
+                "name": "Tail Held High",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201631,
+                "name": "Sympathy",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 201661,
+                "name": "Playtime's Over!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202552,
+                "name": "High Speed",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210011,
+                "name": "Burning Spirit SPD",
+                "level": null,
+                "icon": 20102,
+                "rarity": 2
+              },
+              {
+                "id": 900041,
+                "name": "Red Shift/LP1211-M",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 910681,
+                "name": "Bring on the Banquet!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 102602111,
+                "name": "Malfunction Mitigation",
+                "level": null,
+                "icon": 20016,
+                "rarity": 6
+              }
+            ]
+          },
+          "ddt2-0a88f887926b7ea270fb": {
+            "stats": {
+              "Speed": 1246,
+              "Stamina": 1003,
+              "Power": 945,
+              "Guts": 595,
+              "Wit": 1184
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "D",
+              "Sprint": "B",
+              "Mile": "A",
+              "Medium": "S",
+              "Long": "A",
+              "Front": "S",
+              "Pace": "E",
+              "Late": "G",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30010
+              },
+              {
+                "id": 30074
+              },
+              {
+                "id": 30066
+              },
+              {
+                "id": 30036
+              }
+            ],
+            "skills": [
+              {
+                "id": 100041,
+                "name": "Red Shift/LP1211-M",
+                "level": 5,
+                "icon": 20043,
+                "rarity": 5
+              },
+              {
+                "id": 200142,
+                "name": "Non-Standard Distance ○",
+                "level": null,
+                "icon": 10021,
+                "rarity": 1
+              },
+              {
+                "id": 200151,
+                "name": "Firm Conditions ◎",
+                "level": null,
+                "icon": 10031,
+                "rarity": 1
+              },
+              {
+                "id": 200211,
+                "name": "Sunny Days ◎",
+                "level": null,
+                "icon": 10041,
+                "rarity": 1
+              },
+              {
+                "id": 200362,
+                "name": "Straightaway Adept",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200452,
+                "name": "Prudent Positioning",
+                "level": null,
+                "icon": 20051,
+                "rarity": 1
+              },
+              {
+                "id": 200461,
+                "name": "It's On!",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200531,
+                "name": "Taking the Lead",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 201101,
+                "name": "Medium Straightaways ◎",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201241,
+                "name": "Front Runner Straightaways ◎",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201252,
+                "name": "Front Runner Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201262,
+                "name": "Dodging Danger",
+                "level": null,
+                "icon": 20051,
+                "rarity": 1
+              },
+              {
+                "id": 201611,
+                "name": "Tail Held High",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201631,
+                "name": "Sympathy",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 201641,
+                "name": "Lone Wolf",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 202462,
+                "name": "Firm Resolve",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202531,
+                "name": "Superb Gait",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 202552,
+                "name": "High Speed",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 900201,
+                "name": "Angling and Scheming",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 910261,
+                "name": "Operation Cacao",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 910681,
+                "name": "Bring on the Banquet!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              }
+            ]
+          },
+          "ddt2-f7ec70f65d771a2dcca8": {
+            "stats": {
+              "Speed": 1251,
+              "Stamina": 844,
+              "Power": 1214,
+              "Guts": 599,
+              "Wit": 1176
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "G",
+              "Sprint": "F",
+              "Mile": "C",
+              "Medium": "S",
+              "Long": "A",
+              "Front": "G",
+              "Pace": "A",
+              "Late": "A",
+              "End": "C"
+            },
+            "support": [
+              {
+                "id": 30078
+              },
+              {
+                "id": 30028
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30010
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30123
+              }
+            ],
+            "skills": [
+              {
+                "id": 110011,
+                "name": "Dazzl'n ♪ Diver",
+                "level": 5,
+                "icon": 20023,
+                "rarity": 5
+              },
+              {
+                "id": 200012,
+                "name": "Right-Handed ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200152,
+                "name": "Firm Conditions ○",
+                "level": null,
+                "icon": 10031,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200602,
+                "name": "Slick Surge",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201591,
+                "name": "Uma Stan",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201611,
+                "name": "Tail Held High",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201661,
+                "name": "Playtime's Over!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201702,
+                "name": "All I've Got",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202532,
+                "name": "Graceful Gait",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210012,
+                "name": "Ignited Spirit SPD",
+                "level": null,
+                "icon": 20101,
+                "rarity": 1
+              },
+              {
+                "id": 900061,
+                "name": "Triumphant Pulse",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 900271,
+                "name": "Let's Pump Some Iron!",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 900591,
+                "name": "Moving Past, and Beyond",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 100102111,
+                "name": "Sunshine 'n' Spirit!",
+                "level": null,
+                "icon": 20016,
+                "rarity": 6
+              },
+              {
+                "id": 100102211,
+                "name": "Ruler of Summer",
+                "level": null,
+                "icon": 20016,
+                "rarity": 6
+              }
+            ]
+          },
+          "ddt2-38ef20227b726003da37": {
+            "stats": {
+              "Speed": 1283,
+              "Stamina": 838,
+              "Power": 1060,
+              "Guts": 656,
+              "Wit": 1016
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "G",
+              "Sprint": "G",
+              "Mile": "F",
+              "Medium": "A",
+              "Long": "A",
+              "Front": "C",
+              "Pace": "A",
+              "Late": "B",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30101
+              },
+              {
+                "id": 20002
+              },
+              {
+                "id": 30036
+              },
+              {
+                "id": 30010
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30028
+              }
+            ],
+            "skills": [
+              {
+                "id": 100481,
+                "name": "Pop & Polish",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200371,
+                "name": "Rushing Gale!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200461,
+                "name": "It's On!",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200582,
+                "name": "Prepared to Pass",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201112,
+                "name": "Medium Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201532,
+                "name": "Pace Chaser Savvy ○",
+                "level": null,
+                "icon": 10051,
+                "rarity": 1
+              },
+              {
+                "id": 201902,
+                "name": "Head-On",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 202371,
+                "name": "Unstoppable",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 202532,
+                "name": "Graceful Gait",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210012,
+                "name": "Ignited Spirit SPD",
+                "level": null,
+                "icon": 20101,
+                "rarity": 1
+              },
+              {
+                "id": 900271,
+                "name": "Let's Pump Some Iron!",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 104801111,
+                "name": "Lezzgo!",
+                "level": null,
+                "icon": 20046,
+                "rarity": 6
+              },
+              {
+                "id": 104801211,
+                "name": "Trendsetter",
+                "level": null,
+                "icon": 20026,
+                "rarity": 6
+              }
+            ]
+          },
+          "ddt2-f802ab1f7ba334c9f2e9": {
+            "stats": {
+              "Speed": 1279,
+              "Stamina": 1032,
+              "Power": 1001,
+              "Guts": 704,
+              "Wit": 981
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "G",
+              "Sprint": "B",
+              "Mile": "A",
+              "Medium": "S",
+              "Long": "S",
+              "Front": "A",
+              "Pace": "A",
+              "Late": "G",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30115
+              },
+              {
+                "id": 20050
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30036
+              }
+            ],
+            "skills": [
+              {
+                "id": 100651,
+                "name": "Hands in the Air Like Ya Don't Care!",
+                "level": 2,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200152,
+                "name": "Firm Conditions ○",
+                "level": null,
+                "icon": 10031,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200352,
+                "name": "Corner Recovery ○",
+                "level": null,
+                "icon": 20021,
+                "rarity": 1
+              },
+              {
+                "id": 200362,
+                "name": "Straightaway Adept",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200531,
+                "name": "Taking the Lead",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200542,
+                "name": "Fast-Paced",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201192,
+                "name": "Keeping the Lead",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201242,
+                "name": "Front Runner Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201252,
+                "name": "Front Runner Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201522,
+                "name": "Front Runner Savvy ○",
+                "level": null,
+                "icon": 10051,
+                "rarity": 1
+              },
+              {
+                "id": 201631,
+                "name": "Sympathy",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 202051,
+                "name": "Runaway",
+                "level": null,
+                "icon": 40012,
+                "rarity": 2
+              },
+              {
+                "id": 202462,
+                "name": "Firm Resolve",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202531,
+                "name": "Superb Gait",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 900041,
+                "name": "Red Shift/LP1211-M",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 900201,
+                "name": "Angling and Scheming",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 910681,
+                "name": "Bring on the Banquet!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              }
+            ]
+          },
+          "ddt2-1622b2b4392d4aa73fac": {
+            "stats": {
+              "Speed": 1264,
+              "Stamina": 1056,
+              "Power": 1010,
+              "Guts": 556,
+              "Wit": 1248
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "E",
+              "Sprint": "S",
+              "Mile": "D",
+              "Medium": "A",
+              "Long": "A",
+              "Front": "A",
+              "Pace": "A",
+              "Late": "A",
+              "End": "B"
+            },
+            "support": [
+              {
+                "id": 30010
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30054
+              },
+              {
+                "id": 30028
+              },
+              {
+                "id": 30132
+              }
+            ],
+            "skills": [
+              {
+                "id": 100241,
+                "name": "Flashy☆Landing",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 4
+              },
+              {
+                "id": 200182,
+                "name": "Summer Runner ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200362,
+                "name": "Straightaway Adept",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200461,
+                "name": "It's On!",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200592,
+                "name": "Position Pilfer",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 200601,
+                "name": "On Your Left!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201392,
+                "name": "Late Surger Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201591,
+                "name": "Uma Stan",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202452,
+                "name": "Pedal to the Metal",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 202532,
+                "name": "Graceful Gait",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210011,
+                "name": "Burning Spirit SPD",
+                "level": null,
+                "icon": 20102,
+                "rarity": 2
+              },
+              {
+                "id": 210032,
+                "name": "Ignited Spirit PWR",
+                "level": null,
+                "icon": 20121,
+                "rarity": 1
+              },
+              {
+                "id": 900591,
+                "name": "Moving Past, and Beyond",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              }
+            ]
+          },
+          "ddt2-651993d0b23d57c3f07f": {
+            "stats": {
+              "Speed": 1276,
+              "Stamina": 1001,
+              "Power": 997,
+              "Guts": 552,
+              "Wit": 1184
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "F",
+              "Sprint": "G",
+              "Mile": "B",
+              "Medium": "A",
+              "Long": "A",
+              "Front": "A",
+              "Pace": "A",
+              "Late": "D",
+              "End": "E"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30066
+              },
+              {
+                "id": 30074
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30036
+              }
+            ],
+            "skills": [
+              {
+                "id": 100201,
+                "name": "Angling and Scheming",
+                "level": 4,
+                "icon": 20043,
+                "rarity": 5
+              },
+              {
+                "id": 200152,
+                "name": "Firm Conditions ○",
+                "level": null,
+                "icon": 10031,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200531,
+                "name": "Taking the Lead",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201112,
+                "name": "Medium Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201182,
+                "name": "Long Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201252,
+                "name": "Front Runner Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201271,
+                "name": "Top Runner",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 201601,
+                "name": "Groundwork",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201611,
+                "name": "Tail Held High",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201631,
+                "name": "Sympathy",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 201651,
+                "name": "Slipstream",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201661,
+                "name": "Playtime's Over!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 210101,
+                "name": "Racing Spirit: Stamina",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 900041,
+                "name": "Red Shift/LP1211-M",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 102001211,
+                "name": "Breakaway Scheme",
+                "level": null,
+                "icon": 20016,
+                "rarity": 6
+              }
+            ]
+          },
+          "ddt2-76759992401f1fbc76fe": {
+            "stats": {
+              "Speed": 1304,
+              "Stamina": 769,
+              "Power": 1001,
+              "Guts": 514,
+              "Wit": 1276
+            },
+            "aptitudes": {
+              "Turf": "A",
+              "Dirt": "E",
+              "Sprint": "G",
+              "Mile": "E",
+              "Medium": "A",
+              "Long": "S",
+              "Front": "A",
+              "Pace": "A",
+              "Late": "A",
+              "End": "G"
+            },
+            "support": [
+              {
+                "id": 30028
+              },
+              {
+                "id": 30066
+              },
+              {
+                "id": 30107
+              },
+              {
+                "id": 30134
+              },
+              {
+                "id": 30010
+              },
+              {
+                "id": 30036
+              }
+            ],
+            "skills": [
+              {
+                "id": 110151,
+                "name": "Barcarole of Blessings",
+                "level": 5,
+                "icon": 20013,
+                "rarity": 5
+              },
+              {
+                "id": 200012,
+                "name": "Right-Handed ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200062,
+                "name": "Kyoto Racecourse ○",
+                "level": null,
+                "icon": 10021,
+                "rarity": 1
+              },
+              {
+                "id": 200142,
+                "name": "Non-Standard Distance ○",
+                "level": null,
+                "icon": 10021,
+                "rarity": 1
+              },
+              {
+                "id": 200182,
+                "name": "Summer Runner ○",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 200331,
+                "name": "Professor of Curvature",
+                "level": null,
+                "icon": 20012,
+                "rarity": 2
+              },
+              {
+                "id": 200351,
+                "name": "Swinging Maestro",
+                "level": null,
+                "icon": 20022,
+                "rarity": 2
+              },
+              {
+                "id": 200432,
+                "name": "Focus",
+                "level": null,
+                "icon": 20061,
+                "rarity": 1
+              },
+              {
+                "id": 200491,
+                "name": "No Stopping Me!",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 200531,
+                "name": "Taking the Lead",
+                "level": null,
+                "icon": 20042,
+                "rarity": 2
+              },
+              {
+                "id": 201102,
+                "name": "Medium Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201112,
+                "name": "Medium Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201242,
+                "name": "Front Runner Straightaways ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201252,
+                "name": "Front Runner Corners ○",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201272,
+                "name": "Leader's Pride",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201601,
+                "name": "Groundwork",
+                "level": null,
+                "icon": 20041,
+                "rarity": 1
+              },
+              {
+                "id": 201611,
+                "name": "Tail Held High",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 201631,
+                "name": "Sympathy",
+                "level": null,
+                "icon": 10011,
+                "rarity": 1
+              },
+              {
+                "id": 910681,
+                "name": "Bring on the Banquet!",
+                "level": null,
+                "icon": 20011,
+                "rarity": 1
+              },
+              {
+                "id": 101502211,
+                "name": "Never a Beat Late!",
+                "level": null,
+                "icon": 20016,
+                "rarity": 6
+              }
+            ]
+          }
+        }
       }
     ],
-    "sourceCommit": "91cd6c1e30c9d27f4bbc92692a801b1ce678ae63"
+    "sourceCommit": "9d6b686f330d6f52bcdcb096ef7292f8669810a0"
   }
 }
